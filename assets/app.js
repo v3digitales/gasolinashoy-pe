@@ -185,11 +185,44 @@
     });
   }
 
+  function syncHeroFuel(fuel) {
+    var fKey = (fuel === 'premium' || fuel === 'diesel') ? fuel : 'regular';
+    document.querySelectorAll('.gr-fuel-card[data-fuel]').forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-fuel') === fKey);
+    });
+    document.querySelectorAll('.gr-lens-chip').forEach(function (chip) {
+      var p = chip.getAttribute('data-' + fKey);
+      var b = chip.getAttribute('data-brand');
+      if (p && b) chip.textContent = b + ' · S/ ' + p;
+    });
+    var pin = document.getElementById('grLensPin');
+    if (pin) {
+      var activeChip = document.querySelector('.gr-lens-chip.active');
+      var pinBrand = (activeChip && activeChip.getAttribute('data-brand')) || pin.getAttribute('data-brand') || 'Lima';
+      var pinPrice = (activeChip && activeChip.getAttribute('data-' + fKey)) || pin.getAttribute('data-' + fKey);
+      if (pinPrice) pin.textContent = pinBrand + ' · S/ ' + pinPrice + '/gal';
+    }
+  }
+
   document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       currentFuel = btn.getAttribute('data-fuel') || 'regular';
+      syncHeroFuel(currentFuel);
+      updateCards();
+      renderNearMe();
+    });
+  });
+
+  document.querySelectorAll('.gr-fuel-card[data-fuel]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var f = card.getAttribute('data-fuel') || 'regular';
+      currentFuel = f;
+      document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-fuel') === f);
+      });
+      syncHeroFuel(f);
       updateCards();
       renderNearMe();
     });
@@ -238,8 +271,10 @@
     chip.addEventListener('click', function () {
       document.querySelectorAll('.gr-lens-chip').forEach(function (c) { c.classList.remove('active'); });
       chip.classList.add('active');
+      var fKey = (currentFuel === 'premium' || currentFuel === 'diesel') ? currentFuel : 'regular';
       var pin = document.getElementById('grLensPin');
-      if (pin) pin.textContent = chip.getAttribute('data-brand') + ' · S/ ' + chip.getAttribute('data-price') + '/gal';
+      var p = chip.getAttribute('data-' + fKey) || chip.getAttribute('data-regular');
+      if (pin && p) pin.textContent = chip.getAttribute('data-brand') + ' · S/ ' + p + '/gal';
     });
   });
 

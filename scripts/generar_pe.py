@@ -367,6 +367,10 @@ def generar_sitio() -> None:
     m_lima = _calcular_medias(por_depto.get("lima", ("", "", []))[2])
     m_callao = _calcular_medias(por_depto.get("callao", ("", "", []))[2])
     m_aqp = _calcular_medias(por_depto.get("arequipa", ("", "", []))[2])
+    m_trujillo = _calcular_medias(por_depto.get("la-libertad", ("", "", []))[2])
+
+    def _p_str(m_dict, key):
+        return f"{(m_dict[key] or medias[key]):.2f}"
 
     schema_ld = json.dumps({
         "@context": "https://schema.org",
@@ -440,16 +444,16 @@ def generar_sitio() -> None:
             <line x1="262" y1="0" x2="262" y2="260" stroke="#FFFFFF" stroke-width="14" />
             <line x1="125" y1="105" x2="262" y2="105" stroke="#F6B51E" stroke-width="4" stroke-dasharray="6 4" />
           </svg>
-          <div id="grLensPin" class="gr-lens-pin">Lima · S/ {m_lima['regular'] or medias['regular']:.2f}/gal</div>
-          <button type="button" class="gr-lens-chip active" data-brand="Lima" data-price="{m_lima['regular'] or medias['regular']:.2f}" style="left:12%;top:20%;">Lima · S/ {m_lima['regular'] or medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Callao" data-price="{m_callao['regular'] or medias['regular']:.2f}" style="right:10%;top:22%;">Callao · S/ {m_callao['regular'] or medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Arequipa" data-price="{m_aqp['regular'] or medias['regular']:.2f}" style="left:14%;bottom:18%;">Arequipa · S/ {m_aqp['regular'] or medias['regular']:.2f}</button>
+          <div id="grLensPin" class="gr-lens-pin" data-brand="Lima" data-regular="{_p_str(m_lima, 'regular')}" data-premium="{_p_str(m_lima, 'premium')}" data-diesel="{_p_str(m_lima, 'diesel')}">Lima · S/ {_p_str(m_lima, 'regular')}/gal</div>
+          <button type="button" class="gr-lens-chip active" data-brand="Trujillo" data-regular="{_p_str(m_trujillo, 'regular')}" data-premium="{_p_str(m_trujillo, 'premium')}" data-diesel="{_p_str(m_trujillo, 'diesel')}" style="left:12%;top:20%;">Trujillo · S/ {_p_str(m_trujillo, 'regular')}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Callao" data-regular="{_p_str(m_callao, 'regular')}" data-premium="{_p_str(m_callao, 'premium')}" data-diesel="{_p_str(m_callao, 'diesel')}" style="right:10%;top:22%;">Callao · S/ {_p_str(m_callao, 'regular')}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Arequipa" data-regular="{_p_str(m_aqp, 'regular')}" data-premium="{_p_str(m_aqp, 'premium')}" data-diesel="{_p_str(m_aqp, 'diesel')}" style="left:14%;bottom:18%;">Arequipa · S/ {_p_str(m_aqp, 'regular')}</button>
         </div>
         <div class="gr-sheet">
           <div class="gr-fuel-cards">
-            <div class="gr-fuel-card active"><div class="fn">Regular (gal)</div><div class="fp mono">S/ {medias['regular']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Premium (gal)</div><div class="fp mono">S/ {medias['premium']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Diésel B5 (gal)</div><div class="fp mono">S/ {medias['diesel']:.2f}</div></div>
+            <button type="button" class="gr-fuel-card active" data-fuel="regular" style="cursor:pointer;"><div class="fn">Regular (gal)</div><div class="fp mono">S/ {medias['regular']:.2f}</div></button>
+            <button type="button" class="gr-fuel-card" data-fuel="premium" style="cursor:pointer;"><div class="fn">Premium (gal)</div><div class="fp mono">S/ {medias['premium']:.2f}</div></button>
+            <button type="button" class="gr-fuel-card" data-fuel="diesel" style="cursor:pointer;"><div class="fn">Diésel B5 (gal)</div><div class="fp mono">S/ {medias['diesel']:.2f}</div></button>
           </div>
         </div>
       </div>
