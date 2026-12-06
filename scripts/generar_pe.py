@@ -26,6 +26,65 @@ OSINERGMIN_CSV_URL = (
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+DEPTO_COORDS = {
+    "callao": (-12.0566, -77.1181),
+    "lima": (-12.0464, -77.0428),
+    "arequipa": (-16.4090, -71.5375),
+    "la-libertad": (-8.1116, -79.0288),
+    "piura": (-5.1945, -80.6328),
+    "cusco": (-13.5319, -71.9675),
+    "lambayeque": (-6.7714, -79.8409),
+    "junin": (-12.0651, -75.2049),
+    "ancash": (-9.5278, -77.5278),
+    "ica": (-14.0678, -75.7286),
+    "loreto": (-3.7437, -73.2516),
+    "tacna": (-18.0146, -70.2536),
+    "puno": (-15.8402, -70.0219),
+    "cajamarca": (-7.1617, -78.5128),
+    "san-martin": (-6.4833, -76.3667),
+    "ucayali": (-8.3791, -74.5539),
+    "huanuco": (-9.9306, -76.2422),
+    "ayacucho": (-13.1631, -74.2236),
+    "apurimac": (-13.6353, -72.8814),
+    "moquegua": (-17.1933, -70.9353),
+    "tumbes": (-3.5669, -80.4515),
+    "amazonas": (-6.2317, -77.8690),
+    "madre-de-dios": (-12.5933, -69.1891),
+    "pasco": (-10.6836, -76.2567),
+    "huancavelica": (-12.7864, -74.9764),
+}
+
+DISTRITO_COORDS = {
+    "callao": (-12.0522, -77.1260),
+    "bellavista": (-12.0628, -77.1103),
+    "la-perla": (-12.0697, -77.1189),
+    "ventanilla": (-11.8744, -77.1286),
+    "carmen-de-la-legua-reynoso": (-12.0431, -77.0956),
+    "mi-peru": (-11.8556, -77.1219),
+    "miraflores": (-12.1191, -77.0290),
+    "san-isidro": (-12.0977, -77.0365),
+    "santiago-de-surco": (-12.1416, -76.9918),
+    "san-juan-de-lurigancho": (-11.9875, -77.0014),
+    "san-martin-de-porres": (-11.9914, -77.0725),
+    "ate": (-12.0256, -76.9186),
+    "los-olivos": (-11.9606, -77.0686),
+    "comas": (-11.9333, -77.0500),
+    "chorrillos": (-12.1869, -77.0156),
+    "surquillo": (-12.1128, -77.0114),
+    "san-borja": (-12.0964, -77.0019),
+    "villa-el-salvador": (-12.2128, -76.9389),
+    "villa-maria-del-triunfo": (-12.1639, -76.9403),
+    "san-juan-de-miraflores": (-12.1569, -76.9711),
+}
+
+
+def _coords_aprox(depto_slug: str, dist_slug: str, key: str) -> tuple[float, float]:
+    base = DISTRITO_COORDS.get(dist_slug) or DEPTO_COORDS.get(depto_slug) or (-12.0464, -77.0428)
+    h = abs(hash(key))
+    dlat = ((h % 100) - 50) * 0.00012
+    dlng = (((h // 100) % 100) - 50) * 0.00012
+    return round(base[0] + dlat, 6), round(base[1] + dlng, 6)
+
 
 def _slugify(texto: str) -> str:
     t = unicodedata.normalize("NFKD", (texto or "distrito").strip()).encode("ascii", "ignore").decode("ascii")
@@ -96,6 +155,7 @@ def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
 
         key = f"{reg_id}|{nombre}|{dist_slug}"
         if key not in agrupado:
+            lat, lng = _coords_aprox(depto_slug, dist_slug, key)
             agrupado[key] = {
                 "id": reg_id or key,
                 "nombre": nombre,
@@ -105,6 +165,8 @@ def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
                 "distrito": dist,
                 "distrito_slug": dist_slug,
                 "direccion": direccion,
+                "lat": lat,
+                "lng": lng,
                 "regular": 0.0,
                 "premium": 0.0,
                 "diesel": 0.0,
@@ -365,13 +427,18 @@ def generar_sitio() -> None:
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
         <label for="search-muni">Buscar departamento o distrito</label>
-        <input id="search-muni" type="search" placeholder="Ej: Callao, Bellavista, Ventanilla, Miraflores, Lima, Arequipa...">
+        <div class="search-row">
+          <input id="search-muni" type="search" placeholder="Ej: Callao, Bellavista, Ventanilla, Miraflores, Lima, Arequipa...">
+          <button type="button" id="btn-near-me" class="btn-near-me" title="Detectar grifos más cercanos">📍 Cerca de mí</button>
+        </div>
+        <div id="near-me-status" class="near-me-status" aria-live="polite" hidden></div>
       </div>
       <div class="ctrl">
         <label for="calc-litros">Tamaño de tanque (galones)</label>
         <input id="calc-litros" type="number" min="1" max="80" value="12">
       </div>
     </div>
+    <div id="near-me-results" style="margin-top:14px;"></div>
     <div id="search-results-box" class="search-results"></div>
     <div class="kpi-strip">
       <div class="kpi"><div class="lbl">Media Regular</div><div class="val mono" id="kpi-media-val">S/ {medias['regular']:.2f}</div></div>
@@ -566,9 +633,26 @@ def generar_sitio() -> None:
     with open(os.path.join(ROOT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
+    geo_data = [
+        {
+            "n": g["nombre"],
+            "d": f"{g['distrito']}, {g['departamento']}",
+            "a": g["direccion"],
+            "lat": g["lat"],
+            "lng": g["lng"],
+            "r": g["regular"],
+            "pr": g["premium"],
+            "di": g["diesel"],
+            "glp": g["glp"],
+        }
+        for g in grifos
+    ]
+    with open(os.path.join(ROOT_DIR, "estaciones_geo.json"), "w", encoding="utf-8") as f:
+        json.dump(geo_data, f, ensure_ascii=False, separators=(",", ":"))
+
     print(
         f"[PE] Generado: {len(deptos_ordenados)} departamentos, {len(distritos_validos)} distritos, "
-        f"{len(sitemap_urls)} URLs en sitemap.xml"
+        f"{len(sitemap_urls)} URLs en sitemap.xml, {len(geo_data)} en estaciones_geo.json"
     )
 
 
