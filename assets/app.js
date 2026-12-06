@@ -44,6 +44,7 @@
     var f = normText(raw);
     if (!f) return 'regular';
     if (f === 'glp' || f.indexOf('glp') !== -1 || f.indexOf('gas licuado de petroleo') !== -1) return 'glp';
+    if (f === 'gnv' || f.indexOf('gnv') !== -1 || f.indexOf('gas natural vehicular') !== -1) return 'gnv';
     if (f.indexOf('premium') !== -1) return 'premium';
     if (f.indexOf('diesel') !== -1 || f === 'db5') return 'diesel';
     return 'regular';
@@ -56,13 +57,15 @@
     regular: mediaEl ? parseFloat(mediaEl.getAttribute('data-regular') || '0') : 0,
     premium: mediaEl ? parseFloat(mediaEl.getAttribute('data-premium') || '0') : 0,
     diesel: mediaEl ? parseFloat(mediaEl.getAttribute('data-diesel') || '0') : 0,
-    glp: mediaEl ? parseFloat(mediaEl.getAttribute('data-glp') || '0') : 0
+    glp: mediaEl ? parseFloat(mediaEl.getAttribute('data-glp') || '0') : 0,
+    gnv: mediaEl ? parseFloat(mediaEl.getAttribute('data-gnv') || '0') : 0
   };
   var fuelMeta = {
     regular: { label: 'Gasohol Regular', unit: '/gal', tankUnit: 'galones' },
     premium: { label: 'Gasohol Premium', unit: '/gal', tankUnit: 'galones' },
     diesel: { label: 'Diésel B5', unit: '/gal', tankUnit: 'galones' },
-    glp: { label: 'GLP', unit: '/gal', tankUnit: 'galones' }
+    glp: { label: 'GLP', unit: '/gal', tankUnit: 'galones' },
+    gnv: { label: 'GNV', unit: '/m³', tankUnit: 'm³' }
   };
 
   function getVolumen() {
@@ -125,7 +128,7 @@
             }
           } else {
             diffBadge.className = 'badge badge-mid diff-badge';
-            diffBadge.textContent = 'Tanque (' + vol + ' gal): S/ ' + tankCost.toFixed(2);
+            diffBadge.textContent = 'Tanque (' + vol + ' ' + meta.tankUnit + '): S/ ' + tankCost.toFixed(2);
           }
         } else {
           card.style.display = 'none';
@@ -160,7 +163,7 @@
     if (!nearResults || !geoCache || !userCoords) return;
     var meta = fuelMeta[currentFuel] || fuelMeta.regular;
     var vol = getVolumen();
-    var fuelKey = currentFuel === 'premium' ? 'pr' : (currentFuel === 'diesel' ? 'di' : (currentFuel === 'glp' ? 'glp' : 'r'));
+    var fuelKey = currentFuel === 'premium' ? 'pr' : (currentFuel === 'diesel' ? 'di' : (currentFuel === 'glp' ? 'glp' : (currentFuel === 'gnv' ? 'gnv' : 'r')));
     var list = geoCache
       .filter(function (g) { return (g[fuelKey] || 0) > 0; })
       .map(function (g) {
@@ -225,11 +228,22 @@
     }
   }
 
+  function syncTankDefault(nextFuel) {
+    var inp = document.getElementById('calc-litros');
+    if (!inp) return;
+    if (nextFuel === 'gnv' && inp.value === '12') {
+      inp.value = '18';
+    } else if (nextFuel !== 'gnv' && inp.value === '18') {
+      inp.value = '12';
+    }
+  }
+
   document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       currentFuel = normalizeFuel(btn.getAttribute('data-fuel'));
+      syncTankDefault(currentFuel);
       syncHeroFuel(currentFuel);
       updateCards();
       renderNearMe();
@@ -243,6 +257,7 @@
       document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-fuel') === f);
       });
+      syncTankDefault(f);
       syncHeroFuel(f);
       updateCards();
       renderNearMe();

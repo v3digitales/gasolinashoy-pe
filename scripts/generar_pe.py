@@ -17,7 +17,7 @@ from urllib.parse import quote_plus
 BASE_URL = "https://pe.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v4"
+ASSET_VER = "20261206v5"
 
 OSINERGMIN_CSV_URL = (
     "https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/"
@@ -140,6 +140,8 @@ def _clasificar_producto(prod: str) -> str | None:
         ex in p for ex in ("ENVASADO", "BALON", "CILINDRO")
     ):
         return "glp"
+    if "GNV" in p or "GAS NATURAL VEHICULAR" in p:
+        return "gnv"
     return None
 
 
@@ -176,7 +178,7 @@ def _cargar_csv_osinergmin(url: str, agrupado: dict[str, dict], max_bytes: int =
     reader = csv.DictReader(io.StringIO(raw_txt), delimiter=";")
     for row in reader:
         act = _norm_text(row.get("ACTIVIDAD") or "")
-        if not any(k in act for k in ("GRIFO", "ESTACI", "EE.SS", "EESS", "GASOCENTRO")):
+        if not any(k in act for k in ("GRIFO", "ESTACI", "EE.SS", "EESS", "GASOCENTRO", "GNV")):
             continue
         tipo = _clasificar_producto(row.get("PRODUCTO") or "")
         if not tipo:
@@ -197,6 +199,9 @@ def _cargar_csv_osinergmin(url: str, agrupado: dict[str, dict], max_bytes: int =
             es_litro = "LITRO" in unidad or unidad in ("L", "LT", "LTS")
             if not es_galon and (es_litro or precio < 4.5):
                 precio = precio * LITROS_POR_GALON
+        elif tipo == "gnv":
+            if not (0.5 <= precio <= 10.0):
+                continue
         elif not (2.0 <= precio <= 45.0):
             continue
 
@@ -231,6 +236,7 @@ def _cargar_csv_osinergmin(url: str, agrupado: dict[str, dict], max_bytes: int =
                 "premium": 0.0,
                 "diesel": 0.0,
                 "glp": 0.0,
+                "gnv": 0.0,
             }
         prev = agrupado[key][tipo]
         if prev == 0.0 or precio < prev:
@@ -296,7 +302,7 @@ def _footer_html(fecha_str: str, prefix: str = "") -> str:
 
 
 def _render_card(st: dict, media_reg: float) -> str:
-    p = st["regular"] or st["premium"] or st["diesel"] or st["glp"]
+    p = st["regular"] or st["premium"] or st["diesel"] or st["glp"] or st["gnv"]
     diff = p - media_reg if media_reg > 0 and st["regular"] > 0 else 0.0
     save = -diff * 12.0
     badge_cls = "badge-cheap" if diff <= -0.05 else ("badge-high" if diff >= 0.30 else "badge-mid")
@@ -305,13 +311,14 @@ def _render_card(st: dict, media_reg: float) -> str:
     prem_s = f"S/ {st['premium']:.2f}" if st["premium"] > 0 else "—"
     dies_s = f"S/ {st['diesel']:.2f}" if st["diesel"] > 0 else "—"
     glp_s = f"S/ {st['glp']:.2f}" if st["glp"] > 0 else "—"
+    gnv_s = f"S/ {st['gnv']:.2f}" if st["gnv"] > 0 else "—"
     addr_line = f"{st['distrito']}, {st['departamento']}"
     if st["direccion"]:
         addr_line += f" — {st['direccion']}"
     q = quote_plus(f"{st['nombre']} {st['direccion']} {st['distrito']} {st['departamento']} Peru")
     gmaps = f"https://www.google.com/maps/search/?api=1&query={q}"
     amaps = f"https://maps.apple.com/?q={q}"
-    return f"""<article class="station-card" data-distrito="{html.escape(st['distrito_slug'])}" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}" data-glp="{st['glp']:.2f}">
+    return f"""<article class="station-card" data-distrito="{html.escape(st['distrito_slug'])}" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}" data-glp="{st['glp']:.2f}" data-gnv="{st['gnv']:.2f}">
   <div>
     <div class="station-brand">{html.escape(st['nombre'])}</div>
     <div class="station-addr">{html.escape(addr_line)}</div>
@@ -320,6 +327,7 @@ def _render_card(st: dict, media_reg: float) -> str:
       <span>Premium (gal): <strong class="mono">{prem_s}</strong></span>
       <span>Diésel B5 (gal): <strong class="mono">{dies_s}</strong></span>
       <span>GLP (gal): <strong class="mono">{glp_s}</strong></span>
+      <span>GNV (m³): <strong class="mono">{gnv_s}</strong></span>
     </div>
   </div>
   <div class="price-box">
@@ -333,7 +341,7 @@ def _render_card(st: dict, media_reg: float) -> str:
 
 def _calcular_medias(lista: list[dict]) -> dict[str, float]:
     out = {}
-    for k in ("regular", "premium", "diesel", "glp"):
+    for k in ("regular", "premium", "diesel", "glp", "gnv"):
         vals = [x[k] for x in lista if x[k] > 0]
         out[k] = round(sum(vals) / len(vals), 2) if vals else 0.0
     return out
@@ -505,12 +513,13 @@ def generar_sitio() -> None:
   <section class="hero" id="buscador">
     <h2>Buscador por departamento o distrito y calculadora de tanque</h2>
     <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ {medias['regular']:.2f}/gal</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
-    <div id="media-ref" data-regular="{medias['regular']:.2f}" data-premium="{medias['premium']:.2f}" data-diesel="{medias['diesel']:.2f}" data-glp="{medias['glp']:.2f}"></div>
+    <div id="media-ref" data-regular="{medias['regular']:.2f}" data-premium="{medias['premium']:.2f}" data-diesel="{medias['diesel']:.2f}" data-glp="{medias['glp']:.2f}" data-gnv="{medias['gnv']:.2f}"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
       <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
       <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
       <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
+      <button type="button" class="fuel-btn" data-fuel="gnv">GNV</button>
     </div>
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
@@ -574,13 +583,22 @@ def generar_sitio() -> None:
         if len(ests) <= 120:
             top_d = sorted(
                 ests,
-                key=lambda x: (x["regular"] if x["regular"] > 0 else 999.0, x["glp"] if x["glp"] > 0 else 999.0),
+                key=lambda x: (
+                    x["regular"] if x["regular"] > 0 else 999.0,
+                    x["glp"] if x["glp"] > 0 else 999.0,
+                    x["gnv"] if x["gnv"] > 0 else 999.0,
+                ),
             )
         else:
             top_reg = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:40]
             top_glp = sorted([s for s in ests if s["glp"] > 0], key=lambda x: x["glp"])[:25]
+            top_gnv = sorted([s for s in ests if s["gnv"] > 0], key=lambda x: x["gnv"])[:25]
             seen_ids = {s["id"] for s in top_reg}
-            top_d = top_reg + [s for s in top_glp if s["id"] not in seen_ids]
+            top_d = list(top_reg)
+            for s in top_glp + top_gnv:
+                if s["id"] not in seen_ids:
+                    top_d.append(s)
+                    seen_ids.add(s["id"])
             if not top_d:
                 top_d = ests[:40]
         d_cards = "\n".join(_render_card(s, m_d["regular"] or medias["regular"]) for s in top_d)
@@ -606,12 +624,13 @@ def generar_sitio() -> None:
 <main class="wrap" style="padding-top:24px;">
   <h1>Grifos en {html.escape(label)}</h1>
   <p class="lead">Grifos analizados: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_d['regular']:.2f}/gal</strong> · Premium: <strong class="mono">S/ {m_d['premium']:.2f}/gal</strong> · Diésel B5: <strong class="mono">S/ {m_d['diesel']:.2f}/gal</strong></p>
-  <div id="media-ref" data-regular="{m_d['regular']:.2f}" data-premium="{m_d['premium']:.2f}" data-diesel="{m_d['diesel']:.2f}" data-glp="{m_d['glp']:.2f}"></div>
+  <div id="media-ref" data-regular="{m_d['regular']:.2f}" data-premium="{m_d['premium']:.2f}" data-diesel="{m_d['diesel']:.2f}" data-glp="{m_d['glp']:.2f}" data-gnv="{m_d['gnv']:.2f}"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
     <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
+    <button type="button" class="fuel-btn" data-fuel="gnv">GNV</button>
   </div>
   <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
     <div class="ctrl">
@@ -642,7 +661,11 @@ def generar_sitio() -> None:
         m_dist = _calcular_medias(ests)
         top_dist = sorted(
             ests,
-            key=lambda x: (x["regular"] if x["regular"] > 0 else 999.0, x["glp"] if x["glp"] > 0 else 999.0),
+            key=lambda x: (
+                x["regular"] if x["regular"] > 0 else 999.0,
+                x["glp"] if x["glp"] > 0 else 999.0,
+                x["gnv"] if x["gnv"] > 0 else 999.0,
+            ),
         )
         dist_cards = "\n".join(_render_card(s, m_dist["regular"] or medias["regular"]) for s in top_dist)
         dist_url = f"{BASE_URL}/distrito/{d['filename']}"
@@ -659,12 +682,13 @@ def generar_sitio() -> None:
   <p><a href="../departamento/{d['depto_slug']}/index.html">← {html.escape(d['depto_nombre'])}</a></p>
   <h1>Grifos en {html.escape(d['dist_nombre'])} ({html.escape(d['depto_nombre'])})</h1>
   <p class="lead">Grifos en el distrito: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_dist['regular']:.2f}/gal</strong> · Premium: <strong class="mono">S/ {m_dist['premium']:.2f}/gal</strong> · Diésel B5: <strong class="mono">S/ {m_dist['diesel']:.2f}/gal</strong></p>
-  <div id="media-ref" data-regular="{m_dist['regular']:.2f}" data-premium="{m_dist['premium']:.2f}" data-diesel="{m_dist['diesel']:.2f}" data-glp="{m_dist['glp']:.2f}"></div>
+  <div id="media-ref" data-regular="{m_dist['regular']:.2f}" data-premium="{m_dist['premium']:.2f}" data-diesel="{m_dist['diesel']:.2f}" data-glp="{m_dist['glp']:.2f}" data-gnv="{m_dist['gnv']:.2f}"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
     <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
+    <button type="button" class="fuel-btn" data-fuel="gnv">GNV</button>
   </div>
   <div class="controls-panel" style="grid-template-columns: 1fr; margin-bottom: 16px;">
     <div class="ctrl">
@@ -746,6 +770,7 @@ def generar_sitio() -> None:
             "pr": g["premium"],
             "di": g["diesel"],
             "glp": g["glp"],
+            "gnv": g["gnv"],
         }
         for g in grifos
     ]
