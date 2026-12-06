@@ -31,6 +31,24 @@
     });
   }
 
+  function normText(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function normalizeFuel(raw) {
+    var f = normText(raw);
+    if (!f) return 'regular';
+    if (f === 'glp' || f.indexOf('glp') !== -1 || f.indexOf('gas licuado de petroleo') !== -1) return 'glp';
+    if (f.indexOf('premium') !== -1) return 'premium';
+    if (f.indexOf('diesel') !== -1 || f === 'db5') return 'diesel';
+    return 'regular';
+  }
+
   var currentFuel = 'regular';
   var currentDistrito = '';
   var mediaEl = document.getElementById('media-ref');
@@ -44,7 +62,7 @@
     regular: { label: 'Gasohol Regular', unit: '/gal', tankUnit: 'galones' },
     premium: { label: 'Gasohol Premium', unit: '/gal', tankUnit: 'galones' },
     diesel: { label: 'Diésel B5', unit: '/gal', tankUnit: 'galones' },
-    glp: { label: 'GLP', unit: '/L', tankUnit: 'litros' }
+    glp: { label: 'GLP', unit: '/gal', tankUnit: 'galones' }
   };
 
   function getVolumen() {
@@ -81,8 +99,8 @@
       cards.forEach(function (card) {
         listEl.appendChild(card);
         var p = parseFloat(card.getAttribute('data-' + currentFuel) || '0');
-        var cardDist = card.getAttribute('data-distrito') || '';
-        var distMatch = !currentDistrito || cardDist === currentDistrito;
+        var cardDist = normText(card.getAttribute('data-distrito') || '');
+        var distMatch = !currentDistrito || cardDist === normText(currentDistrito);
         var priceBox = card.querySelector('.price-val');
         var fuelLbl = card.querySelector('.price-fuel-lbl');
         var diffBadge = card.querySelector('.diff-badge');
@@ -105,6 +123,9 @@
               diffBadge.className = 'badge badge-mid diff-badge';
               diffBadge.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' vs media · Tanque: S/ ' + tankCost.toFixed(2);
             }
+          } else {
+            diffBadge.className = 'badge badge-mid diff-badge';
+            diffBadge.textContent = 'Tanque (' + vol + ' gal): S/ ' + tankCost.toFixed(2);
           }
         } else {
           card.style.display = 'none';
@@ -208,7 +229,7 @@
     btn.addEventListener('click', function () {
       document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      currentFuel = btn.getAttribute('data-fuel') || 'regular';
+      currentFuel = normalizeFuel(btn.getAttribute('data-fuel'));
       syncHeroFuel(currentFuel);
       updateCards();
       renderNearMe();
@@ -217,7 +238,7 @@
 
   document.querySelectorAll('.gr-fuel-card[data-fuel]').forEach(function (card) {
     card.addEventListener('click', function () {
-      var f = card.getAttribute('data-fuel') || 'regular';
+      var f = normalizeFuel(card.getAttribute('data-fuel'));
       currentFuel = f;
       document.querySelectorAll('.fuel-btn[data-fuel]').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-fuel') === f);
@@ -248,13 +269,13 @@
   var resultsBox = document.getElementById('search-results-box');
   if (searchInp && resultsBox && Array.isArray(window.GH_INDEX)) {
     searchInp.addEventListener('input', function () {
-      var q = (searchInp.value || '').trim().toLowerCase();
+      var q = normText(searchInp.value);
       if (q.length < 2) {
         resultsBox.innerHTML = '';
         return;
       }
       var matches = window.GH_INDEX.filter(function (it) {
-        return it.n.toLowerCase().indexOf(q) !== -1;
+        return normText(it.n).indexOf(q) !== -1;
       }).slice(0, 8);
       if (!matches.length) {
         resultsBox.innerHTML = '<div style="padding:10px 14px;background:#fff;border-radius:12px;margin-top:10px;color:#6B6F77;">Sin coincidencias. Prueba con Callao, Bellavista, Ventanilla, Miraflores, Lima o Arequipa.</div>';

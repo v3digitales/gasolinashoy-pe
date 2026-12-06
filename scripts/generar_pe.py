@@ -17,11 +17,15 @@ from urllib.parse import quote_plus
 BASE_URL = "https://pe.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v3"
+ASSET_VER = "20261206v4"
 
 OSINERGMIN_CSV_URL = (
     "https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/"
     "SCOP/SCOP-DOCS/Reporte-Diario/CL-Registro-precios-DMA-V-CCA-CCE.csv"
+)
+OSINERGMIN_GLP_CSV_URL = (
+    "https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/"
+    "SCOP/SCOP-DOCS/Reporte-Diario/GLP-Registro-precios-PIC-PE-V.csv"
 )
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,8 +107,13 @@ def _limpiar_direccion(raw: str) -> str:
     return s.title() if s else ""
 
 
+def _norm_text(texto: str) -> str:
+    t = unicodedata.normalize("NFKD", (texto or "")).encode("ascii", "ignore").decode("ascii")
+    return " ".join(t.upper().split())
+
+
 def _normalizar_depto(depto_raw: str) -> tuple[str, str, str]:
-    d = " ".join((depto_raw or "").split()).upper()
+    d = _norm_text(depto_raw)
     if "CALLAO" in d:
         return "Callao", "callao", "Callao (Provincia Constitucional)"
     nombre = d.title()
@@ -120,26 +129,38 @@ def _coords_aprox(depto_slug: str, dist_slug: str, key: str) -> tuple[float, flo
 
 
 def _clasificar_producto(prod: str) -> str | None:
-    p = (prod or "").upper()
+    p = _norm_text(prod)
     if "GASOHOL REGULAR" in p or ("REGULAR" in p and "GASOHOL" in p):
         return "regular"
     if "GASOHOL PREMIUM" in p or ("PREMIUM" in p and "GASOHOL" in p):
         return "premium"
-    if "DIESEL B5" in p or "DB5" in p or "DIÉSEL" in p or "DIESEL" in p:
+    if "DIESEL B5" in p or "DB5" in p or "DIESEL" in p:
         return "diesel"
-    if "GLP" in p:
+    if ("GLP" in p or "GAS LICUADO DE PETROLEO" in p) and not any(
+        ex in p for ex in ("ENVASADO", "BALON", "CILINDRO")
+    ):
         return "glp"
     return None
 
 
-def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
+LITROS_POR_GALON = 3.78541
+
+
+def _cargar_csv_osinergmin(url: str, agrupado: dict[str, dict], max_bytes: int = 20_000_000) -> None:
     req = urllib.request.Request(
-        OSINERGMIN_CSV_URL,
-        headers={"User-Agent": "GasolinasHoyPE/1.0", "Range": f"bytes=0-{max_bytes - 1}"},
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/csv,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Range": f"bytes=0-{max_bytes - 1}",
+        },
     )
     chunks: list[bytes] = []
     total = 0
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         while total < max_bytes:
             block = resp.read(65536)
             if not block:
@@ -153,10 +174,9 @@ def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
         raw_txt = raw_txt[:last_nl]
 
     reader = csv.DictReader(io.StringIO(raw_txt), delimiter=";")
-    agrupado: dict[str, dict] = {}
     for row in reader:
-        act = (row.get("ACTIVIDAD") or "").upper()
-        if "GRIFO" not in act and "ESTACI" not in act:
+        act = _norm_text(row.get("ACTIVIDAD") or "")
+        if not any(k in act for k in ("GRIFO", "ESTACI", "EE.SS", "EESS", "GASOCENTRO")):
             continue
         tipo = _clasificar_producto(row.get("PRODUCTO") or "")
         if not tipo:
@@ -165,7 +185,19 @@ def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
             precio = float((row.get("PRECIO DE VENTA (SOLES)") or "").replace(",", ".").strip())
         except ValueError:
             continue
-        if not (2.0 <= precio <= 40.0):
+        if tipo == "glp":
+            if not (0.5 <= precio <= 40.0):
+                continue
+            unidad = _norm_text(
+                row.get("UNIDAD DE MEDIDA") or row.get("UNIDAD") or row.get("UM") or ""
+            )
+            if "KILO" in unidad or unidad in ("KG", "KGS"):
+                continue
+            es_galon = "GAL" in unidad or unidad in ("GL", "GLN")
+            es_litro = "LITRO" in unidad or unidad in ("L", "LT", "LTS")
+            if not es_galon and (es_litro or precio < 4.5):
+                precio = precio * LITROS_POR_GALON
+        elif not (2.0 <= precio <= 45.0):
             continue
 
         raw_razon = row.get("RAZÓN SOCIAL") or row.get("RAZON SOCIAL") or ""
@@ -180,7 +212,7 @@ def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
         direccion = _limpiar_direccion(row.get("DIRECCIÓN") or row.get("DIRECCION") or "")
         reg_id = (row.get("REGISTRO DE HIDROCARBUROS") or "").strip()
 
-        key = f"{reg_id}|{nombre}|{dist_slug}"
+        key = reg_id if reg_id else f"{nombre}|{dist_slug}"
         if key not in agrupado:
             lat, lng = _coords_aprox(depto_slug, dist_slug, key)
             agrupado[key] = {
@@ -204,6 +236,14 @@ def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
         if prev == 0.0 or precio < prev:
             agrupado[key][tipo] = round(precio, 2)
 
+
+def cargar_grifos_osinergmin(max_bytes: int = 20_000_000) -> list[dict]:
+    agrupado: dict[str, dict] = {}
+    _cargar_csv_osinergmin(OSINERGMIN_CSV_URL, agrupado, max_bytes=max_bytes)
+    try:
+        _cargar_csv_osinergmin(OSINERGMIN_GLP_CSV_URL, agrupado, max_bytes=max_bytes)
+    except Exception as exc:
+        print(f"[PE] Aviso: no se pudo cargar CSV GLP ({exc})")
     return list(agrupado.values())
 
 
@@ -279,7 +319,7 @@ def _render_card(st: dict, media_reg: float) -> str:
       <span>Regular (gal): <strong class="mono">{reg_s}</strong></span>
       <span>Premium (gal): <strong class="mono">{prem_s}</strong></span>
       <span>Diésel B5 (gal): <strong class="mono">{dies_s}</strong></span>
-      <span>GLP (L): <strong class="mono">{glp_s}</strong></span>
+      <span>GLP (gal): <strong class="mono">{glp_s}</strong></span>
     </div>
   </div>
   <div class="price-box">
@@ -531,9 +571,18 @@ def generar_sitio() -> None:
         ddir = os.path.join(ROOT_DIR, "departamento", slug)
         os.makedirs(ddir, exist_ok=True)
         m_d = _calcular_medias(ests)
-        top_d = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:40]
-        if not top_d:
-            top_d = ests[:40]
+        if len(ests) <= 120:
+            top_d = sorted(
+                ests,
+                key=lambda x: (x["regular"] if x["regular"] > 0 else 999.0, x["glp"] if x["glp"] > 0 else 999.0),
+            )
+        else:
+            top_reg = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:40]
+            top_glp = sorted([s for s in ests if s["glp"] > 0], key=lambda x: x["glp"])[:25]
+            seen_ids = {s["id"] for s in top_reg}
+            top_d = top_reg + [s for s in top_glp if s["id"] not in seen_ids]
+            if not top_d:
+                top_d = ests[:40]
         d_cards = "\n".join(_render_card(s, m_d["regular"] or medias["regular"]) for s in top_d)
         dists_depto = sorted({(s["distrito_slug"], s["distrito"]) for s in ests}, key=lambda x: x[1])
         dist_options = "\n".join(
@@ -591,9 +640,10 @@ def generar_sitio() -> None:
     for d in distritos_validos:
         ests = d["grifos"]
         m_dist = _calcular_medias(ests)
-        top_dist = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])
-        if not top_dist:
-            top_dist = ests
+        top_dist = sorted(
+            ests,
+            key=lambda x: (x["regular"] if x["regular"] > 0 else 999.0, x["glp"] if x["glp"] > 0 else 999.0),
+        )
         dist_cards = "\n".join(_render_card(s, m_dist["regular"] or medias["regular"]) for s in top_dist)
         dist_url = f"{BASE_URL}/distrito/{d['filename']}"
         sitemap_urls.append(dist_url)
