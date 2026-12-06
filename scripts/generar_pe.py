@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generador estático de GasolinasHoy Perú (https://pe.gasolinashoy.com).
 Fuente oficial gratuita: Osinergmin Facilito / Reporte Diario SCOP (CSV público oficial).
+Granularidad: Nacional -> Departamento/Provincia (incl. Callao) -> Distrito (>= 2 grifos).
 """
 import csv
 import html
@@ -16,7 +17,7 @@ from urllib.parse import quote_plus
 BASE_URL = "https://pe.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v1"
+ASSET_VER = "20261206v2"
 
 OSINERGMIN_CSV_URL = (
     "https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/"
@@ -27,16 +28,24 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _slugify(texto: str) -> str:
-    t = unicodedata.normalize("NFKD", (texto or "departamento").strip()).encode("ascii", "ignore").decode("ascii")
+    t = unicodedata.normalize("NFKD", (texto or "distrito").strip()).encode("ascii", "ignore").decode("ascii")
     s = re.sub(r"[^a-zA-Z0-9]+", "-", t.lower()).strip("-")
-    return s[:48] or "departamento"
+    return s[:48] or "distrito"
+
+
+def _normalizar_depto(depto_raw: str) -> tuple[str, str]:
+    d = " ".join((depto_raw or "").split()).upper()
+    if "CALLAO" in d:
+        return "Callao (Prov. Const.)", "callao"
+    nombre = d.title()
+    return nombre, _slugify(nombre)
 
 
 def _clasificar_producto(prod: str) -> str | None:
     p = (prod or "").upper()
-    if "GASOHOL REGULAR" in p or "REGULAR" in p and "GASOHOL" in p:
+    if "GASOHOL REGULAR" in p or ("REGULAR" in p and "GASOHOL" in p):
         return "regular"
-    if "GASOHOL PREMIUM" in p or "PREMIUM" in p and "GASOHOL" in p:
+    if "GASOHOL PREMIUM" in p or ("PREMIUM" in p and "GASOHOL" in p):
         return "premium"
     if "DIESEL B5" in p or "DB5" in p or "DIÉSEL" in p or "DIESEL" in p:
         return "diesel"
@@ -45,20 +54,15 @@ def _clasificar_producto(prod: str) -> str | None:
     return None
 
 
-def cargar_grifos_osinergmin(max_bytes: int = 3_500_000) -> list[dict]:
-    req = urllib.request.Request(OSINERGMIN_CSV_URL, headers={"User-Agent": "GasolinasHoyPE/1.0"})
-    chunks: list[bytes] = []
-    total = 0
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        while total < max_bytes:
-            block = resp.read(65536)
-            if not block:
-                break
-            chunks.append(block)
-            total += len(block)
+def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
+    req = urllib.request.Request(
+        OSINERGMIN_CSV_URL,
+        headers={"User-Agent": "GasolinasHoyPE/1.0", "Range": f"bytes=0-{max_bytes - 1}"},
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        raw = resp.read()
 
-    raw_txt = b"".join(chunks).decode("latin-1", errors="ignore")
-    # Descartar última línea potencialmente truncada
+    raw_txt = raw.decode("latin-1", errors="ignore")
     last_nl = raw_txt.rfind("\n")
     if last_nl > 0:
         raw_txt = raw_txt[:last_nl]
@@ -80,23 +84,26 @@ def cargar_grifos_osinergmin(max_bytes: int = 3_500_000) -> list[dict]:
             continue
 
         nombre = " ".join((row.get("RAZÓN SOCIAL") or row.get("RAZON SOCIAL") or "Grifo").split())
-        depto = " ".join((row.get("DEPARTAMENTO") or "").split()).title()
+        depto_raw = row.get("DEPARTAMENTO") or ""
+        if not depto_raw.strip():
+            continue
+        depto, depto_slug = _normalizar_depto(depto_raw)
         prov = " ".join((row.get("PROVINCIA") or "").split()).title()
-        dist = " ".join((row.get("DISTRITO") or "").split()).title()
+        dist = " ".join((row.get("DISTRITO") or "").split()).title() or prov or depto
+        dist_slug = _slugify(dist)
         direccion = " ".join((row.get("DIRECCIÓN") or row.get("DIRECCION") or "").split())
         reg_id = (row.get("REGISTRO DE HIDROCARBUROS") or "").strip()
-        if not depto:
-            continue
 
-        key = f"{reg_id}|{nombre}|{dist}"
+        key = f"{reg_id}|{nombre}|{dist_slug}"
         if key not in agrupado:
             agrupado[key] = {
                 "id": reg_id or key,
                 "nombre": nombre,
                 "departamento": depto,
-                "depto_slug": _slugify(depto),
+                "depto_slug": depto_slug,
                 "provincia": prov,
                 "distrito": dist,
+                "distrito_slug": dist_slug,
                 "direccion": direccion,
                 "regular": 0.0,
                 "premium": 0.0,
@@ -145,6 +152,7 @@ def _nav_html(prefix: str = "") -> str:
       <a class="active" href="{prefix}index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="{prefix}index.html#ranking">Ranking nacional</a>
       <a href="{prefix}index.html#departamentos">Departamentos</a>
+      <a href="{prefix}index.html#distritos">Distritos</a>
     </nav>
     <a class="gr-nav-btn" href="{prefix}index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
@@ -170,7 +178,7 @@ def _render_card(st: dict, media_reg: float) -> str:
     q = quote_plus(f"{st['nombre']} {st['direccion']} {st['distrito']} {st['departamento']} Peru")
     gmaps = f"https://www.google.com/maps/search/?api=1&query={q}"
     amaps = f"https://maps.apple.com/?q={q}"
-    return f"""<article class="station-card" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}" data-glp="{st['glp']:.2f}">
+    return f"""<article class="station-card" data-distrito="{html.escape(st['distrito_slug'])}" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}" data-glp="{st['glp']:.2f}">
   <div>
     <div class="station-brand">{html.escape(st['nombre'])}</div>
     <div class="station-addr">{html.escape(st['direccion'])} · {html.escape(st['distrito'])}, {html.escape(st['departamento'])}</div>
@@ -205,16 +213,47 @@ def generar_sitio() -> None:
     print(f"[PE] Grifos válidos: {len(grifos)} | Media Gasohol Regular: S/ {medias['regular']:.2f}")
 
     por_depto: dict[str, tuple[str, list[dict]]] = {}
+    por_distrito: dict[tuple[str, str], dict] = {}
     for g in grifos:
-        slug = g["depto_slug"]
-        if slug not in por_depto:
-            por_depto[slug] = (g["departamento"], [])
-        por_depto[slug][1].append(g)
+        dslug = g["depto_slug"]
+        if dslug not in por_depto:
+            por_depto[dslug] = (g["departamento"], [])
+        por_depto[dslug][1].append(g)
 
-    deptos_ordenados = sorted(por_depto.items(), key=lambda x: len(x[1][1]), reverse=True)[:24]
+        key_dist = (dslug, g["distrito_slug"])
+        if key_dist not in por_distrito:
+            por_distrito[key_dist] = {
+                "depto_slug": dslug,
+                "depto_nombre": g["departamento"],
+                "dist_slug": g["distrito_slug"],
+                "dist_nombre": g["distrito"],
+                "grifos": [],
+            }
+        por_distrito[key_dist]["grifos"].append(g)
+
+    # Asignar nombre de archivo único para cada distrito con >= 2 grifos
+    distritos_validos = [v for v in por_distrito.values() if len(v["grifos"]) >= 2]
+    distritos_validos.sort(key=lambda x: len(x["grifos"]), reverse=True)
+    used_filenames: set[str] = set()
+    for d in distritos_validos:
+        cand = f"{d['dist_slug']}.html"
+        if cand in used_filenames:
+            cand = f"{d['depto_slug']}-{d['dist_slug']}.html"
+        used_filenames.add(cand)
+        d["filename"] = cand
+
+    distritos_por_depto: dict[str, list[dict]] = {}
+    for d in distritos_validos:
+        distritos_por_depto.setdefault(d["depto_slug"], []).append(d)
+
+    deptos_ordenados = sorted(por_depto.items(), key=lambda x: len(x[1][1]), reverse=True)
+
     index_js_data = [
-        {"n": nombre, "u": f"departamento/{slug}/index.html", "c": len(ests)}
+        {"n": f"{nombre} (Depto.)", "u": f"departamento/{slug}/index.html", "c": len(ests)}
         for slug, (nombre, ests) in deptos_ordenados
+    ] + [
+        {"n": f"{d['dist_nombre']}, {d['depto_nombre']}", "u": f"distrito/{d['filename']}", "c": len(d["grifos"])}
+        for d in distritos_validos
     ]
 
     top_nac = sorted([s for s in grifos if s["regular"] > 0], key=lambda x: x["regular"])[:15]
@@ -222,6 +261,15 @@ def generar_sitio() -> None:
     deptos_links = "\n".join(
         f'<a class="fuel-btn" href="departamento/{slug}/index.html">{html.escape(nombre)} ({len(ests)})</a>'
         for slug, (nombre, ests) in deptos_ordenados
+    )
+    # Destacar Callao y principales distritos en portada
+    dist_destacados = sorted(
+        distritos_validos,
+        key=lambda d: (0 if d["depto_slug"] == "callao" else 1, -len(d["grifos"])),
+    )[:40]
+    distritos_links = "\n".join(
+        f'<a class="fuel-btn" href="distrito/{d["filename"]}">{html.escape(d["dist_nombre"])} · {html.escape(d["depto_nombre"])} ({len(d["grifos"])})</a>'
+        for d in dist_destacados
     )
 
     schema_ld = json.dumps({
@@ -236,7 +284,7 @@ def generar_sitio() -> None:
 
     index_html = f"""{_head_html(
         "Grifos más baratos en Perú hoy · Precios Osinergmin Facilito",
-        "Compara precios oficiales de Gasohol Regular, Premium, Diésel B5 y GLP en Perú con datos públicos de Osinergmin Facilito.",
+        "Compara precios oficiales de Gasohol Regular, Premium, Diésel B5 y GLP en Perú por departamento y distrito con Osinergmin Facilito.",
         f"{BASE_URL}/",
         extra_head=f'<script type="application/ld+json">{schema_ld}</script>',
     )}
@@ -273,13 +321,13 @@ def generar_sitio() -> None:
       <div class="gr-live-pill">
         <span class="gr-pulse-dot"></span>
         <span class="gr-live-tag">EN VIVO</span>
-        <span><strong>{len(grifos)}</strong> grifos Osinergmin</span>
+        <span><strong>{len(grifos)}</strong> grifos Osinergmin · <strong>{len(distritos_validos)}</strong> distritos</span>
       </div>
       <h1 class="gr-h1">Ahorra en cada tanqueada, <span class="gr-h1-accent">en tu ruta.</span></h1>
-      <p class="gr-sub">Precios públicos oficiales de Osinergmin Facilito actualizados ({html.escape(fecha_str)}). Compara Gasohol Regular, Premium, Diésel B5 y GLP en soles (S/).</p>
+      <p class="gr-sub">Precios públicos oficiales de Osinergmin Facilito actualizados ({html.escape(fecha_str)}). Compara Gasohol Regular, Premium, Diésel B5 y GLP por departamento y distrito.</p>
       <div class="gr-actions">
         <a class="gr-btn-primary" href="#buscador">Buscar grifo barato <span>→</span></a>
-        <a class="gr-btn-secondary" href="#departamentos">Ver departamentos</a>
+        <a class="gr-btn-secondary" href="#distritos">Ver distritos y Callao</a>
       </div>
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
@@ -305,8 +353,8 @@ def generar_sitio() -> None:
 
 <main class="wrap">
   <section class="hero" id="buscador">
-    <h2>Buscador por departamento y calculadora de tanque</h2>
-    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ {medias['regular']:.2f}</strong> · Elige combustible y galones de tu tanque.</p>
+    <h2>Buscador por departamento o distrito y calculadora de tanque</h2>
+    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ {medias['regular']:.2f}</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
     <div id="media-ref" data-regular="{medias['regular']:.2f}" data-premium="{medias['premium']:.2f}" data-diesel="{medias['diesel']:.2f}" data-glp="{medias['glp']:.2f}"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
@@ -316,8 +364,8 @@ def generar_sitio() -> None:
     </div>
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
-        <label for="search-muni">Buscar departamento</label>
-        <input id="search-muni" type="search" placeholder="Ej: Lima, Arequipa, Trujillo, Cusco, Piura...">
+        <label for="search-muni">Buscar departamento o distrito</label>
+        <input id="search-muni" type="search" placeholder="Ej: Callao, Bellavista, Ventanilla, Miraflores, Lima, Arequipa...">
       </div>
       <div class="ctrl">
         <label for="calc-litros">Tamaño de tanque (galones)</label>
@@ -328,7 +376,7 @@ def generar_sitio() -> None:
     <div class="kpi-strip">
       <div class="kpi"><div class="lbl">Media Regular</div><div class="val mono" id="kpi-media-val">S/ {medias['regular']:.2f}</div></div>
       <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">S/ {medias['premium']:.2f}</div></div>
-      <div class="kpi"><div class="lbl">Media Diésel B5</div><div class="val mono">S/ {medias['diesel']:.2f}</div></div>
+      <div class="kpi"><div class="lbl">Distritos activos</div><div class="val mono">{len(distritos_validos)}</div></div>
       <div class="kpi"><div class="lbl">Grifos analizados</div><div class="val mono">{len(grifos)}</div></div>
     </div>
   </section>
@@ -339,8 +387,13 @@ def generar_sitio() -> None:
   </section>
 
   <section id="departamentos" style="margin-top:34px;">
-    <h2>Departamentos principales de Perú</h2>
+    <h2>Departamentos y Provincia Constitucional del Callao</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">{deptos_links}</div>
+  </section>
+
+  <section id="distritos" style="margin-top:34px;">
+    <h2>Distritos destacados (incluye Callao y distritos principales)</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">{distritos_links}</div>
   </section>
 </main>
 <script>window.GH_INDEX = {json.dumps(index_js_data, ensure_ascii=False)};</script>
@@ -359,19 +412,29 @@ def generar_sitio() -> None:
         f"{BASE_URL}/cookies.html",
     ]
 
+    # Páginas por Departamento / Callao con selector rápido por Distrito
     for slug, (nombre, ests) in deptos_ordenados:
         ddir = os.path.join(ROOT_DIR, "departamento", slug)
         os.makedirs(ddir, exist_ok=True)
         m_d = _calcular_medias(ests)
-        top_d = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:25]
+        top_d = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:40]
         if not top_d:
-            top_d = ests[:25]
+            top_d = ests[:40]
         d_cards = "\n".join(_render_card(s, m_d["regular"] or medias["regular"]) for s in top_d)
+        dists_depto = sorted({(s["distrito_slug"], s["distrito"]) for s in ests}, key=lambda x: x[1])
+        dist_options = "\n".join(
+            f'<option value="{html.escape(ds)}">{html.escape(dn)}</option>'
+            for ds, dn in dists_depto
+        )
+        dist_pages_links = "\n".join(
+            f'<a class="fuel-btn" href="../../distrito/{dp["filename"]}">{html.escape(dp["dist_nombre"])} ({len(dp["grifos"])})</a>'
+            for dp in sorted(distritos_por_depto.get(slug, []), key=lambda x: x["dist_nombre"])
+        )
         d_url = f"{BASE_URL}/departamento/{slug}/"
         sitemap_urls.append(d_url)
         d_html = f"""{_head_html(
             f"Grifos baratos en {nombre} hoy · Precios Osinergmin",
-            f"Consulta los grifos más económicos en {nombre}. Gasohol Regular S/ {m_d['regular']:.2f}.",
+            f"Consulta los grifos más económicos en {nombre} y filtra por distrito. Gasohol Regular S/ {m_d['regular']:.2f}.",
             d_url,
             prefix="../../",
         )}
@@ -387,13 +450,66 @@ def generar_sitio() -> None:
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
     <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
   </div>
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-distrito">Filtrar por Distrito</label>
+      <select id="filter-distrito">
+        <option value="">Todos los distritos ({len(dists_depto)})</option>
+        {dist_options}
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (galones)</label>
+      <input id="calc-litros" type="number" min="1" max="80" value="12">
+    </div>
+  </div>
   <div class="stations-list">{d_cards}</div>
+  {f'<section style="margin-top:28px;"><h2>Distritos en {html.escape(nombre)}</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">{dist_pages_links}</div></section>' if dist_pages_links else ''}
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de Perú</a></p>
 </main>
 {_footer_html(fecha_str, prefix="../../")}
 </body></html>"""
         with open(os.path.join(ddir, "index.html"), "w", encoding="utf-8") as f:
             f.write(d_html)
+
+    # Páginas estáticas por Distrito (>= 2 grifos)
+    dist_dir = os.path.join(ROOT_DIR, "distrito")
+    os.makedirs(dist_dir, exist_ok=True)
+    for d in distritos_validos:
+        ests = d["grifos"]
+        m_dist = _calcular_medias(ests)
+        top_dist = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])
+        if not top_dist:
+            top_dist = ests
+        dist_cards = "\n".join(_render_card(s, m_dist["regular"] or medias["regular"]) for s in top_dist)
+        dist_url = f"{BASE_URL}/distrito/{d['filename']}"
+        sitemap_urls.append(dist_url)
+        dist_html = f"""{_head_html(
+            f"Grifos baratos en {d['dist_nombre']} ({d['depto_nombre']}) · Precios Osinergmin",
+            f"Precios vigentes de combustibles en {d['dist_nombre']}, {d['depto_nombre']}. Gasohol Regular S/ {m_dist['regular']:.2f}.",
+            dist_url,
+            prefix="../",
+        )}
+<body>
+{_nav_html(prefix="../")}
+<main class="wrap" style="padding-top:24px;">
+  <p><a href="../departamento/{d['depto_slug']}/index.html">← {html.escape(d['depto_nombre'])}</a></p>
+  <h1>Grifos en {html.escape(d['dist_nombre'])} ({html.escape(d['depto_nombre'])})</h1>
+  <p class="lead">Grifos en el distrito: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_dist['regular']:.2f}</strong> · Premium: <strong class="mono">S/ {m_dist['premium']:.2f}</strong> · Diésel B5: <strong class="mono">S/ {m_dist['diesel']:.2f}</strong></p>
+  <div id="media-ref" data-regular="{m_dist['regular']:.2f}" data-premium="{m_dist['premium']:.2f}" data-diesel="{m_dist['diesel']:.2f}" data-glp="{m_dist['glp']:.2f}"></div>
+  <div class="fuel-tabs">
+    <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
+    <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
+    <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
+    <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
+  </div>
+  <div class="stations-list">{dist_cards}</div>
+  <p style="margin-top:24px;"><a href="../index.html">← Volver al buscador nacional de Perú</a></p>
+</main>
+{_footer_html(fecha_str, prefix="../")}
+</body></html>"""
+        with open(os.path.join(dist_dir, d["filename"]), "w", encoding="utf-8") as f:
+            f.write(dist_html)
 
     legal_pages = {
         "aviso-legal.html": (
@@ -450,7 +566,10 @@ def generar_sitio() -> None:
     with open(os.path.join(ROOT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
-    print(f"[PE] Generado correctamente: {len(sitemap_urls)} URLs en sitemap.xml")
+    print(
+        f"[PE] Generado: {len(deptos_ordenados)} departamentos, {len(distritos_validos)} distritos, "
+        f"{len(sitemap_urls)} URLs en sitemap.xml"
+    )
 
 
 if __name__ == "__main__":

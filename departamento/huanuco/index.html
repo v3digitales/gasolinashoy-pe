@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grifos baratos en Huanuco hoy · Precios Osinergmin</title>
-  <meta name="description" content="Consulta los grifos más económicos en Huanuco. Gasohol Regular S/ 14.60.">
+  <meta name="description" content="Consulta los grifos más económicos en Huanuco y filtra por distrito. Gasohol Regular S/ 14.55.">
   <link rel="canonical" href="https://pe.gasolinashoy.com/departamento/huanuco/">
   <meta property="og:locale" content="es_PE">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Grifos baratos en Huanuco hoy · Precios Osinergmin">
-  <meta property="og:description" content="Consulta los grifos más económicos en Huanuco. Gasohol Regular S/ 14.60.">
+  <meta property="og:description" content="Consulta los grifos más económicos en Huanuco y filtra por distrito. Gasohol Regular S/ 14.55.">
   <meta property="og:url" content="https://pe.gasolinashoy.com/departamento/huanuco/">
   <meta property="og:site_name" content="GasolinasHoy Perú">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css?v=20261206v1">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261206v2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   
 </head>
@@ -30,21 +30,57 @@
       <a class="active" href="../../index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="../../index.html#ranking">Ranking nacional</a>
       <a href="../../index.html#departamentos">Departamentos</a>
+      <a href="../../index.html#distritos">Distritos</a>
     </nav>
     <a class="gr-nav-btn" href="../../index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
 </div>
 <main class="wrap" style="padding-top:24px;">
   <h1>Grifos en Huanuco</h1>
-  <p class="lead">Grifos analizados: <strong>21</strong> · Media Regular: <strong class="mono">S/ 14.60</strong> · Premium: <strong class="mono">S/ 15.62</strong> · Diésel B5: <strong class="mono">S/ 14.48</strong></p>
-  <div id="media-ref" data-regular="14.60" data-premium="15.62" data-diesel="14.48" data-glp="0.00"></div>
+  <p class="lead">Grifos analizados: <strong>41</strong> · Media Regular: <strong class="mono">S/ 14.55</strong> · Premium: <strong class="mono">S/ 15.55</strong> · Diésel B5: <strong class="mono">S/ 14.64</strong></p>
+  <div id="media-ref" data-regular="14.55" data-premium="15.55" data-diesel="14.64" data-glp="0.00"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
     <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
   </div>
-  <div class="stations-list"><article class="station-card" data-regular="12.39" data-premium="0.00" data-diesel="13.09" data-glp="0.00">
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-distrito">Filtrar por Distrito</label>
+      <select id="filter-distrito">
+        <option value="">Todos los distritos (23)</option>
+        <option value="amarilis">Amarilis</option>
+<option value="ambo">Ambo</option>
+<option value="castillo-grande">Castillo Grande</option>
+<option value="chavinillo">Chavinillo</option>
+<option value="chinchao">Chinchao</option>
+<option value="churubamba">Churubamba</option>
+<option value="codo-del-pozuzo">Codo Del Pozuzo</option>
+<option value="huacar">Huacar</option>
+<option value="huanuco">Huanuco</option>
+<option value="jose-crespo-y-castillo">Jose Crespo Y Castillo</option>
+<option value="la-union">La Union</option>
+<option value="luyando">Luyando</option>
+<option value="mariano-damaso-beraun">Mariano Damaso Beraun</option>
+<option value="pachas">Pachas</option>
+<option value="panao">Panao</option>
+<option value="pillco-marca">Pillco Marca</option>
+<option value="pucayacu">Pucayacu</option>
+<option value="pueblo-nuevo">Pueblo Nuevo</option>
+<option value="puerto-inca">Puerto Inca</option>
+<option value="rupa-rupa">Rupa-Rupa</option>
+<option value="san-pablo-de-pillao">San Pablo De Pillao</option>
+<option value="san-rafael">San Rafael</option>
+<option value="santa-maria-del-valle">Santa Maria Del Valle</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (galones)</label>
+      <input id="calc-litros" type="number" min="1" max="80" value="12">
+    </div>
+  </div>
+  <div class="stations-list"><article class="station-card" data-distrito="ambo" data-regular="12.39" data-premium="0.00" data-diesel="13.09" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Ambo, Huanuco</div>
@@ -57,11 +93,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 12.39</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.21 · Ahorras S/ 26.52</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.16 · Ahorras S/ 25.92</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ambo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ambo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="12.49" data-premium="0.00" data-diesel="13.19" data-glp="0.00">
+<article class="station-card" data-distrito="ambo" data-regular="12.49" data-premium="0.00" data-diesel="13.19" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Ambo, Huanuco</div>
@@ -74,11 +110,28 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 12.49</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.11 · Ahorras S/ 25.32</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.06 · Ahorras S/ 24.72</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ambo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ambo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="12.80" data-premium="13.30" data-diesel="13.99" data-glp="0.00">
+<article class="station-card" data-distrito="san-pablo-de-pillao" data-regular="12.70" data-premium="13.50" data-diesel="13.50" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · San Pablo De Pillao, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 12.70</strong></span>
+      <span>Premium: <strong class="mono">S/ 13.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.50</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.70</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.85 · Ahorras S/ 22.20</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++San+Pablo+De+Pillao+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++San+Pablo+De+Pillao+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-maria-del-valle" data-regular="12.80" data-premium="13.30" data-diesel="13.99" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Santa Maria Del Valle, Huanuco</div>
@@ -91,11 +144,45 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 12.80</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.80 · Ahorras S/ 21.60</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.75 · Ahorras S/ 21.00</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Santa+Maria+Del+Valle+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Santa+Maria+Del+Valle+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="13.29" data-premium="12.59" data-diesel="13.19" data-glp="0.00">
+<article class="station-card" data-distrito="ambo" data-regular="12.80" data-premium="13.90" data-diesel="13.19" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Ambo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 12.80</strong></span>
+      <span>Premium: <strong class="mono">S/ 13.90</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.19</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.80</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.75 · Ahorras S/ 21.00</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ambo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ambo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-maria-del-valle" data-regular="13.24" data-premium="13.70" data-diesel="13.85" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Santa Maria Del Valle, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.24</strong></span>
+      <span>Premium: <strong class="mono">S/ 13.70</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.85</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.24</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.31 · Ahorras S/ 15.72</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Santa+Maria+Del+Valle+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Santa+Maria+Del+Valle+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="chinchao" data-regular="13.29" data-premium="12.59" data-diesel="13.19" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Chinchao, Huanuco</div>
@@ -108,11 +195,45 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 13.29</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.31 · Ahorras S/ 15.72</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.26 · Ahorras S/ 15.12</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Chinchao+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Chinchao+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="13.39" data-premium="14.59" data-diesel="13.99" data-glp="0.00">
+<article class="station-card" data-distrito="ambo" data-regular="13.29" data-premium="13.99" data-diesel="13.39" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Ambo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.29</strong></span>
+      <span>Premium: <strong class="mono">S/ 13.99</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.39</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.29</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.26 · Ahorras S/ 15.12</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ambo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ambo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="san-rafael" data-regular="13.29" data-premium="0.00" data-diesel="13.49" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · San Rafael, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.29</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.49</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.29</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.26 · Ahorras S/ 15.12</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++San+Rafael+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++San+Rafael+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="pillco-marca" data-regular="13.39" data-premium="14.59" data-diesel="13.99" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Pillco Marca, Huanuco</div>
@@ -125,11 +246,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 13.39</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.21 · Ahorras S/ 14.52</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.16 · Ahorras S/ 13.92</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Pillco+Marca+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Pillco+Marca+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="13.39" data-premium="14.25" data-diesel="14.10" data-glp="0.00">
+<article class="station-card" data-distrito="pillco-marca" data-regular="13.39" data-premium="14.25" data-diesel="14.10" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Pillco Marca, Huanuco</div>
@@ -142,11 +263,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 13.39</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.21 · Ahorras S/ 14.52</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.16 · Ahorras S/ 13.92</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Pillco+Marca+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Pillco+Marca+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="13.49" data-premium="13.99" data-diesel="13.29" data-glp="0.00">
+<article class="station-card" data-distrito="huacar" data-regular="13.49" data-premium="13.99" data-diesel="13.29" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Huacar, Huanuco</div>
@@ -159,11 +280,45 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 13.49</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.11 · Ahorras S/ 13.32</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.06 · Ahorras S/ 12.72</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Huacar+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Huacar+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="13.79" data-premium="14.99" data-diesel="14.59" data-glp="0.00">
+<article class="station-card" data-distrito="churubamba" data-regular="13.49" data-premium="14.49" data-diesel="13.29" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Churubamba, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.49</strong></span>
+      <span>Premium: <strong class="mono">S/ 14.49</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 13.29</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.49</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.06 · Ahorras S/ 12.72</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Churubamba+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Churubamba+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="chavinillo" data-regular="13.50" data-premium="14.50" data-diesel="14.80" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Chavinillo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.50</strong></span>
+      <span>Premium: <strong class="mono">S/ 14.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 14.80</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.50</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.05 · Ahorras S/ 12.60</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Chavinillo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Chavinillo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="pachas" data-regular="13.79" data-premium="14.99" data-diesel="14.59" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Pachas, Huanuco</div>
@@ -176,11 +331,28 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 13.79</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -0.81 · Ahorras S/ 9.72</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -0.76 · Ahorras S/ 9.12</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Pachas+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Pachas+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="14.50" data-premium="15.50" data-diesel="16.00" data-glp="0.00">
+<article class="station-card" data-distrito="huanuco" data-regular="13.99" data-premium="14.89" data-diesel="14.45" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Huanuco, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 13.99</strong></span>
+      <span>Premium: <strong class="mono">S/ 14.89</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 14.45</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 13.99</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -0.56 · Ahorras S/ 6.72</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Huanuco+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Huanuco+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="puerto-inca" data-regular="14.50" data-premium="15.50" data-diesel="16.00" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Puerto Inca, Huanuco</div>
@@ -193,11 +365,28 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 14.50</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -0.10 · Ahorras S/ 1.20</span></div>
+    <div><span class="badge badge-cheap diff-badge">S/ -0.05 · Ahorras S/ 0.60</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Puerto+Inca+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Puerto+Inca+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="14.60" data-premium="16.00" data-diesel="14.99" data-glp="0.00">
+<article class="station-card" data-distrito="la-union" data-regular="14.50" data-premium="0.00" data-diesel="14.60" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · La Union, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 14.50</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 14.60</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 14.50</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -0.05 · Ahorras S/ 0.60</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++La+Union+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++La+Union+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="pueblo-nuevo" data-regular="14.60" data-premium="16.00" data-diesel="14.99" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Pueblo Nuevo, Huanuco</div>
@@ -210,11 +399,45 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 14.60</div>
-    <div><span class="badge badge-mid diff-badge">+0.00 S/ vs media</span></div>
+    <div><span class="badge badge-mid diff-badge">+0.05 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Pueblo+Nuevo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Pueblo+Nuevo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="14.70" data-premium="16.00" data-diesel="15.00" data-glp="0.00">
+<article class="station-card" data-distrito="jose-crespo-y-castillo" data-regular="14.60" data-premium="0.00" data-diesel="14.90" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Jose Crespo Y Castillo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 14.60</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 14.90</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 14.60</div>
+    <div><span class="badge badge-mid diff-badge">+0.05 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Jose+Crespo+Y+Castillo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Jose+Crespo+Y+Castillo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="pucayacu" data-regular="14.60" data-premium="16.00" data-diesel="15.00" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Pucayacu, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 14.60</strong></span>
+      <span>Premium: <strong class="mono">S/ 16.00</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.00</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 14.60</div>
+    <div><span class="badge badge-mid diff-badge">+0.05 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Pucayacu+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Pucayacu+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="jose-crespo-y-castillo" data-regular="14.70" data-premium="16.00" data-diesel="15.00" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Jose Crespo Y Castillo, Huanuco</div>
@@ -227,11 +450,45 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 14.70</div>
-    <div><span class="badge badge-mid diff-badge">+0.10 S/ vs media</span></div>
+    <div><span class="badge badge-mid diff-badge">+0.15 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Jose+Crespo+Y+Castillo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Jose+Crespo+Y+Castillo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="15.50" data-premium="16.50" data-diesel="13.40" data-glp="0.00">
+<article class="station-card" data-distrito="puerto-inca" data-regular="14.70" data-premium="0.00" data-diesel="15.90" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Puerto Inca, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 14.70</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.90</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 14.70</div>
+    <div><span class="badge badge-mid diff-badge">+0.15 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Puerto+Inca+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Puerto+Inca+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="puerto-inca" data-regular="15.00" data-premium="0.00" data-diesel="16.00" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Puerto Inca, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 15.00</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 16.00</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 15.00</div>
+    <div><span class="badge badge-high diff-badge">+0.45 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Puerto+Inca+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Puerto+Inca+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="churubamba" data-regular="15.50" data-premium="16.50" data-diesel="13.40" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Churubamba, Huanuco</div>
@@ -244,11 +501,62 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 15.50</div>
-    <div><span class="badge badge-high diff-badge">+0.90 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+0.95 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Churubamba+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Churubamba+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="15.69" data-premium="16.99" data-diesel="13.59" data-glp="0.00">
+<article class="station-card" data-distrito="codo-del-pozuzo" data-regular="15.50" data-premium="16.50" data-diesel="16.00" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Codo Del Pozuzo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 15.50</strong></span>
+      <span>Premium: <strong class="mono">S/ 16.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 16.00</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 15.50</div>
+    <div><span class="badge badge-high diff-badge">+0.95 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Codo+Del+Pozuzo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Codo+Del+Pozuzo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="codo-del-pozuzo" data-regular="15.50" data-premium="16.50" data-diesel="16.00" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Codo Del Pozuzo, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 15.50</strong></span>
+      <span>Premium: <strong class="mono">S/ 16.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 16.00</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 15.50</div>
+    <div><span class="badge badge-high diff-badge">+0.95 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Codo+Del+Pozuzo+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Codo+Del+Pozuzo+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="panao" data-regular="15.50" data-premium="16.50" data-diesel="15.80" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Panao, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 15.50</strong></span>
+      <span>Premium: <strong class="mono">S/ 16.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.80</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 15.50</div>
+    <div><span class="badge badge-high diff-badge">+0.95 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Panao+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Panao+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="mariano-damaso-beraun" data-regular="15.69" data-premium="16.99" data-diesel="13.59" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Mariano Damaso Beraun, Huanuco</div>
@@ -261,11 +569,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 15.69</div>
-    <div><span class="badge badge-high diff-badge">+1.09 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.14 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Mariano+Damaso+Beraun+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Mariano+Damaso+Beraun+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="15.90" data-premium="16.90" data-diesel="15.90" data-glp="0.00">
+<article class="station-card" data-distrito="huanuco" data-regular="15.90" data-premium="16.90" data-diesel="15.90" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Huanuco, Huanuco</div>
@@ -278,11 +586,28 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 15.90</div>
-    <div><span class="badge badge-high diff-badge">+1.30 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.35 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Huanuco+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Huanuco+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="15.99" data-premium="16.99" data-diesel="15.49" data-glp="0.00">
+<article class="station-card" data-distrito="rupa-rupa" data-regular="15.90" data-premium="17.05" data-diesel="15.80" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Rupa-Rupa, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 15.90</strong></span>
+      <span>Premium: <strong class="mono">S/ 17.05</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.80</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 15.90</div>
+    <div><span class="badge badge-high diff-badge">+1.35 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Rupa-Rupa+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Rupa-Rupa+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="luyando" data-regular="15.99" data-premium="16.99" data-diesel="15.49" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Luyando, Huanuco</div>
@@ -295,11 +620,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 15.99</div>
-    <div><span class="badge badge-high diff-badge">+1.39 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.44 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Luyando+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Luyando+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="16.20" data-premium="17.20" data-diesel="15.70" data-glp="0.00">
+<article class="station-card" data-distrito="castillo-grande" data-regular="16.20" data-premium="17.20" data-diesel="15.70" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Castillo Grande, Huanuco</div>
@@ -312,11 +637,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 16.20</div>
-    <div><span class="badge badge-high diff-badge">+1.60 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.65 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Castillo+Grande+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Castillo+Grande+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="16.20" data-premium="17.20" data-diesel="15.70" data-glp="0.00">
+<article class="station-card" data-distrito="rupa-rupa" data-regular="16.20" data-premium="17.20" data-diesel="15.70" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Rupa-Rupa, Huanuco</div>
@@ -329,11 +654,11 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 16.20</div>
-    <div><span class="badge badge-high diff-badge">+1.60 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.65 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Rupa-Rupa+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Rupa-Rupa+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="16.30" data-premium="17.50" data-diesel="15.50" data-glp="0.00">
+<article class="station-card" data-distrito="rupa-rupa" data-regular="16.30" data-premium="17.50" data-diesel="15.50" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Rupa-Rupa, Huanuco</div>
@@ -346,11 +671,28 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 16.30</div>
-    <div><span class="badge badge-high diff-badge">+1.70 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+1.75 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Rupa-Rupa+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Rupa-Rupa+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="16.70" data-premium="17.85" data-diesel="16.10" data-glp="0.00">
+<article class="station-card" data-distrito="rupa-rupa" data-regular="16.55" data-premium="17.50" data-diesel="15.70" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Rupa-Rupa, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 16.55</strong></span>
+      <span>Premium: <strong class="mono">S/ 17.50</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.70</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 16.55</div>
+    <div><span class="badge badge-high diff-badge">+2.00 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Rupa-Rupa+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Rupa-Rupa+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="rupa-rupa" data-regular="16.70" data-premium="17.85" data-diesel="16.10" data-glp="0.00">
   <div>
     <div class="station-brand">Grifo</div>
     <div class="station-addr"> · Rupa-Rupa, Huanuco</div>
@@ -363,13 +705,41 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">S/ 16.70</div>
-    <div><span class="badge badge-high diff-badge">+2.10 S/ vs media</span></div>
+    <div><span class="badge badge-high diff-badge">+2.15 S/ vs media</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Rupa-Rupa+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Rupa-Rupa+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
+</article>
+<article class="station-card" data-distrito="luyando" data-regular="17.05" data-premium="17.95" data-diesel="15.95" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo</div>
+    <div class="station-addr"> · Luyando, Huanuco</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">S/ 17.05</strong></span>
+      <span>Premium: <strong class="mono">S/ 17.95</strong></span>
+      <span>Diésel B5: <strong class="mono">S/ 15.95</strong></span>
+      <span>GLP: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 17.05</div>
+    <div><span class="badge badge-high diff-badge">+2.50 S/ vs media</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Luyando+Huanuco+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Luyando+Huanuco+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
 </article></div>
+  <section style="margin-top:28px;"><h2>Distritos en Huanuco</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><a class="fuel-btn" href="../../distrito/amarilis.html">Amarilis (2)</a>
+<a class="fuel-btn" href="../../distrito/ambo.html">Ambo (5)</a>
+<a class="fuel-btn" href="../../distrito/churubamba.html">Churubamba (2)</a>
+<a class="fuel-btn" href="../../distrito/codo-del-pozuzo.html">Codo Del Pozuzo (2)</a>
+<a class="fuel-btn" href="../../distrito/huanuco.html">Huanuco (2)</a>
+<a class="fuel-btn" href="../../distrito/jose-crespo-y-castillo.html">Jose Crespo Y Castillo (2)</a>
+<a class="fuel-btn" href="../../distrito/luyando.html">Luyando (2)</a>
+<a class="fuel-btn" href="../../distrito/pillco-marca.html">Pillco Marca (2)</a>
+<a class="fuel-btn" href="../../distrito/puerto-inca.html">Puerto Inca (3)</a>
+<a class="fuel-btn" href="../../distrito/rupa-rupa.html">Rupa-Rupa (5)</a>
+<a class="fuel-btn" href="../../distrito/santa-maria-del-valle.html">Santa Maria Del Valle (2)</a></div></section>
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de Perú</a></p>
 </main>
-<footer><div class="wrap">GasolinasHoy Perú · Fuente oficial: Osinergmin Facilito / SCOP (06/12/2026 10:46).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
+<footer><div class="wrap">GasolinasHoy Perú · Fuente oficial: Osinergmin Facilito / SCOP (06/12/2026 11:05).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="../../cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="../../assets/app.js?v=20261206v1"></script>
+<script src="../../assets/app.js?v=20261206v2"></script>
 </body></html>

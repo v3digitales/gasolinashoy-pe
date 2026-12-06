@@ -46,6 +46,8 @@
     return (isFinite(v) && v >= 1 && v <= 80) ? v : 12;
   }
 
+  var currentDistrito = '';
+
   function updateCards() {
     var galones = getGalones();
     var ref = medios[currentFuel] || 0;
@@ -55,10 +57,12 @@
     }
     document.querySelectorAll('.station-card').forEach(function (card) {
       var p = parseFloat(card.getAttribute('data-' + currentFuel) || '0');
+      var cardDist = card.getAttribute('data-distrito') || '';
+      var distMatch = !currentDistrito || cardDist === currentDistrito;
       var priceBox = card.querySelector('.price-val');
       var diffBadge = card.querySelector('.diff-badge');
       if (!priceBox || !diffBadge) return;
-      if (p > 0) {
+      if (p > 0 && distMatch) {
         card.style.display = '';
         priceBox.textContent = 'S/ ' + p.toFixed(2);
         if (ref > 0) {
@@ -78,6 +82,14 @@
       } else {
         card.style.display = 'none';
       }
+    });
+  }
+
+  var distSelect = document.getElementById('filter-distrito');
+  if (distSelect) {
+    distSelect.addEventListener('change', function () {
+      currentDistrito = distSelect.value || '';
+      updateCards();
     });
   }
 
