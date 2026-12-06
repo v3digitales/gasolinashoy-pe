@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261206v2">
+  <link rel="stylesheet" href="assets/style.css?v=20261206v3">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GasolinasHoy Perú", "url": "https://pe.gasolinashoy.com/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es-PE"}</script>
 </head>
@@ -66,10 +66,10 @@
       <div class="gr-live-pill">
         <span class="gr-pulse-dot"></span>
         <span class="gr-live-tag">EN VIVO</span>
-        <span><strong>2415</strong> grifos Osinergmin · <strong>405</strong> distritos</span>
+        <span><strong>2187</strong> grifos Osinergmin · <strong>372</strong> distritos</span>
       </div>
       <h1 class="gr-h1">Ahorra en cada tanqueada, <span class="gr-h1-accent">en tu ruta.</span></h1>
-      <p class="gr-sub">Precios públicos oficiales de Osinergmin Facilito actualizados (06/12/2026 11:07). Compara Gasohol Regular, Premium, Diésel B5 y GLP por departamento y distrito.</p>
+      <p class="gr-sub">Precios públicos oficiales de Osinergmin Facilito actualizados (06/12/2026 11:17). Compara Gasohol Regular, Premium, Diésel B5 y GLP por departamento y distrito.</p>
       <div class="gr-actions">
         <a class="gr-btn-primary" href="#buscador">Buscar grifo barato <span>→</span></a>
         <a class="gr-btn-secondary" href="#distritos">Ver distritos y Callao</a>
@@ -77,18 +77,28 @@
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
       <div class="gr-iphone-screen">
-        <div class="gr-status-bar"><span>9:41</span><div class="gr-island"></div><span>5G</span></div>
+        <div class="gr-status-bar"><span>Osinergmin</span><span>Perú en vivo</span></div>
         <div class="gr-lens-window">
-          <div id="grLensPin" class="gr-lens-pin">Regular · S/ 14.09</div>
-          <button type="button" class="gr-lens-chip active" data-brand="Regular" data-price="14.09" style="left:14%;top:22%;">Regular · S/ 14.09</button>
-          <button type="button" class="gr-lens-chip" data-brand="Premium" data-price="15.19" style="right:10%;top:24%;">Premium · S/ 15.19</button>
-          <button type="button" class="gr-lens-chip" data-brand="Diésel" data-price="14.60" style="left:12%;bottom:18%;">Diésel · S/ 14.60</button>
+          <svg class="gr-lens-svg" viewBox="0 0 400 260" aria-hidden="true">
+            <rect width="400" height="260" fill="#ECE6DA" />
+            <rect x="20" y="20" width="95" height="65" rx="8" fill="#E1D9C8" />
+            <rect x="140" y="20" width="110" height="65" rx="8" fill="#D7E4C4" />
+            <rect x="275" y="20" width="105" height="65" rx="8" fill="#E1D9C8" />
+            <line x1="0" y1="105" x2="400" y2="105" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="0" x2="125" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="262" y1="0" x2="262" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="105" x2="262" y2="105" stroke="#F6B51E" stroke-width="4" stroke-dasharray="6 4" />
+          </svg>
+          <div id="grLensPin" class="gr-lens-pin">Lima · S/ 13.59/gal</div>
+          <button type="button" class="gr-lens-chip active" data-brand="Lima" data-price="13.59" style="left:12%;top:20%;">Lima · S/ 13.59</button>
+          <button type="button" class="gr-lens-chip" data-brand="Callao" data-price="13.63" style="right:10%;top:22%;">Callao · S/ 13.63</button>
+          <button type="button" class="gr-lens-chip" data-brand="Arequipa" data-price="13.90" style="left:14%;bottom:18%;">Arequipa · S/ 13.90</button>
         </div>
         <div class="gr-sheet">
           <div class="gr-fuel-cards">
-            <div class="gr-fuel-card active"><div class="fn">Regular</div><div class="fp mono">S/ 14.09</div></div>
-            <div class="gr-fuel-card"><div class="fn">Premium</div><div class="fp mono">S/ 15.19</div></div>
-            <div class="gr-fuel-card"><div class="fn">Diésel B5</div><div class="fp mono">S/ 14.60</div></div>
+            <div class="gr-fuel-card active"><div class="fn">Regular (gal)</div><div class="fp mono">S/ 14.07</div></div>
+            <div class="gr-fuel-card"><div class="fn">Premium (gal)</div><div class="fp mono">S/ 15.17</div></div>
+            <div class="gr-fuel-card"><div class="fn">Diésel B5 (gal)</div><div class="fp mono">S/ 14.58</div></div>
           </div>
         </div>
       </div>
@@ -99,8 +109,8 @@
 <main class="wrap">
   <section class="hero" id="buscador">
     <h2>Buscador por departamento o distrito y calculadora de tanque</h2>
-    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ 14.09</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
-    <div id="media-ref" data-regular="14.09" data-premium="15.19" data-diesel="14.60" data-glp="0.00"></div>
+    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ 14.07/gal</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
+    <div id="media-ref" data-regular="14.07" data-premium="15.17" data-diesel="14.58" data-glp="0.00"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
       <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
@@ -117,354 +127,639 @@
         <div id="near-me-status" class="near-me-status" aria-live="polite" hidden></div>
       </div>
       <div class="ctrl">
-        <label for="calc-litros">Tamaño de tanque (galones)</label>
+        <label for="calc-litros" id="calc-label">Tamaño de tanque (galones)</label>
         <input id="calc-litros" type="number" min="1" max="80" value="12">
       </div>
     </div>
     <div id="near-me-results" style="margin-top:14px;"></div>
     <div id="search-results-box" class="search-results"></div>
     <div class="kpi-strip">
-      <div class="kpi"><div class="lbl">Media Regular</div><div class="val mono" id="kpi-media-val">S/ 14.09</div></div>
-      <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">S/ 15.19</div></div>
-      <div class="kpi"><div class="lbl">Distritos activos</div><div class="val mono">405</div></div>
-      <div class="kpi"><div class="lbl">Grifos analizados</div><div class="val mono">2415</div></div>
+      <div class="kpi"><div class="lbl">Media <span id="kpi-fuel-name">Gasohol Regular</span></div><div class="val mono" id="kpi-media-val">S/ 14.07/gal</div></div>
+      <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">S/ 15.17/gal</div></div>
+      <div class="kpi"><div class="lbl">Distritos activos</div><div class="val mono">372</div></div>
+      <div class="kpi"><div class="lbl">Grifos analizados</div><div class="val mono">2187</div></div>
     </div>
   </section>
 
   <section id="ranking" style="margin-top:24px;">
-    <h2>Ranking nacional · Grifos más baratos (Gasohol Regular)</h2>
+    <h2>Ranking nacional · Grifos más baratos (<span id="ranking-fuel-title">Gasohol Regular</span>)</h2>
     <div class="stations-list"><article class="station-card" data-distrito="la-victoria" data-regular="11.39" data-premium="11.98" data-diesel="13.13" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · La Victoria, Lima</div>
+    <div class="station-brand">Petrogroup</div>
+    <div class="station-addr">La Victoria, Lima — Jr. Humboldt Con Prolongacion Huamanga N° 619 (Berma Central)</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.39</strong></span>
-      <span>Premium: <strong class="mono">S/ 11.98</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.13</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.39</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 11.98</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.13</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.39</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.70 · Ahorras S/ 32.40</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++La+Victoria+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++La+Victoria+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.39/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.68/gal · Ahorras S/ 32.16</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Petrogroup+Jr.+Humboldt+Con+Prolongacion+Huamanga+N%C2%B0+619+%28Berma+Central%29+La+Victoria+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Petrogroup+Jr.+Humboldt+Con+Prolongacion+Huamanga+N%C2%B0+619+%28Berma+Central%29+La+Victoria+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="ate" data-regular="11.79" data-premium="12.74" data-diesel="13.29" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Ate, Lima</div>
+    <div class="station-brand">Empresa De Servicios Y Transportes El Negro</div>
+    <div class="station-addr">Ate, Lima — Mz. A Lotes 1, 2, 3, 4, 5 Y 6 Del Programa De Vivienda Y Comercio Las Praderas De Pariachi</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.79</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.74</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.29</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.79</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.74</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.29</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.79</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.30 · Ahorras S/ 27.60</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ate+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ate+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.79/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.28/gal · Ahorras S/ 27.36</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Empresa+De+Servicios+Y+Transportes+El+Negro+Mz.+A+Lotes+1%2C+2%2C+3%2C+4%2C+5+Y+6+Del+Programa+De+Vivienda+Y+Comercio+Las+Praderas+De+Pariachi+Ate+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Empresa+De+Servicios+Y+Transportes+El+Negro+Mz.+A+Lotes+1%2C+2%2C+3%2C+4%2C+5+Y+6+Del+Programa+De+Vivienda+Y+Comercio+Las+Praderas+De+Pariachi+Ate+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="barranca" data-regular="11.80" data-premium="12.50" data-diesel="12.75" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Barranca, Lima</div>
+    <div class="station-brand">Mariano Dueñas Wilson Eliceo</div>
+    <div class="station-addr">Barranca, Lima — Av. Aviación Nº 200-202-204 (Antes Av. Aviación S/N Esquina Con Jr. Los Eucaliptos Y El Pasaje 5 De Lauriama)</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.80</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.50</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 12.75</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.80</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.50</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.75</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.80</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.29 · Ahorras S/ 27.48</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.80/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.27/gal · Ahorras S/ 27.24</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Mariano+Due%C3%B1as+Wilson+Eliceo+Av.+Aviaci%C3%B3n+N%C2%BA+200-202-204+%28Antes+Av.+Aviaci%C3%B3n+S%2FN+Esquina+Con+Jr.+Los+Eucaliptos+Y+El+Pasaje+5+De+Lauriama%29+Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Mariano+Due%C3%B1as+Wilson+Eliceo+Av.+Aviaci%C3%B3n+N%C2%BA+200-202-204+%28Antes+Av.+Aviaci%C3%B3n+S%2FN+Esquina+Con+Jr.+Los+Eucaliptos+Y+El+Pasaje+5+De+Lauriama%29+Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="barranca" data-regular="11.80" data-premium="12.50" data-diesel="12.75" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Barranca, Lima</div>
+    <div class="station-brand">Estacion De Servicios Barranca</div>
+    <div class="station-addr">Barranca, Lima — Sector Paycuan Eps Nueva Esperanza Numero De Parcela 59, Codigo Catastral 8 1958810 03536 Proyecto Nueva Esperanza</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.80</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.50</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 12.75</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.80</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.50</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.75</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.80</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.29 · Ahorras S/ 27.48</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.80/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.27/gal · Ahorras S/ 27.24</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+De+Servicios+Barranca+Sector+Paycuan+Eps+Nueva+Esperanza+Numero+De+Parcela+59%2C+Codigo+Catastral+8+1958810+03536+Proyecto+Nueva+Esperanza+Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+De+Servicios+Barranca+Sector+Paycuan+Eps+Nueva+Esperanza+Numero+De+Parcela+59%2C+Codigo+Catastral+8+1958810+03536+Proyecto+Nueva+Esperanza+Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="ate" data-regular="11.89" data-premium="12.79" data-diesel="13.49" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Ate, Lima</div>
+    <div class="station-brand">Combustibles H&amp;S</div>
+    <div class="station-addr">Ate, Lima — Av. Nicolas Ayllon (Ex Carretera Central) S/N Mz. &quot;B&quot; Lotes 5 Y 5-A U.C. 10022</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.89</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.79</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.49</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.89</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.79</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.49</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.89</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.20 · Ahorras S/ 26.40</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ate+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ate+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.89/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.18/gal · Ahorras S/ 26.16</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Combustibles+H%26S+Av.+Nicolas+Ayllon+%28Ex+Carretera+Central%29+S%2FN+Mz.+%22B%22+Lotes+5+Y+5-A+U.C.+10022+Ate+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Combustibles+H%26S+Av.+Nicolas+Ayllon+%28Ex+Carretera+Central%29+S%2FN+Mz.+%22B%22+Lotes+5+Y+5-A+U.C.+10022+Ate+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="casma" data-regular="11.99" data-premium="12.79" data-diesel="12.39" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Casma, Ancash</div>
+    <div class="station-brand">Estacion De Servicios San Fermin</div>
+    <div class="station-addr">Casma, Ancash — Sector Ch2 Parcela 15 Pampa El Arenal (Carretera Panamericana Norte Casma - Chimbote)</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.99</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.79</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 12.39</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.99</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.79</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.39</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.99</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.10 · Ahorras S/ 25.20</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Casma+Ancash+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Casma+Ancash+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.99/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.08/gal · Ahorras S/ 24.96</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+De+Servicios+San+Fermin+Sector+Ch2+Parcela+15+Pampa+El+Arenal+%28Carretera+Panamericana+Norte+Casma+-+Chimbote%29+Casma+Ancash+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+De+Servicios+San+Fermin+Sector+Ch2+Parcela+15+Pampa+El+Arenal+%28Carretera+Panamericana+Norte+Casma+-+Chimbote%29+Casma+Ancash+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="santa" data-regular="11.99" data-premium="12.79" data-diesel="12.39" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Santa, Ancash</div>
+    <div class="station-brand">Estacion De Servicios Fray Martin</div>
+    <div class="station-addr">Santa, Ancash — Carretera Panamericana Norte Km. 442</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.99</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.79</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 12.39</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.99</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.79</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.39</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.99</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.10 · Ahorras S/ 25.20</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Santa+Ancash+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Santa+Ancash+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.99/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.08/gal · Ahorras S/ 24.96</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+De+Servicios+Fray+Martin+Carretera+Panamericana+Norte+Km.+442+Santa+Ancash+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+De+Servicios+Fray+Martin+Carretera+Panamericana+Norte+Km.+442+Santa+Ancash+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="lince" data-regular="11.99" data-premium="12.99" data-diesel="13.69" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Lince, Lima</div>
+    <div class="station-brand">Gasolineras Gran Prix</div>
+    <div class="station-addr">Lince, Lima — Av. Arenales Nº 1700</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 11.99</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.99</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.69</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 11.99</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.99</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.69</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 11.99</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.10 · Ahorras S/ 25.20</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Lince+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Lince+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-distrito="subtanjalla" data-regular="12.08" data-premium="13.08" data-diesel="13.56" data-glp="0.00">
-  <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Subtanjalla, Ica</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.08</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.08</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.56</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">S/ 12.08</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.01 · Ahorras S/ 24.12</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Subtanjalla+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Subtanjalla+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-distrito="subtanjalla" data-regular="12.08" data-premium="13.08" data-diesel="13.56" data-glp="0.00">
-  <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Subtanjalla, Ica</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.08</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.08</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.56</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">S/ 12.08</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -2.01 · Ahorras S/ 24.12</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Subtanjalla+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Subtanjalla+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 11.99/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -2.08/gal · Ahorras S/ 24.96</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Gasolineras+Gran+Prix+Av.+Arenales+N%C2%BA+1700+Lince+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Gasolineras+Gran+Prix+Av.+Arenales+N%C2%BA+1700+Lince+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="barranca" data-regular="12.10" data-premium="13.29" data-diesel="12.99" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Barranca, Lima</div>
+    <div class="station-brand">Grupo Scj &amp; Onofre&#x27;S</div>
+    <div class="station-addr">Barranca, Lima — Predio Rural Chiu Chiu A. Numero De Parcela 109A Codigo Catastral 04501, Proyecto Nueva Esperanza - Eps. Carretera Panamericana Norte Km 193.45</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.10</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.29</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 12.99</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 12.10</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.29</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.99</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 12.10</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.99 · Ahorras S/ 23.88</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 12.10/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.97/gal · Ahorras S/ 23.64</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grupo+Scj+%26+Onofre%27S+Predio+Rural+Chiu+Chiu+A.+Numero+De+Parcela+109A+Codigo+Catastral+04501%2C+Proyecto+Nueva+Esperanza+-+Eps.+Carretera+Panamericana+Norte+Km+193.45+Barranca+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grupo+Scj+%26+Onofre%27S+Predio+Rural+Chiu+Chiu+A.+Numero+De+Parcela+109A+Codigo+Catastral+04501%2C+Proyecto+Nueva+Esperanza+-+Eps.+Carretera+Panamericana+Norte+Km+193.45+Barranca+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="subtanjalla" data-regular="12.10" data-premium="13.10" data-diesel="13.56" data-glp="0.00">
+  <div>
+    <div class="station-brand">A Tres C Combustibles Ica</div>
+    <div class="station-addr">Subtanjalla, Ica — Carretera Panamericana Sur Parcela N° 40 U.C. 12304</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.10</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.10</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.56</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.10/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.97/gal · Ahorras S/ 23.64</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=A+Tres+C+Combustibles+Ica+Carretera+Panamericana+Sur+Parcela+N%C2%B0+40+U.C.+12304+Subtanjalla+Ica+Peru" data-apple-href="https://maps.apple.com/?q=A+Tres+C+Combustibles+Ica+Carretera+Panamericana+Sur+Parcela+N%C2%B0+40+U.C.+12304+Subtanjalla+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="salas" data-regular="12.10" data-premium="13.10" data-diesel="13.56" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Salas, Ica</div>
+    <div class="station-brand">Estacion De Servicio Los Andes</div>
+    <div class="station-addr">Salas, Ica — Carretera Panamericana Sur Km. 295.4</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.10</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.10</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.56</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 12.10</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.10</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.56</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 12.10</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.99 · Ahorras S/ 23.88</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Salas+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Salas+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 12.10/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.97/gal · Ahorras S/ 23.64</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+De+Servicio+Los+Andes+Carretera+Panamericana+Sur+Km.+295.4+Salas+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+De+Servicio+Los+Andes+Carretera+Panamericana+Sur+Km.+295.4+Salas+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="san-juan-bautista" data-regular="12.12" data-premium="13.12" data-diesel="13.38" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · San Juan Bautista, Ica</div>
+    <div class="station-brand">Grifo Laser</div>
+    <div class="station-addr">San Juan Bautista, Ica — Av. Jorge Chavez Lote 05, Asociacion De Vivienda Los Libertadores (Carretera A San Juan Bautista)</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.12</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.12</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.38</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 12.12</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.12</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.38</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 12.12</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.97 · Ahorras S/ 23.64</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++San+Juan+Bautista+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++San+Juan+Bautista+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 12.12/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.95/gal · Ahorras S/ 23.40</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo+Laser+Av.+Jorge+Chavez+Lote+05%2C+Asociacion+De+Vivienda+Los+Libertadores+%28Carretera+A+San+Juan+Bautista%29+San+Juan+Bautista+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo+Laser+Av.+Jorge+Chavez+Lote+05%2C+Asociacion+De+Vivienda+Los+Libertadores+%28Carretera+A+San+Juan+Bautista%29+San+Juan+Bautista+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="ica" data-regular="12.13" data-premium="13.13" data-diesel="13.50" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · Ica, Ica</div>
+    <div class="station-brand">Negociacion Kio</div>
+    <div class="station-addr">Ica, Ica — Carretera Panamericana Sur Km 301</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.13</strong></span>
-      <span>Premium: <strong class="mono">S/ 13.13</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.50</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 12.13</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.13</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.50</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 12.13</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.96 · Ahorras S/ 23.52</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++Ica+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++Ica+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 12.13/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.94/gal · Ahorras S/ 23.28</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Negociacion+Kio+Carretera+Panamericana+Sur+Km+301+Ica+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Negociacion+Kio+Carretera+Panamericana+Sur+Km+301+Ica+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
 <article class="station-card" data-distrito="san-martin-de-porres" data-regular="12.15" data-premium="12.55" data-diesel="13.10" data-glp="0.00">
   <div>
-    <div class="station-brand">Grifo</div>
-    <div class="station-addr"> · San Martin De Porres, Lima</div>
+    <div class="station-brand">Inversiones Julio Iii</div>
+    <div class="station-addr">San Martin De Porres, Lima — Interseccion Av. Central Y Av. Las Torres Mz. C, Lotes 8, 9, 10 Y 11, Asoc. De Vivienda. Santa Maria De Naranjal.</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">S/ 12.15</strong></span>
-      <span>Premium: <strong class="mono">S/ 12.55</strong></span>
-      <span>Diésel B5: <strong class="mono">S/ 13.10</strong></span>
-      <span>GLP: <strong class="mono">—</strong></span>
+      <span>Regular (gal): <strong class="mono">S/ 12.15</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.55</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.10</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ 12.15</div>
-    <div><span class="badge badge-cheap diff-badge">S/ -1.94 · Ahorras S/ 23.28</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo++San+Martin+De+Porres+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo++San+Martin+De+Porres+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div class="price-val mono">S/ 12.15/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.92/gal · Ahorras S/ 23.04</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Inversiones+Julio+Iii+Interseccion+Av.+Central+Y+Av.+Las+Torres+Mz.+C%2C+Lotes+8%2C+9%2C+10+Y+11%2C+Asoc.+De+Vivienda.+Santa+Maria+De+Naranjal.+San+Martin+De+Porres+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Inversiones+Julio+Iii+Interseccion+Av.+Central+Y+Av.+Las+Torres+Mz.+C%2C+Lotes+8%2C+9%2C+10+Y+11%2C+Asoc.+De+Vivienda.+Santa+Maria+De+Naranjal.+San+Martin+De+Porres+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-cruz-de-cocachacra" data-regular="12.16" data-premium="12.74" data-diesel="13.25" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifo San Roque</div>
+    <div class="station-addr">Santa Cruz De Cocachacra, Lima — Av. Nicolas De Pierola Sur, Lote 2A, Sector Purhuay, Altura Del Km 47.100 De La Carretera Central</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.16</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.74</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.25</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.16/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.91/gal · Ahorras S/ 22.92</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifo+San+Roque+Av.+Nicolas+De+Pierola+Sur%2C+Lote+2A%2C+Sector+Purhuay%2C+Altura+Del+Km+47.100+De+La+Carretera+Central+Santa+Cruz+De+Cocachacra+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifo+San+Roque+Av.+Nicolas+De+Pierola+Sur%2C+Lote+2A%2C+Sector+Purhuay%2C+Altura+Del+Km+47.100+De+La+Carretera+Central+Santa+Cruz+De+Cocachacra+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="tate" data-regular="12.16" data-premium="13.16" data-diesel="13.56" data-glp="0.00">
+  <div>
+    <div class="station-brand">A Tres C Combustibles Ica</div>
+    <div class="station-addr">Tate, Ica — Panamericana Sur M 314.260</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.16</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.16</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.56</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.16/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.91/gal · Ahorras S/ 22.92</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=A+Tres+C+Combustibles+Ica+Panamericana+Sur+M+314.260+Tate+Ica+Peru" data-apple-href="https://maps.apple.com/?q=A+Tres+C+Combustibles+Ica+Panamericana+Sur+M+314.260+Tate+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="subtanjalla" data-regular="12.16" data-premium="13.16" data-diesel="13.56" data-glp="0.00">
+  <div>
+    <div class="station-brand">El Oasis De Ica</div>
+    <div class="station-addr">Subtanjalla, Ica — Carretera Panamericana Sur Nro. S/N Km 298.2</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.16</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.16</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.56</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.16/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.91/gal · Ahorras S/ 22.92</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=El+Oasis+De+Ica+Carretera+Panamericana+Sur+Nro.+S%2FN+Km+298.2+Subtanjalla+Ica+Peru" data-apple-href="https://maps.apple.com/?q=El+Oasis+De+Ica+Carretera+Panamericana+Sur+Nro.+S%2FN+Km+298.2+Subtanjalla+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="ricardo-palma" data-regular="12.17" data-premium="12.75" data-diesel="13.14" data-glp="0.00">
+  <div>
+    <div class="station-brand">San Pedro Combustibles</div>
+    <div class="station-addr">Ricardo Palma, Lima — Carretera Central Km 44.1 - Sector Cupiche</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.17</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.75</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.14</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.17/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.90/gal · Ahorras S/ 22.80</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=San+Pedro+Combustibles+Carretera+Central+Km+44.1+-+Sector+Cupiche+Ricardo+Palma+Lima+Peru" data-apple-href="https://maps.apple.com/?q=San+Pedro+Combustibles+Carretera+Central+Km+44.1+-+Sector+Cupiche+Ricardo+Palma+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="los-olivos" data-regular="12.19" data-premium="12.89" data-diesel="13.43" data-glp="0.00">
+  <div>
+    <div class="station-brand">Gasocentro Aufra -Gaufra</div>
+    <div class="station-addr">Los Olivos, Lima — Av. Universitaria Esquina Con La Av. Naranjal, Manzana A, Lotes 1, 2, 3, 4, 5, 23, 24, 25 Y 26 Del A. H. 19 De Mayo</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.19</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.89</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.43</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.19/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.88/gal · Ahorras S/ 22.56</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Gasocentro+Aufra+-Gaufra+Av.+Universitaria+Esquina+Con+La+Av.+Naranjal%2C+Manzana+A%2C+Lotes+1%2C+2%2C+3%2C+4%2C+5%2C+23%2C+24%2C+25+Y+26+Del+A.+H.+19+De+Mayo+Los+Olivos+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Gasocentro+Aufra+-Gaufra+Av.+Universitaria+Esquina+Con+La+Av.+Naranjal%2C+Manzana+A%2C+Lotes+1%2C+2%2C+3%2C+4%2C+5%2C+23%2C+24%2C+25+Y+26+Del+A.+H.+19+De+Mayo+Los+Olivos+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="carabayllo" data-regular="12.19" data-premium="12.89" data-diesel="13.59" data-glp="0.00">
+  <div>
+    <div class="station-brand">Gasocentro Gast - Gasogast</div>
+    <div class="station-addr">Carabayllo, Lima — Urb. El Boulevard De San Antonio, Mz. D9, Lotes Del 23 Al 30 (Av. José Saco Rojas S/N Esquina Con Av. Comercial)</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.19</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.89</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.59</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.19/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.88/gal · Ahorras S/ 22.56</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Gasocentro+Gast+-+Gasogast+Urb.+El+Boulevard+De+San+Antonio%2C+Mz.+D9%2C+Lotes+Del+23+Al+30+%28Av.+Jos%C3%A9+Saco+Rojas+S%2FN+Esquina+Con+Av.+Comercial%29+Carabayllo+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Gasocentro+Gast+-+Gasogast+Urb.+El+Boulevard+De+San+Antonio%2C+Mz.+D9%2C+Lotes+Del+23+Al+30+%28Av.+Jos%C3%A9+Saco+Rojas+S%2FN+Esquina+Con+Av.+Comercial%29+Carabayllo+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="ate" data-regular="12.20" data-premium="12.99" data-diesel="13.35" data-glp="0.00">
+  <div>
+    <div class="station-brand">Inversiones Purita Calidad</div>
+    <div class="station-addr">Ate, Lima — Av. Circumvalacion Mz. F Lt.8</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.20</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.99</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.35</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.20/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.87/gal · Ahorras S/ 22.44</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Inversiones+Purita+Calidad+Av.+Circumvalacion+Mz.+F+Lt.8+Ate+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Inversiones+Purita+Calidad+Av.+Circumvalacion+Mz.+F+Lt.8+Ate+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="salas" data-regular="12.22" data-premium="13.22" data-diesel="13.16" data-glp="0.00">
+  <div>
+    <div class="station-brand">Gas Peru Guadalupe</div>
+    <div class="station-addr">Salas, Ica — Panamericana Sur Km. 295 - Guadalupe</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.22</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.22</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.16</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.22/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.85/gal · Ahorras S/ 22.20</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Gas+Peru+Guadalupe+Panamericana+Sur+Km.+295+-+Guadalupe+Salas+Ica+Peru" data-apple-href="https://maps.apple.com/?q=Gas+Peru+Guadalupe+Panamericana+Sur+Km.+295+-+Guadalupe+Salas+Ica+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-cruz-de-cocachacra" data-regular="12.22" data-premium="12.80" data-diesel="13.26" data-glp="0.00">
+  <div>
+    <div class="station-brand">Estación De Servicio Corcona</div>
+    <div class="station-addr">Santa Cruz De Cocachacra, Lima — Av. Nicolas De Pierola Sur N° 3404 C.P.C. Pob. Corcona</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.22</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.80</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.26</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.22/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.85/gal · Ahorras S/ 22.20</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n+De+Servicio+Corcona+Av.+Nicolas+De+Pierola+Sur+N%C2%B0+3404+C.P.C.+Pob.+Corcona+Santa+Cruz+De+Cocachacra+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Estaci%C3%B3n+De+Servicio+Corcona+Av.+Nicolas+De+Pierola+Sur+N%C2%B0+3404+C.P.C.+Pob.+Corcona+Santa+Cruz+De+Cocachacra+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="huaral" data-regular="12.23" data-premium="12.90" data-diesel="13.20" data-glp="0.00">
+  <div>
+    <div class="station-brand">Estacion De Servicios Y Gasocentro Esperanza Silycarp Inv</div>
+    <div class="station-addr">Huaral, Lima — Av. Victoria S/N</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.23</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.90</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.20</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.23/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.84/gal · Ahorras S/ 22.08</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+De+Servicios+Y+Gasocentro+Esperanza+Silycarp+Inv+Av.+Victoria+S%2FN+Huaral+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+De+Servicios+Y+Gasocentro+Esperanza+Silycarp+Inv+Av.+Victoria+S%2FN+Huaral+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="los-olivos" data-regular="12.23" data-premium="12.98" data-diesel="13.09" data-glp="0.00">
+  <div>
+    <div class="station-brand">Grifos Tesa</div>
+    <div class="station-addr">Los Olivos, Lima — Av. Alfredo Mendiola N° 6583  6585- 6589  6593  6597  6599, De Los Lotes 16 Y 17, Mz. 2E, Parcelación Residencial Santa Luisa Ii Etapa</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.23</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.98</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.09</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.23/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.84/gal · Ahorras S/ 22.08</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Grifos+Tesa+Av.+Alfredo+Mendiola+N%C2%B0+6583+%C2%96+6585-+6589+%C2%96+6593+%C2%96+6597+%C2%96+6599%2C+De+Los+Lotes+16+Y+17%2C+Mz.+2E%2C+Parcelaci%C3%B3n+Residencial+Santa+Luisa+Ii+Etapa+Los+Olivos+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Grifos+Tesa+Av.+Alfredo+Mendiola+N%C2%B0+6583+%C2%96+6585-+6589+%C2%96+6593+%C2%96+6597+%C2%96+6599%2C+De+Los+Lotes+16+Y+17%2C+Mz.+2E%2C+Parcelaci%C3%B3n+Residencial+Santa+Luisa+Ii+Etapa+Los+Olivos+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="supe" data-regular="12.25" data-premium="13.45" data-diesel="12.95" data-glp="0.00">
+  <div>
+    <div class="station-brand">Estacion 8</div>
+    <div class="station-addr">Supe, Lima — Panamericana Norte Km 190+400 Mt</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.25</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.45</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 12.95</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.25/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.82/gal · Ahorras S/ 21.84</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Estacion+8+Panamericana+Norte+Km+190%2B400+Mt+Supe+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Estacion+8+Panamericana+Norte+Km+190%2B400+Mt+Supe+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-cruz-de-cocachacra" data-regular="12.27" data-premium="12.84" data-diesel="13.24" data-glp="0.00">
+  <div>
+    <div class="station-brand">Mega Estacion Los Delfines Carachacra</div>
+    <div class="station-addr">Santa Cruz De Cocachacra, Lima — Carretera Central Km. 51 Anexo De Carachacra</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.27</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.84</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.24</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.27/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.80/gal · Ahorras S/ 21.60</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Mega+Estacion+Los+Delfines+Carachacra+Carretera+Central+Km.+51+Anexo+De+Carachacra+Santa+Cruz+De+Cocachacra+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Mega+Estacion+Los+Delfines+Carachacra+Carretera+Central+Km.+51+Anexo+De+Carachacra+Santa+Cruz+De+Cocachacra+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="santa-cruz-de-cocachacra" data-regular="12.27" data-premium="0.00" data-diesel="13.24" data-glp="0.00">
+  <div>
+    <div class="station-brand">Inversiones Sol De Huaycan</div>
+    <div class="station-addr">Santa Cruz De Cocachacra, Lima — Carretera Central Km. 52-600, Santa Cruz De Cocachacra</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.27</strong></span>
+      <span>Premium (gal): <strong class="mono">—</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.24</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.27/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.80/gal · Ahorras S/ 21.60</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Inversiones+Sol+De+Huaycan+Carretera+Central+Km.+52-600%2C+Santa+Cruz+De+Cocachacra+Santa+Cruz+De+Cocachacra+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Inversiones+Sol+De+Huaycan+Carretera+Central+Km.+52-600%2C+Santa+Cruz+De+Cocachacra+Santa+Cruz+De+Cocachacra+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="puente-piedra" data-regular="12.29" data-premium="13.39" data-diesel="13.49" data-glp="0.00">
+  <div>
+    <div class="station-brand">Servicentro Pasamayo</div>
+    <div class="station-addr">Puente Piedra, Lima — Carretera Panamericana Norte Km. 34 Y Calle Santa Rosa Mz. K-1, Lote 12, Centro Poblado Zapallal</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.29</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 13.39</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.49</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.29/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.78/gal · Ahorras S/ 21.36</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Servicentro+Pasamayo+Carretera+Panamericana+Norte+Km.+34+Y+Calle+Santa+Rosa+Mz.+K-1%2C+Lote+12%2C+Centro+Poblado+Zapallal+Puente+Piedra+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Servicentro+Pasamayo+Carretera+Panamericana+Norte+Km.+34+Y+Calle+Santa+Rosa+Mz.+K-1%2C+Lote+12%2C+Centro+Poblado+Zapallal+Puente+Piedra+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-distrito="ricardo-palma" data-regular="12.29" data-premium="12.89" data-diesel="13.29" data-glp="0.00">
+  <div>
+    <div class="station-brand">Inversiones E Industrias Mirfer</div>
+    <div class="station-addr">Ricardo Palma, Lima — Kilometro 42.200 Carretera Central</div>
+    <div class="station-meta">
+      <span>Regular (gal): <strong class="mono">S/ 12.29</strong></span>
+      <span>Premium (gal): <strong class="mono">S/ 12.89</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">S/ 13.29</strong></span>
+      <span>GLP (L): <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">S/ 12.29/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
+    <div><span class="badge badge-cheap diff-badge">S/ -1.78/gal · Ahorras S/ 21.36</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Inversiones+E+Industrias+Mirfer+Kilometro+42.200+Carretera+Central+Ricardo+Palma+Lima+Peru" data-apple-href="https://maps.apple.com/?q=Inversiones+E+Industrias+Mirfer+Kilometro+42.200+Carretera+Central+Ricardo+Palma+Lima+Peru" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article></div>
   </section>
 
   <section id="departamentos" style="margin-top:34px;">
     <h2>Departamentos y Provincia Constitucional del Callao</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="departamento/lima/index.html">Lima (376)</a>
-<a class="fuel-btn" href="departamento/puno/index.html">Puno (211)</a>
-<a class="fuel-btn" href="departamento/arequipa/index.html">Arequipa (192)</a>
-<a class="fuel-btn" href="departamento/cusco/index.html">Cusco (149)</a>
-<a class="fuel-btn" href="departamento/la-libertad/index.html">La Libertad (128)</a>
-<a class="fuel-btn" href="departamento/lambayeque/index.html">Lambayeque (122)</a>
-<a class="fuel-btn" href="departamento/ancash/index.html">Ancash (122)</a>
-<a class="fuel-btn" href="departamento/junin/index.html">Junin (122)</a>
-<a class="fuel-btn" href="departamento/piura/index.html">Piura (121)</a>
-<a class="fuel-btn" href="departamento/cajamarca/index.html">Cajamarca (119)</a>
-<a class="fuel-btn" href="departamento/ucayali/index.html">Ucayali (105)</a>
-<a class="fuel-btn" href="departamento/ica/index.html">Ica (93)</a>
-<a class="fuel-btn" href="departamento/san-martin/index.html">San Martin (79)</a>
-<a class="fuel-btn" href="departamento/loreto/index.html">Loreto (78)</a>
-<a class="fuel-btn" href="departamento/ayacucho/index.html">Ayacucho (72)</a>
-<a class="fuel-btn" href="departamento/madre-de-dios/index.html">Madre De Dios (71)</a>
-<a class="fuel-btn" href="departamento/huanuco/index.html">Huanuco (41)</a>
-<a class="fuel-btn" href="departamento/apurimac/index.html">Apurimac (36)</a>
-<a class="fuel-btn" href="departamento/amazonas/index.html">Amazonas (34)</a>
-<a class="fuel-btn" href="departamento/tacna/index.html">Tacna (32)</a>
-<a class="fuel-btn" href="departamento/pasco/index.html">Pasco (29)</a>
-<a class="fuel-btn" href="departamento/callao/index.html">Callao (Prov. Const.) (27)</a>
-<a class="fuel-btn" href="departamento/tumbes/index.html">Tumbes (20)</a>
-<a class="fuel-btn" href="departamento/moquegua/index.html">Moquegua (18)</a>
-<a class="fuel-btn" href="departamento/huancavelica/index.html">Huancavelica (18)</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="departamento/lima/index.html">Lima (Departamento) (357)</a>
+<a class="fuel-btn" href="departamento/puno/index.html">Puno (Departamento) (187)</a>
+<a class="fuel-btn" href="departamento/arequipa/index.html">Arequipa (Departamento) (179)</a>
+<a class="fuel-btn" href="departamento/cusco/index.html">Cusco (Departamento) (121)</a>
+<a class="fuel-btn" href="departamento/la-libertad/index.html">La Libertad (Departamento) (121)</a>
+<a class="fuel-btn" href="departamento/junin/index.html">Junin (Departamento) (113)</a>
+<a class="fuel-btn" href="departamento/piura/index.html">Piura (Departamento) (113)</a>
+<a class="fuel-btn" href="departamento/lambayeque/index.html">Lambayeque (Departamento) (106)</a>
+<a class="fuel-btn" href="departamento/ancash/index.html">Ancash (Departamento) (103)</a>
+<a class="fuel-btn" href="departamento/ucayali/index.html">Ucayali (Departamento) (100)</a>
+<a class="fuel-btn" href="departamento/cajamarca/index.html">Cajamarca (Departamento) (100)</a>
+<a class="fuel-btn" href="departamento/ica/index.html">Ica (Departamento) (88)</a>
+<a class="fuel-btn" href="departamento/san-martin/index.html">San Martin (Departamento) (75)</a>
+<a class="fuel-btn" href="departamento/loreto/index.html">Loreto (Departamento) (73)</a>
+<a class="fuel-btn" href="departamento/madre-de-dios/index.html">Madre De Dios (Departamento) (61)</a>
+<a class="fuel-btn" href="departamento/ayacucho/index.html">Ayacucho (Departamento) (59)</a>
+<a class="fuel-btn" href="departamento/huanuco/index.html">Huanuco (Departamento) (35)</a>
+<a class="fuel-btn" href="departamento/apurimac/index.html">Apurimac (Departamento) (35)</a>
+<a class="fuel-btn" href="departamento/tacna/index.html">Tacna (Departamento) (28)</a>
+<a class="fuel-btn" href="departamento/pasco/index.html">Pasco (Departamento) (27)</a>
+<a class="fuel-btn" href="departamento/callao/index.html">Callao (Provincia Constitucional) (27)</a>
+<a class="fuel-btn" href="departamento/amazonas/index.html">Amazonas (Departamento) (26)</a>
+<a class="fuel-btn" href="departamento/tumbes/index.html">Tumbes (Departamento) (20)</a>
+<a class="fuel-btn" href="departamento/moquegua/index.html">Moquegua (Departamento) (18)</a>
+<a class="fuel-btn" href="departamento/huancavelica/index.html">Huancavelica (Departamento) (15)</a></div>
   </section>
 
   <section id="distritos" style="margin-top:34px;">
     <h2>Distritos destacados (incluye Callao y distritos principales)</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="distrito/callao.html">Callao · Callao (Prov. Const.) (12)</a>
-<a class="fuel-btn" href="distrito/ventanilla.html">Ventanilla · Callao (Prov. Const.) (9)</a>
-<a class="fuel-btn" href="distrito/la-perla.html">La Perla · Callao (Prov. Const.) (3)</a>
-<a class="fuel-btn" href="distrito/callao-bellavista.html">Bellavista · Callao (Prov. Const.) (3)</a>
-<a class="fuel-btn" href="distrito/juliaca.html">Juliaca · Puno (62)</a>
-<a class="fuel-btn" href="distrito/trujillo.html">Trujillo · La Libertad (38)</a>
-<a class="fuel-btn" href="distrito/cajamarca.html">Cajamarca · Cajamarca (31)</a>
-<a class="fuel-btn" href="distrito/calleria.html">Calleria · Ucayali (27)</a>
-<a class="fuel-btn" href="distrito/cerro-colorado.html">Cerro Colorado · Arequipa (26)</a>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="distrito/callao.html">Callao · Callao (12)</a>
+<a class="fuel-btn" href="distrito/ventanilla.html">Ventanilla · Callao (9)</a>
+<a class="fuel-btn" href="distrito/la-perla.html">La Perla · Callao (3)</a>
+<a class="fuel-btn" href="distrito/callao-bellavista.html">Bellavista · Callao (3)</a>
+<a class="fuel-btn" href="distrito/juliaca.html">Juliaca · Puno (56)</a>
+<a class="fuel-btn" href="distrito/trujillo.html">Trujillo · La Libertad (37)</a>
+<a class="fuel-btn" href="distrito/cajamarca.html">Cajamarca · Cajamarca (28)</a>
+<a class="fuel-btn" href="distrito/calleria.html">Calleria · Ucayali (26)</a>
 <a class="fuel-btn" href="distrito/yarinacocha.html">Yarinacocha · Ucayali (25)</a>
+<a class="fuel-btn" href="distrito/cerro-colorado.html">Cerro Colorado · Arequipa (24)</a>
 <a class="fuel-btn" href="distrito/tambopata.html">Tambopata · Madre De Dios (24)</a>
-<a class="fuel-btn" href="distrito/chiclayo.html">Chiclayo · Lambayeque (23)</a>
-<a class="fuel-btn" href="distrito/yurimaguas.html">Yurimaguas · Loreto (23)</a>
+<a class="fuel-btn" href="distrito/chiclayo.html">Chiclayo · Lambayeque (22)</a>
+<a class="fuel-btn" href="distrito/yurimaguas.html">Yurimaguas · Loreto (22)</a>
 <a class="fuel-btn" href="distrito/ate.html">Ate · Lima (21)</a>
-<a class="fuel-btn" href="distrito/jaen.html">Jaen · Cajamarca (19)</a>
-<a class="fuel-btn" href="distrito/huepetuhe.html">Huepetuhe · Madre De Dios (19)</a>
-<a class="fuel-btn" href="distrito/carabayllo.html">Carabayllo · Lima (18)</a>
-<a class="fuel-btn" href="distrito/tacna.html">Tacna · Tacna (18)</a>
-<a class="fuel-btn" href="distrito/san-juan-de-lurigancho.html">San Juan De Lurigancho · Lima (18)</a>
-<a class="fuel-btn" href="distrito/puente-piedra.html">Puente Piedra · Lima (17)</a>
-<a class="fuel-btn" href="distrito/chimbote.html">Chimbote · Ancash (17)</a>
-<a class="fuel-btn" href="distrito/jose-luis-bustamante-y-rivero.html">Jose Luis Bustamante Y Rivero · Arequipa (15)</a>
+<a class="fuel-btn" href="distrito/tacna.html">Tacna · Tacna (17)</a>
+<a class="fuel-btn" href="distrito/jaen.html">Jaen · Cajamarca (17)</a>
+<a class="fuel-btn" href="distrito/san-juan-de-lurigancho.html">San Juan De Lurigancho · Lima (17)</a>
+<a class="fuel-btn" href="distrito/carabayllo.html">Carabayllo · Lima (16)</a>
+<a class="fuel-btn" href="distrito/puente-piedra.html">Puente Piedra · Lima (16)</a>
+<a class="fuel-btn" href="distrito/chimbote.html">Chimbote · Ancash (16)</a>
+<a class="fuel-btn" href="distrito/huepetuhe.html">Huepetuhe · Madre De Dios (16)</a>
 <a class="fuel-btn" href="distrito/san-martin-de-porres.html">San Martin De Porres · Lima (15)</a>
-<a class="fuel-btn" href="distrito/punchana.html">Punchana · Loreto (15)</a>
+<a class="fuel-btn" href="distrito/jose-luis-bustamante-y-rivero.html">Jose Luis Bustamante Y Rivero · Arequipa (14)</a>
 <a class="fuel-btn" href="distrito/manantay.html">Manantay · Ucayali (14)</a>
 <a class="fuel-btn" href="distrito/villa-el-salvador.html">Villa El Salvador · Lima (14)</a>
 <a class="fuel-btn" href="distrito/iquitos.html">Iquitos · Loreto (14)</a>
-<a class="fuel-btn" href="distrito/el-tambo.html">El Tambo · Junin (13)</a>
-<a class="fuel-btn" href="distrito/sullana.html">Sullana · Piura (13)</a>
 <a class="fuel-btn" href="distrito/piura.html">Piura · Piura (13)</a>
 <a class="fuel-btn" href="distrito/arequipa.html">Arequipa · Arequipa (13)</a>
+<a class="fuel-btn" href="distrito/punchana.html">Punchana · Loreto (13)</a>
 <a class="fuel-btn" href="distrito/san-sebastian.html">San Sebastian · Cusco (12)</a>
-<a class="fuel-btn" href="distrito/castilla.html">Castilla · Piura (12)</a>
-<a class="fuel-btn" href="distrito/puno.html">Puno · Puno (12)</a>
-<a class="fuel-btn" href="distrito/la-joya.html">La Joya · Arequipa (12)</a>
+<a class="fuel-btn" href="distrito/el-tambo.html">El Tambo · Junin (12)</a>
 <a class="fuel-btn" href="distrito/majes.html">Majes · Arequipa (12)</a>
-<a class="fuel-btn" href="distrito/padre-abad.html">Padre Abad · Ucayali (12)</a>
-<a class="fuel-btn" href="distrito/ayacucho.html">Ayacucho · Ayacucho (12)</a>
 <a class="fuel-btn" href="distrito/la-victoria.html">La Victoria · Lambayeque (12)</a>
-<a class="fuel-btn" href="distrito/ica.html">Ica · Ica (12)</a></div>
+<a class="fuel-btn" href="distrito/ica.html">Ica · Ica (12)</a>
+<a class="fuel-btn" href="distrito/nuevo-chimbote.html">Nuevo Chimbote · Ancash (12)</a>
+<a class="fuel-btn" href="distrito/san-juan-bautista.html">San Juan Bautista · Loreto (12)</a>
+<a class="fuel-btn" href="distrito/castilla.html">Castilla · Piura (11)</a>
+<a class="fuel-btn" href="distrito/puno.html">Puno · Puno (11)</a>
+<a class="fuel-btn" href="distrito/la-joya.html">La Joya · Arequipa (11)</a>
+<a class="fuel-btn" href="distrito/padre-abad.html">Padre Abad · Ucayali (11)</a></div>
   </section>
 </main>
-<script>window.GH_INDEX = [{"n": "Lima (Depto.)", "u": "departamento/lima/index.html", "c": 376}, {"n": "Puno (Depto.)", "u": "departamento/puno/index.html", "c": 211}, {"n": "Arequipa (Depto.)", "u": "departamento/arequipa/index.html", "c": 192}, {"n": "Cusco (Depto.)", "u": "departamento/cusco/index.html", "c": 149}, {"n": "La Libertad (Depto.)", "u": "departamento/la-libertad/index.html", "c": 128}, {"n": "Lambayeque (Depto.)", "u": "departamento/lambayeque/index.html", "c": 122}, {"n": "Ancash (Depto.)", "u": "departamento/ancash/index.html", "c": 122}, {"n": "Junin (Depto.)", "u": "departamento/junin/index.html", "c": 122}, {"n": "Piura (Depto.)", "u": "departamento/piura/index.html", "c": 121}, {"n": "Cajamarca (Depto.)", "u": "departamento/cajamarca/index.html", "c": 119}, {"n": "Ucayali (Depto.)", "u": "departamento/ucayali/index.html", "c": 105}, {"n": "Ica (Depto.)", "u": "departamento/ica/index.html", "c": 93}, {"n": "San Martin (Depto.)", "u": "departamento/san-martin/index.html", "c": 79}, {"n": "Loreto (Depto.)", "u": "departamento/loreto/index.html", "c": 78}, {"n": "Ayacucho (Depto.)", "u": "departamento/ayacucho/index.html", "c": 72}, {"n": "Madre De Dios (Depto.)", "u": "departamento/madre-de-dios/index.html", "c": 71}, {"n": "Huanuco (Depto.)", "u": "departamento/huanuco/index.html", "c": 41}, {"n": "Apurimac (Depto.)", "u": "departamento/apurimac/index.html", "c": 36}, {"n": "Amazonas (Depto.)", "u": "departamento/amazonas/index.html", "c": 34}, {"n": "Tacna (Depto.)", "u": "departamento/tacna/index.html", "c": 32}, {"n": "Pasco (Depto.)", "u": "departamento/pasco/index.html", "c": 29}, {"n": "Callao (Prov. Const.) (Depto.)", "u": "departamento/callao/index.html", "c": 27}, {"n": "Tumbes (Depto.)", "u": "departamento/tumbes/index.html", "c": 20}, {"n": "Moquegua (Depto.)", "u": "departamento/moquegua/index.html", "c": 18}, {"n": "Huancavelica (Depto.)", "u": "departamento/huancavelica/index.html", "c": 18}, {"n": "Juliaca, Puno", "u": "distrito/juliaca.html", "c": 62}, {"n": "Trujillo, La Libertad", "u": "distrito/trujillo.html", "c": 38}, {"n": "Cajamarca, Cajamarca", "u": "distrito/cajamarca.html", "c": 31}, {"n": "Calleria, Ucayali", "u": "distrito/calleria.html", "c": 27}, {"n": "Cerro Colorado, Arequipa", "u": "distrito/cerro-colorado.html", "c": 26}, {"n": "Yarinacocha, Ucayali", "u": "distrito/yarinacocha.html", "c": 25}, {"n": "Tambopata, Madre De Dios", "u": "distrito/tambopata.html", "c": 24}, {"n": "Chiclayo, Lambayeque", "u": "distrito/chiclayo.html", "c": 23}, {"n": "Yurimaguas, Loreto", "u": "distrito/yurimaguas.html", "c": 23}, {"n": "Ate, Lima", "u": "distrito/ate.html", "c": 21}, {"n": "Jaen, Cajamarca", "u": "distrito/jaen.html", "c": 19}, {"n": "Huepetuhe, Madre De Dios", "u": "distrito/huepetuhe.html", "c": 19}, {"n": "Carabayllo, Lima", "u": "distrito/carabayllo.html", "c": 18}, {"n": "Tacna, Tacna", "u": "distrito/tacna.html", "c": 18}, {"n": "San Juan De Lurigancho, Lima", "u": "distrito/san-juan-de-lurigancho.html", "c": 18}, {"n": "Puente Piedra, Lima", "u": "distrito/puente-piedra.html", "c": 17}, {"n": "Chimbote, Ancash", "u": "distrito/chimbote.html", "c": 17}, {"n": "Jose Luis Bustamante Y Rivero, Arequipa", "u": "distrito/jose-luis-bustamante-y-rivero.html", "c": 15}, {"n": "San Martin De Porres, Lima", "u": "distrito/san-martin-de-porres.html", "c": 15}, {"n": "Punchana, Loreto", "u": "distrito/punchana.html", "c": 15}, {"n": "Manantay, Ucayali", "u": "distrito/manantay.html", "c": 14}, {"n": "Villa El Salvador, Lima", "u": "distrito/villa-el-salvador.html", "c": 14}, {"n": "Iquitos, Loreto", "u": "distrito/iquitos.html", "c": 14}, {"n": "El Tambo, Junin", "u": "distrito/el-tambo.html", "c": 13}, {"n": "Sullana, Piura", "u": "distrito/sullana.html", "c": 13}, {"n": "Piura, Piura", "u": "distrito/piura.html", "c": 13}, {"n": "Arequipa, Arequipa", "u": "distrito/arequipa.html", "c": 13}, {"n": "San Sebastian, Cusco", "u": "distrito/san-sebastian.html", "c": 12}, {"n": "Castilla, Piura", "u": "distrito/castilla.html", "c": 12}, {"n": "Puno, Puno", "u": "distrito/puno.html", "c": 12}, {"n": "La Joya, Arequipa", "u": "distrito/la-joya.html", "c": 12}, {"n": "Majes, Arequipa", "u": "distrito/majes.html", "c": 12}, {"n": "Callao, Callao (Prov. Const.)", "u": "distrito/callao.html", "c": 12}, {"n": "Padre Abad, Ucayali", "u": "distrito/padre-abad.html", "c": 12}, {"n": "Ayacucho, Ayacucho", "u": "distrito/ayacucho.html", "c": 12}, {"n": "La Victoria, Lambayeque", "u": "distrito/la-victoria.html", "c": 12}, {"n": "Ica, Ica", "u": "distrito/ica.html", "c": 12}, {"n": "Nuevo Chimbote, Ancash", "u": "distrito/nuevo-chimbote.html", "c": 12}, {"n": "San Juan Bautista, Loreto", "u": "distrito/san-juan-bautista.html", "c": 12}, {"n": "Inambari, Madre De Dios", "u": "distrito/inambari.html", "c": 11}, {"n": "Lambayeque, Lambayeque", "u": "distrito/lambayeque.html", "c": 11}, {"n": "Huanchaco, La Libertad", "u": "distrito/huanchaco.html", "c": 11}, {"n": "Paucarpata, Arequipa", "u": "distrito/paucarpata.html", "c": 10}, {"n": "Tumbes, Tumbes", "u": "distrito/tumbes.html", "c": 10}, {"n": "Calapuja, Puno", "u": "distrito/calapuja.html", "c": 10}, {"n": "Chulucanas, Piura", "u": "distrito/chulucanas.html", "c": 10}, {"n": "Campoverde, Ucayali", "u": "distrito/campoverde.html", "c": 10}, {"n": "Los Olivos, Lima", "u": "distrito/los-olivos.html", "c": 10}, {"n": "Jose Leonardo Ortiz, Lambayeque", "u": "distrito/jose-leonardo-ortiz.html", "c": 10}, {"n": "La Victoria, Lima", "u": "distrito/lima-la-victoria.html", "c": 10}, {"n": "Comas, Lima", "u": "distrito/comas.html", "c": 10}, {"n": "San Jeronimo, Cusco", "u": "distrito/san-jeronimo.html", "c": 10}, {"n": "Villa Maria Del Triunfo, Lima", "u": "distrito/villa-maria-del-triunfo.html", "c": 10}, {"n": "Sicuani, Cusco", "u": "distrito/sicuani.html", "c": 9}, {"n": "Veintiseis De Octubre, Piura", "u": "distrito/veintiseis-de-octubre.html", "c": 9}, {"n": "Ayaviri, Puno", "u": "distrito/ayaviri.html", "c": 9}, {"n": "Azangaro, Puno", "u": "distrito/azangaro.html", "c": 9}, {"n": "Ilave, Puno", "u": "distrito/ilave.html", "c": 9}, {"n": "Huamachuco, La Libertad", "u": "distrito/huamachuco.html", "c": 9}, {"n": "Huaral, Lima", "u": "distrito/huaral.html", "c": 9}, {"n": "Ventanilla, Callao (Prov. Const.)", "u": "distrito/ventanilla.html", "c": 9}, {"n": "Huaraz, Ancash", "u": "distrito/huaraz.html", "c": 8}, {"n": "Lurin, Lima", "u": "distrito/lurin.html", "c": 8}, {"n": "San Juan De Miraflores, Lima", "u": "distrito/san-juan-de-miraflores.html", "c": 8}, {"n": "Pachacamac, Lima", "u": "distrito/pachacamac.html", "c": 8}, {"n": "Santa Cruz De Cocachacra, Lima", "u": "distrito/santa-cruz-de-cocachacra.html", "c": 8}, {"n": "Moquegua, Moquegua", "u": "distrito/moquegua.html", "c": 8}, {"n": "Juanjui, San Martin", "u": "distrito/juanjui.html", "c": 8}, {"n": "Lurigancho, Lima", "u": "distrito/lurigancho.html", "c": 8}, {"n": "Catacaos, Piura", "u": "distrito/catacaos.html", "c": 8}, {"n": "Lima, Lima", "u": "distrito/lima.html", "c": 8}, {"n": "Pisco, Ica", "u": "distrito/pisco.html", "c": 8}, {"n": "Jesus Nazareno, Ayacucho", "u": "distrito/jesus-nazareno.html", "c": 8}, {"n": "Tocache, San Martin", "u": "distrito/tocache.html", "c": 8}, {"n": "Chilca, Junin", "u": "distrito/chilca.html", "c": 8}, {"n": "Barranca, Lima", "u": "distrito/barranca.html", "c": 8}, {"n": "Andahuaylas, Apurimac", "u": "distrito/andahuaylas.html", "c": 8}, {"n": "Santa Anita, Lima", "u": "distrito/santa-anita.html", "c": 7}, {"n": "Los BaãOs Del Inca, Cajamarca", "u": "distrito/los-baaos-del-inca.html", "c": 7}, {"n": "Mollendo, Arequipa", "u": "distrito/mollendo.html", "c": 7}, {"n": "Moche, La Libertad", "u": "distrito/moche.html", "c": 7}, {"n": "Ilo, Moquegua", "u": "distrito/ilo.html", "c": 7}, {"n": "Echarate, Cusco", "u": "distrito/echarate.html", "c": 7}, {"n": "Tarapoto, San Martin", "u": "distrito/tarapoto.html", "c": 7}, {"n": "Perene, Junin", "u": "distrito/perene.html", "c": 7}, {"n": "Carmen Alto, Ayacucho", "u": "distrito/carmen-alto.html", "c": 7}, {"n": "San Ignacio, Cajamarca", "u": "distrito/san-ignacio.html", "c": 7}, {"n": "Morrope, Lambayeque", "u": "distrito/morrope.html", "c": 7}, {"n": "Macusani, Puno", "u": "distrito/macusani.html", "c": 7}, {"n": "Tarma, Junin", "u": "distrito/tarma.html", "c": 7}, {"n": "Cutervo, Cajamarca", "u": "distrito/cutervo.html", "c": 7}, {"n": "San Vicente De CaãEte, Lima", "u": "distrito/san-vicente-de-caaete.html", "c": 7}, {"n": "Independencia, Ancash", "u": "distrito/independencia.html", "c": 7}, {"n": "Mariano Melgar, Arequipa", "u": "distrito/mariano-melgar.html", "c": 7}, {"n": "Miraflores, Lima", "u": "distrito/miraflores.html", "c": 7}, {"n": "Bagua Grande, Amazonas", "u": "distrito/bagua-grande.html", "c": 7}, {"n": "Ananea, Puno", "u": "distrito/ananea.html", "c": 7}, {"n": "Chancay, Lima", "u": "distrito/chancay.html", "c": 7}, {"n": "Comandante Noel, Ancash", "u": "distrito/comandante-noel.html", "c": 6}, {"n": "Alto Selva Alegre, Arequipa", "u": "distrito/alto-selva-alegre.html", "c": 6}, {"n": "San Antonio, Lima", "u": "distrito/san-antonio.html", "c": 6}, {"n": "Supe, Lima", "u": "distrito/supe.html", "c": 6}, {"n": "Bellavista, San Martin", "u": "distrito/bellavista.html", "c": 6}, {"n": "Viru, La Libertad", "u": "distrito/viru.html", "c": 6}, {"n": "Wanchaq, Cusco", "u": "distrito/wanchaq.html", "c": 6}, {"n": "Huancayo, Junin", "u": "distrito/huancayo.html", "c": 6}, {"n": "Espinar, Cusco", "u": "distrito/espinar.html", "c": 6}, {"n": "Patapo, Lambayeque", "u": "distrito/patapo.html", "c": 6}, {"n": "Pusi, Puno", "u": "distrito/pusi.html", "c": 6}, {"n": "Asia, Lima", "u": "distrito/asia.html", "c": 6}, {"n": "Caracoto, Puno", "u": "distrito/caracoto.html", "c": 6}, {"n": "PariãAs, Piura", "u": "distrito/pariaas.html", "c": 6}, {"n": "La Molina, Lima", "u": "distrito/la-molina.html", "c": 6}, {"n": "Huanta, Ayacucho", "u": "distrito/huanta.html", "c": 6}, {"n": "Vegueta, Lima", "u": "distrito/vegueta.html", "c": 6}, {"n": "Subtanjalla, Ica", "u": "distrito/subtanjalla.html", "c": 6}, {"n": "Las Piedras, Madre De Dios", "u": "distrito/las-piedras.html", "c": 6}, {"n": "Oxapampa, Pasco", "u": "distrito/oxapampa.html", "c": 6}, {"n": "Paita, Piura", "u": "distrito/paita.html", "c": 6}, {"n": "Santa Ana, Cusco", "u": "distrito/santa-ana.html", "c": 6}, {"n": "Mochumi, Lambayeque", "u": "distrito/mochumi.html", "c": 5}, {"n": "Parcona, Ica", "u": "distrito/parcona.html", "c": 5}, {"n": "El Porvenir, La Libertad", "u": "distrito/el-porvenir.html", "c": 5}, {"n": "Cocachacra, Arequipa", "u": "distrito/cocachacra.html", "c": 5}, {"n": "Pucusana, Lima", "u": "distrito/pucusana.html", "c": 5}, {"n": "Ambo, Huanuco", "u": "distrito/ambo.html", "c": 5}, {"n": "Pitipo, Lambayeque", "u": "distrito/pitipo.html", "c": 5}, {"n": "Bagua, Amazonas", "u": "distrito/bagua.html", "c": 5}, {"n": "Chota, Cajamarca", "u": "distrito/chota.html", "c": 5}, {"n": "Nazca, Ica", "u": "distrito/nazca.html", "c": 5}, {"n": "Alexander Von Humbold, Ucayali", "u": "distrito/alexander-von-humbold.html", "c": 5}, {"n": "Chicama, La Libertad", "u": "distrito/chicama.html", "c": 5}, {"n": "Chepen, La Libertad", "u": "distrito/chepen.html", "c": 5}, {"n": "Chincha Alta, Ica", "u": "distrito/chincha-alta.html", "c": 5}, {"n": "Olmos, Lambayeque", "u": "distrito/olmos.html", "c": 5}, {"n": "San Miguel, Puno", "u": "distrito/san-miguel.html", "c": 5}, {"n": "Santiago De Surco, Lima", "u": "distrito/santiago-de-surco.html", "c": 5}, {"n": "Rupa-Rupa, Huanuco", "u": "distrito/rupa-rupa.html", "c": 5}, {"n": "Pangoa, Junin", "u": "distrito/pangoa.html", "c": 5}, {"n": "Grocio Prado, Ica", "u": "distrito/grocio-prado.html", "c": 5}, {"n": "Mala, Lima", "u": "distrito/mala.html", "c": 5}, {"n": "Abancay, Apurimac", "u": "distrito/abancay.html", "c": 5}, {"n": "Caraz, Ancash", "u": "distrito/caraz.html", "c": 5}, {"n": "Pichari, Cusco", "u": "distrito/pichari.html", "c": 5}, {"n": "Laberinto, Madre De Dios", "u": "distrito/laberinto.html", "c": 5}, {"n": "Sachaca, Arequipa", "u": "distrito/sachaca.html", "c": 5}, {"n": "Sechura, Piura", "u": "distrito/sechura.html", "c": 5}, {"n": "Bambamarca, Cajamarca", "u": "distrito/bambamarca.html", "c": 5}, {"n": "Cerro Azul, Lima", "u": "distrito/cerro-azul.html", "c": 5}, {"n": "Andres Avelino Caceres, Ayacucho", "u": "distrito/andres-avelino-caceres.html", "c": 5}, {"n": "Anta, Cusco", "u": "distrito/anta.html", "c": 5}, {"n": "Paracas, Ica", "u": "distrito/paracas.html", "c": 5}, {"n": "Chorrillos, Lima", "u": "distrito/chorrillos.html", "c": 5}, {"n": "Casma, Ancash", "u": "distrito/casma.html", "c": 5}, {"n": "Rio Negro, Junin", "u": "distrito/rio-negro.html", "c": 5}, {"n": "Santo Tomas, Cusco", "u": "distrito/santo-tomas.html", "c": 5}, {"n": "Raymondi, Ucayali", "u": "distrito/raymondi.html", "c": 5}, {"n": "Lucre, Cusco", "u": "distrito/lucre.html", "c": 5}, {"n": "Miraflores, Arequipa", "u": "distrito/arequipa-miraflores.html", "c": 4}, {"n": "Yautan, Ancash", "u": "distrito/yautan.html", "c": 4}, {"n": "Pilcomayo, Junin", "u": "distrito/pilcomayo.html", "c": 4}, {"n": "Aucallama, Lima", "u": "distrito/aucallama.html", "c": 4}, {"n": "Socabaya, Arequipa", "u": "distrito/socabaya.html", "c": 4}, {"n": "Tambo Grande, Piura", "u": "distrito/tambo-grande.html", "c": 4}, {"n": "Dean Valdivia, Arequipa", "u": "distrito/dean-valdivia.html", "c": 4}, {"n": "Guadalupe, La Libertad", "u": "distrito/guadalupe.html", "c": 4}, {"n": "Pedro Galvez, Cajamarca", "u": "distrito/pedro-galvez.html", "c": 4}, {"n": "Oropesa, Cusco", "u": "distrito/oropesa.html", "c": 4}, {"n": "El Agustino, Lima", "u": "distrito/el-agustino.html", "c": 4}, {"n": "Reque, Lambayeque", "u": "distrito/reque.html", "c": 4}, {"n": "Yura, Arequipa", "u": "distrito/yura.html", "c": 4}, {"n": "Victor Larco Herrera, La Libertad", "u": "distrito/victor-larco-herrera.html", "c": 4}, {"n": "Nueva Cajamarca, San Martin", "u": "distrito/nueva-cajamarca.html", "c": 4}, {"n": "Morales, San Martin", "u": "distrito/morales.html", "c": 4}, {"n": "Manseriche, Loreto", "u": "distrito/manseriche.html", "c": 4}, {"n": "Ancon, Lima", "u": "distrito/ancon.html", "c": 4}, {"n": "Pacasmayo, La Libertad", "u": "distrito/pacasmayo.html", "c": 4}, {"n": "Salas, Ica", "u": "distrito/salas.html", "c": 4}, {"n": "San Marcos, Ancash", "u": "distrito/san-marcos.html", "c": 4}, {"n": "FerreãAfe, Lambayeque", "u": "distrito/ferreaafe.html", "c": 4}, {"n": "San Andres, Ica", "u": "distrito/san-andres.html", "c": 4}, {"n": "Mazamari, Junin", "u": "distrito/mazamari.html", "c": 4}, {"n": "Santa, Ancash", "u": "distrito/santa.html", "c": 4}, {"n": "Urubamba, Cusco", "u": "distrito/urubamba.html", "c": 4}, {"n": "Madre De Dios, Madre De Dios", "u": "distrito/madre-de-dios.html", "c": 4}, {"n": "Chala, Arequipa", "u": "distrito/chala.html", "c": 4}, {"n": "Vista Alegre, Ica", "u": "distrito/vista-alegre.html", "c": 4}, {"n": "Challhuahuacho, Apurimac", "u": "distrito/challhuahuacho.html", "c": 4}, {"n": "Independencia, Ica", "u": "distrito/ica-independencia.html", "c": 4}, {"n": "Paucarcolla, Puno", "u": "distrito/paucarcolla.html", "c": 4}, {"n": "Uchiza, San Martin", "u": "distrito/uchiza.html", "c": 4}, {"n": "Chaupimarca, Pasco", "u": "distrito/chaupimarca.html", "c": 4}, {"n": "Samuel Pastor, Arequipa", "u": "distrito/samuel-pastor.html", "c": 4}, {"n": "Pichanaqui, Junin", "u": "distrito/pichanaqui.html", "c": 4}, {"n": "Nuevo Progreso, San Martin", "u": "distrito/nuevo-progreso.html", "c": 4}, {"n": "Chupaca, Junin", "u": "distrito/chupaca.html", "c": 4}, {"n": "Santa Maria, Lima", "u": "distrito/santa-maria.html", "c": 4}, {"n": "Jesus Maria, Lima", "u": "distrito/jesus-maria.html", "c": 4}, {"n": "Huancavelica, Huancavelica", "u": "distrito/huancavelica.html", "c": 4}, {"n": "Concepcion, Junin", "u": "distrito/concepcion.html", "c": 4}, {"n": "Rioja, San Martin", "u": "distrito/rioja.html", "c": 4}, {"n": "Talavera, Apurimac", "u": "distrito/talavera.html", "c": 4}, {"n": "La Peca, Amazonas", "u": "distrito/la-peca.html", "c": 4}, {"n": "Santa Rosa, Ayacucho", "u": "distrito/santa-rosa.html", "c": 4}, {"n": "San Jeronimo, Apurimac", "u": "distrito/apurimac-san-jeronimo.html", "c": 4}, {"n": "Calca, Cusco", "u": "distrito/calca.html", "c": 4}, {"n": "San Miguel, Lima", "u": "distrito/lima-san-miguel.html", "c": 3}, {"n": "La TinguiãA, Ica", "u": "distrito/la-tinguiaa.html", "c": 3}, {"n": "Pacaycasa, Ayacucho", "u": "distrito/pacaycasa.html", "c": 3}, {"n": "Yanatile, Cusco", "u": "distrito/yanatile.html", "c": 3}, {"n": "Pueblo Libre, Lima", "u": "distrito/pueblo-libre.html", "c": 3}, {"n": "Marcavelica, Piura", "u": "distrito/marcavelica.html", "c": 3}, {"n": "Corrales, Tumbes", "u": "distrito/corrales.html", "c": 3}, {"n": "Bellavista, Cajamarca", "u": "distrito/cajamarca-bellavista.html", "c": 3}, {"n": "Paramonga, Lima", "u": "distrito/paramonga.html", "c": 3}, {"n": "Cajabamba, Cajamarca", "u": "distrito/cajabamba.html", "c": 3}, {"n": "La Esperanza, La Libertad", "u": "distrito/la-esperanza.html", "c": 3}, {"n": "Independencia, Lima", "u": "distrito/lima-independencia.html", "c": 3}, {"n": "Imperial, Lima", "u": "distrito/imperial.html", "c": 3}, {"n": "Celendin, Cajamarca", "u": "distrito/celendin.html", "c": 3}, {"n": "Kimbiri, Cusco", "u": "distrito/kimbiri.html", "c": 3}, {"n": "Santa Rosa De Quives, Lima", "u": "distrito/santa-rosa-de-quives.html", "c": 3}, {"n": "Poroy, Cusco", "u": "distrito/poroy.html", "c": 3}, {"n": "Atico, Arequipa", "u": "distrito/atico.html", "c": 3}, {"n": "Moyobamba, San Martin", "u": "distrito/moyobamba.html", "c": 3}, {"n": "Acari, Arequipa", "u": "distrito/acari.html", "c": 3}, {"n": "Quilmana, Lima", "u": "distrito/quilmana.html", "c": 3}, {"n": "Picota, San Martin", "u": "distrito/picota.html", "c": 3}, {"n": "Oyotun, Lambayeque", "u": "distrito/oyotun.html", "c": 3}, {"n": "Santa Cruz, Cajamarca", "u": "distrito/santa-cruz.html", "c": 3}, {"n": "San Borja, Lima", "u": "distrito/san-borja.html", "c": 3}, {"n": "Pacanga, La Libertad", "u": "distrito/pacanga.html", "c": 3}, {"n": "La Perla, Callao (Prov. Const.)", "u": "distrito/la-perla.html", "c": 3}, {"n": "Chao, La Libertad", "u": "distrito/chao.html", "c": 3}, {"n": "Paijan, La Libertad", "u": "distrito/paijan.html", "c": 3}, {"n": "Taraco, Puno", "u": "distrito/taraco.html", "c": 3}, {"n": "Jayanca, Lambayeque", "u": "distrito/jayanca.html", "c": 3}, {"n": "Bellavista, Callao (Prov. Const.)", "u": "distrito/callao-bellavista.html", "c": 3}, {"n": "Tinyahuarco, Pasco", "u": "distrito/tinyahuarco.html", "c": 3}, {"n": "Uchumayo, Arequipa", "u": "distrito/uchumayo.html", "c": 3}, {"n": "Vice, Piura", "u": "distrito/vice.html", "c": 3}, {"n": "KosãIpata, Cusco", "u": "distrito/kosaipata.html", "c": 3}, {"n": "Saylla, Cusco", "u": "distrito/saylla.html", "c": 3}, {"n": "Ocongate, Cusco", "u": "distrito/ocongate.html", "c": 3}, {"n": "Huayucachi, Junin", "u": "distrito/huayucachi.html", "c": 3}, {"n": "Yanahuara, Arequipa", "u": "distrito/yanahuara.html", "c": 3}, {"n": "La Oroya, Junin", "u": "distrito/la-oroya.html", "c": 3}, {"n": "Puerto Inca, Huanuco", "u": "distrito/puerto-inca.html", "c": 3}, {"n": "Pomalca, Lambayeque", "u": "distrito/pomalca.html", "c": 3}, {"n": "Surquillo, Lima", "u": "distrito/surquillo.html", "c": 3}, {"n": "Satipo, Junin", "u": "distrito/satipo.html", "c": 3}, {"n": "Lince, Lima", "u": "distrito/lince.html", "c": 3}, {"n": "Santa Rosa De Sacco, Junin", "u": "distrito/santa-rosa-de-sacco.html", "c": 3}, {"n": "Huaura, Lima", "u": "distrito/huaura.html", "c": 3}, {"n": "Putina, Puno", "u": "distrito/putina.html", "c": 3}, {"n": "Los Morochucos, Ayacucho", "u": "distrito/los-morochucos.html", "c": 3}, {"n": "Coronel Gregorio Albarracin Lanchipa, Tacna", "u": "distrito/coronel-gregorio-albarracin-lanchipa.html", "c": 3}, {"n": "Mariscal Caceres, Arequipa", "u": "distrito/mariscal-caceres.html", "c": 3}, {"n": "Combapata, Cusco", "u": "distrito/combapata.html", "c": 3}, {"n": "Chanchamayo, Junin", "u": "distrito/chanchamayo.html", "c": 3}, {"n": "Santiago, Ica", "u": "distrito/santiago.html", "c": 3}, {"n": "Moro, Ancash", "u": "distrito/moro.html", "c": 3}, {"n": "San Juan Bautista, Ayacucho", "u": "distrito/ayacucho-san-juan-bautista.html", "c": 3}, {"n": "Morropon, Piura", "u": "distrito/morropon.html", "c": 3}, {"n": "Rimac, Lima", "u": "distrito/rimac.html", "c": 3}, {"n": "Monsefu, Lambayeque", "u": "distrito/monsefu.html", "c": 3}, {"n": "Santiago, Cusco", "u": "distrito/cusco-santiago.html", "c": 3}, {"n": "San Isidro, Lima", "u": "distrito/san-isidro.html", "c": 3}, {"n": "Chachapoyas, Amazonas", "u": "distrito/chachapoyas.html", "c": 3}, {"n": "Laredo, La Libertad", "u": "distrito/laredo.html", "c": 3}, {"n": "Cayma, Arequipa", "u": "distrito/cayma.html", "c": 3}, {"n": "La Banda De Shilcayo, San Martin", "u": "distrito/la-banda-de-shilcayo.html", "c": 3}, {"n": "Chincheros, Apurimac", "u": "distrito/chincheros.html", "c": 3}, {"n": "Palca, Junin", "u": "distrito/palca.html", "c": 3}, {"n": "Catac, Ancash", "u": "distrito/catac.html", "c": 3}, {"n": "Irazola, Ucayali", "u": "distrito/irazola.html", "c": 3}, {"n": "Pisac, Cusco", "u": "distrito/pisac.html", "c": 3}, {"n": "Pocollay, Tacna", "u": "distrito/pocollay.html", "c": 3}, {"n": "San Clemente, Ica", "u": "distrito/san-clemente.html", "c": 2}, {"n": "San Luis, Lima", "u": "distrito/san-luis.html", "c": 2}, {"n": "La Arena, Piura", "u": "distrito/la-arena.html", "c": 2}, {"n": "Paucartambo, Cusco", "u": "distrito/paucartambo.html", "c": 2}, {"n": "Ninacaca, Pasco", "u": "distrito/ninacaca.html", "c": 2}, {"n": "Colan, Piura", "u": "distrito/colan.html", "c": 2}, {"n": "Colquemarca, Cusco", "u": "distrito/colquemarca.html", "c": 2}, {"n": "Mancora, Piura", "u": "distrito/mancora.html", "c": 2}, {"n": "MaãAzo, Puno", "u": "distrito/maaazo.html", "c": 2}, {"n": "SaãA, Lambayeque", "u": "distrito/saaa.html", "c": 2}, {"n": "Punta De Bombon, Arequipa", "u": "distrito/punta-de-bombon.html", "c": 2}, {"n": "Canoas De Punta Sal, Tumbes", "u": "distrito/canoas-de-punta-sal.html", "c": 2}, {"n": "Alto Laran, Ica", "u": "distrito/alto-laran.html", "c": 2}, {"n": "Plateria, Puno", "u": "distrito/plateria.html", "c": 2}, {"n": "Tupac Amaru Inca, Ica", "u": "distrito/tupac-amaru-inca.html", "c": 2}, {"n": "Salitral, Piura", "u": "distrito/salitral.html", "c": 2}, {"n": "Eten, Lambayeque", "u": "distrito/eten.html", "c": 2}, {"n": "Buena Vista Alta, Ancash", "u": "distrito/buena-vista-alta.html", "c": 2}, {"n": "Yavari, Loreto", "u": "distrito/yavari.html", "c": 2}, {"n": "Simon Bolivar, Pasco", "u": "distrito/simon-bolivar.html", "c": 2}, {"n": "Umachiri, Puno", "u": "distrito/umachiri.html", "c": 2}, {"n": "Huarmey, Ancash", "u": "distrito/huarmey.html", "c": 2}, {"n": "San Miguel, Cajamarca", "u": "distrito/cajamarca-san-miguel.html", "c": 2}, {"n": "Supe Puerto, Lima", "u": "distrito/supe-puerto.html", "c": 2}, {"n": "Illimo, Lambayeque", "u": "distrito/illimo.html", "c": 2}, {"n": "Yunguyo, Puno", "u": "distrito/yunguyo.html", "c": 2}, {"n": "Munani, Puno", "u": "distrito/munani.html", "c": 2}, {"n": "Chongoyape, Lambayeque", "u": "distrito/chongoyape.html", "c": 2}, {"n": "Jose Crespo Y Castillo, Huanuco", "u": "distrito/jose-crespo-y-castillo.html", "c": 2}, {"n": "Vilque Chico, Puno", "u": "distrito/vilque-chico.html", "c": 2}, {"n": "Pueblo Nuevo, Ica", "u": "distrito/pueblo-nuevo.html", "c": 2}, {"n": "Carhuaz, Ancash", "u": "distrito/carhuaz.html", "c": 2}, {"n": "Cachimayo, Cusco", "u": "distrito/cachimayo.html", "c": 2}, {"n": "Pomata, Puno", "u": "distrito/pomata.html", "c": 2}, {"n": "Pichacani, Puno", "u": "distrito/pichacani.html", "c": 2}, {"n": "Luyando, Huanuco", "u": "distrito/luyando.html", "c": 2}, {"n": "Yanahuanca, Pasco", "u": "distrito/yanahuanca.html", "c": 2}, {"n": "Yonan, Cajamarca", "u": "distrito/yonan.html", "c": 2}, {"n": "Ricardo Palma, Lima", "u": "distrito/ricardo-palma.html", "c": 2}, {"n": "El Carmen, Ica", "u": "distrito/el-carmen.html", "c": 2}, {"n": "Ayna, Ayacucho", "u": "distrito/ayna.html", "c": 2}, {"n": "Uraca, Arequipa", "u": "distrito/uraca.html", "c": 2}, {"n": "Santa Eulalia, Lima", "u": "distrito/santa-eulalia.html", "c": 2}, {"n": "Cacatachi, San Martin", "u": "distrito/cacatachi.html", "c": 2}, {"n": "Huari, Ancash", "u": "distrito/huari.html", "c": 2}, {"n": "Ticapampa, Ancash", "u": "distrito/ticapampa.html", "c": 2}, {"n": "Tiabaya, Arequipa", "u": "distrito/tiabaya.html", "c": 2}, {"n": "Daniel Hernandez, Huancavelica", "u": "distrito/daniel-hernandez.html", "c": 2}, {"n": "Humay, Ica", "u": "distrito/humay.html", "c": 2}, {"n": "Carhuamayo, Junin", "u": "distrito/carhuamayo.html", "c": 2}, {"n": "Pampas, Huancavelica", "u": "distrito/pampas.html", "c": 2}, {"n": "Jacobo Hunter, Arequipa", "u": "distrito/jacobo-hunter.html", "c": 2}, {"n": "Pillco Marca, Huanuco", "u": "distrito/pillco-marca.html", "c": 2}, {"n": "Yungar, Ancash", "u": "distrito/yungar.html", "c": 2}, {"n": "Tayabamba, La Libertad", "u": "distrito/tayabamba.html", "c": 2}, {"n": "Los Organos, Piura", "u": "distrito/los-organos.html", "c": 2}, {"n": "Nauta, Loreto", "u": "distrito/nauta.html", "c": 2}, {"n": "La Union, Piura", "u": "distrito/la-union.html", "c": 2}, {"n": "Nieva, Amazonas", "u": "distrito/nieva.html", "c": 2}, {"n": "Jauja, Junin", "u": "distrito/jauja.html", "c": 2}, {"n": "Ite, Tacna", "u": "distrito/ite.html", "c": 2}, {"n": "Churubamba, Huanuco", "u": "distrito/churubamba.html", "c": 2}, {"n": "Santa Maria Del Valle, Huanuco", "u": "distrito/santa-maria-del-valle.html", "c": 2}, {"n": "Coviriali, Junin", "u": "distrito/coviriali.html", "c": 2}, {"n": "Acolla, Junin", "u": "distrito/acolla.html", "c": 2}, {"n": "Socota, Cajamarca", "u": "distrito/socota.html", "c": 2}, {"n": "NepeãA, Ancash", "u": "distrito/nepeaa.html", "c": 2}, {"n": "Bella Union, Arequipa", "u": "distrito/bella-union.html", "c": 2}, {"n": "Amarilis, Huanuco", "u": "distrito/amarilis.html", "c": 2}, {"n": "Sapallanga, Junin", "u": "distrito/sapallanga.html", "c": 2}, {"n": "San Miguel, Ayacucho", "u": "distrito/ayacucho-san-miguel.html", "c": 2}, {"n": "San Hilarion, San Martin", "u": "distrito/san-hilarion.html", "c": 2}, {"n": "Callayuc, Cajamarca", "u": "distrito/callayuc.html", "c": 2}, {"n": "Huanuco, Huanuco", "u": "distrito/huanuco.html", "c": 2}, {"n": "Mariano Nicolas Valcarcel, Arequipa", "u": "distrito/mariano-nicolas-valcarcel.html", "c": 2}, {"n": "Ignacio Escudero, Piura", "u": "distrito/ignacio-escudero.html", "c": 2}, {"n": "Belen, Loreto", "u": "distrito/belen.html", "c": 2}, {"n": "Huaytara, Huancavelica", "u": "distrito/huaytara.html", "c": 2}, {"n": "Hualhuas, Junin", "u": "distrito/hualhuas.html", "c": 2}, {"n": "Quellouno, Cusco", "u": "distrito/quellouno.html", "c": 2}, {"n": "Cieneguilla, Lima", "u": "distrito/cieneguilla.html", "c": 2}, {"n": "Puerto Bermudez, Pasco", "u": "distrito/puerto-bermudez.html", "c": 2}, {"n": "Chuquibambilla, Apurimac", "u": "distrito/chuquibambilla.html", "c": 2}, {"n": "Pomabamba, Ancash", "u": "distrito/pomabamba.html", "c": 2}, {"n": "Chacas, Ancash", "u": "distrito/chacas.html", "c": 2}, {"n": "Llacanora, Cajamarca", "u": "distrito/llacanora.html", "c": 2}, {"n": "Chilca, Lima", "u": "distrito/lima-chilca.html", "c": 2}, {"n": "Desaguadero, Puno", "u": "distrito/desaguadero.html", "c": 2}, {"n": "Shamboyacu, San Martin", "u": "distrito/shamboyacu.html", "c": 2}, {"n": "Pacucha, Apurimac", "u": "distrito/pacucha.html", "c": 2}, {"n": "Islay, Arequipa", "u": "distrito/islay.html", "c": 2}, {"n": "Parcoy, La Libertad", "u": "distrito/parcoy.html", "c": 2}, {"n": "Zepita, Puno", "u": "distrito/zepita.html", "c": 2}, {"n": "Cusco, Cusco", "u": "distrito/cusco.html", "c": 2}, {"n": "Acora, Puno", "u": "distrito/acora.html", "c": 2}, {"n": "NuãOa, Puno", "u": "distrito/nuaoa.html", "c": 2}, {"n": "Yanahuaya, Puno", "u": "distrito/yanahuaya.html", "c": 2}, {"n": "Chaparra, Arequipa", "u": "distrito/chaparra.html", "c": 2}, {"n": "Orcotuna, Junin", "u": "distrito/orcotuna.html", "c": 2}, {"n": "San Jeronimo De Tunan, Junin", "u": "distrito/san-jeronimo-de-tunan.html", "c": 2}, {"n": "Pucyura, Cusco", "u": "distrito/pucyura.html", "c": 2}, {"n": "Yanacancha, Pasco", "u": "distrito/yanacancha.html", "c": 2}, {"n": "Zorritos, Tumbes", "u": "distrito/zorritos.html", "c": 2}, {"n": "Saman, Puno", "u": "distrito/saman.html", "c": 2}, {"n": "Tucume, Lambayeque", "u": "distrito/tucume.html", "c": 2}, {"n": "Masin, Ancash", "u": "distrito/masin.html", "c": 2}, {"n": "Samanco, Ancash", "u": "distrito/samanco.html", "c": 2}, {"n": "Sayan, Lima", "u": "distrito/sayan.html", "c": 2}, {"n": "Recuay, Ancash", "u": "distrito/recuay.html", "c": 2}, {"n": "Ccatca, Cusco", "u": "distrito/ccatca.html", "c": 2}, {"n": "Huancane, Puno", "u": "distrito/huancane.html", "c": 2}, {"n": "Huancan, Junin", "u": "distrito/huancan.html", "c": 2}, {"n": "Yungay, Ancash", "u": "distrito/yungay.html", "c": 2}, {"n": "Codo Del Pozuzo, Huanuco", "u": "distrito/codo-del-pozuzo.html", "c": 2}, {"n": "Aplao, Arequipa", "u": "distrito/aplao.html", "c": 2}, {"n": "Puquio, Ayacucho", "u": "distrito/puquio.html", "c": 2}, {"n": "Saposoa, San Martin", "u": "distrito/saposoa.html", "c": 2}, {"n": "Palpa, Ica", "u": "distrito/palpa.html", "c": 2}, {"n": "Mollebaya, Arequipa", "u": "distrito/mollebaya.html", "c": 2}, {"n": "San Nicolas, Amazonas", "u": "distrito/san-nicolas.html", "c": 2}, {"n": "Magdalena, Cajamarca", "u": "distrito/magdalena.html", "c": 2}, {"n": "Jazan, Amazonas", "u": "distrito/jazan.html", "c": 2}, {"n": "Matahuasi, Junin", "u": "distrito/matahuasi.html", "c": 2}, {"n": "Paucartambo, Pasco", "u": "distrito/pasco-paucartambo.html", "c": 2}, {"n": "Sandia, Puno", "u": "distrito/sandia.html", "c": 2}, {"n": "El Milagro, Amazonas", "u": "distrito/el-milagro.html", "c": 2}, {"n": "UniãN AshãNinka, Cusco", "u": "distrito/unian-ashaninka.html", "c": 2}];</script>
-<footer><div class="wrap">GasolinasHoy Perú · Fuente oficial: Osinergmin Facilito / SCOP (06/12/2026 11:07).<div class="gh-footer-links"><a href="sobre-nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></div></footer>
+<script>window.GH_INDEX = [{"n": "Lima (Departamento)", "u": "departamento/lima/index.html", "c": 357}, {"n": "Puno (Departamento)", "u": "departamento/puno/index.html", "c": 187}, {"n": "Arequipa (Departamento)", "u": "departamento/arequipa/index.html", "c": 179}, {"n": "Cusco (Departamento)", "u": "departamento/cusco/index.html", "c": 121}, {"n": "La Libertad (Departamento)", "u": "departamento/la-libertad/index.html", "c": 121}, {"n": "Junin (Departamento)", "u": "departamento/junin/index.html", "c": 113}, {"n": "Piura (Departamento)", "u": "departamento/piura/index.html", "c": 113}, {"n": "Lambayeque (Departamento)", "u": "departamento/lambayeque/index.html", "c": 106}, {"n": "Ancash (Departamento)", "u": "departamento/ancash/index.html", "c": 103}, {"n": "Ucayali (Departamento)", "u": "departamento/ucayali/index.html", "c": 100}, {"n": "Cajamarca (Departamento)", "u": "departamento/cajamarca/index.html", "c": 100}, {"n": "Ica (Departamento)", "u": "departamento/ica/index.html", "c": 88}, {"n": "San Martin (Departamento)", "u": "departamento/san-martin/index.html", "c": 75}, {"n": "Loreto (Departamento)", "u": "departamento/loreto/index.html", "c": 73}, {"n": "Madre De Dios (Departamento)", "u": "departamento/madre-de-dios/index.html", "c": 61}, {"n": "Ayacucho (Departamento)", "u": "departamento/ayacucho/index.html", "c": 59}, {"n": "Huanuco (Departamento)", "u": "departamento/huanuco/index.html", "c": 35}, {"n": "Apurimac (Departamento)", "u": "departamento/apurimac/index.html", "c": 35}, {"n": "Tacna (Departamento)", "u": "departamento/tacna/index.html", "c": 28}, {"n": "Pasco (Departamento)", "u": "departamento/pasco/index.html", "c": 27}, {"n": "Callao (Provincia Constitucional)", "u": "departamento/callao/index.html", "c": 27}, {"n": "Amazonas (Departamento)", "u": "departamento/amazonas/index.html", "c": 26}, {"n": "Tumbes (Departamento)", "u": "departamento/tumbes/index.html", "c": 20}, {"n": "Moquegua (Departamento)", "u": "departamento/moquegua/index.html", "c": 18}, {"n": "Huancavelica (Departamento)", "u": "departamento/huancavelica/index.html", "c": 15}, {"n": "Juliaca — Distrito (Puno)", "u": "distrito/juliaca.html", "c": 56}, {"n": "Trujillo — Distrito (La Libertad)", "u": "distrito/trujillo.html", "c": 37}, {"n": "Cajamarca — Distrito (Cajamarca)", "u": "distrito/cajamarca.html", "c": 28}, {"n": "Calleria — Distrito (Ucayali)", "u": "distrito/calleria.html", "c": 26}, {"n": "Yarinacocha — Distrito (Ucayali)", "u": "distrito/yarinacocha.html", "c": 25}, {"n": "Cerro Colorado — Distrito (Arequipa)", "u": "distrito/cerro-colorado.html", "c": 24}, {"n": "Tambopata — Distrito (Madre De Dios)", "u": "distrito/tambopata.html", "c": 24}, {"n": "Chiclayo — Distrito (Lambayeque)", "u": "distrito/chiclayo.html", "c": 22}, {"n": "Yurimaguas — Distrito (Loreto)", "u": "distrito/yurimaguas.html", "c": 22}, {"n": "Ate — Distrito (Lima)", "u": "distrito/ate.html", "c": 21}, {"n": "Tacna — Distrito (Tacna)", "u": "distrito/tacna.html", "c": 17}, {"n": "Jaen — Distrito (Cajamarca)", "u": "distrito/jaen.html", "c": 17}, {"n": "San Juan De Lurigancho — Distrito (Lima)", "u": "distrito/san-juan-de-lurigancho.html", "c": 17}, {"n": "Carabayllo — Distrito (Lima)", "u": "distrito/carabayllo.html", "c": 16}, {"n": "Puente Piedra — Distrito (Lima)", "u": "distrito/puente-piedra.html", "c": 16}, {"n": "Chimbote — Distrito (Ancash)", "u": "distrito/chimbote.html", "c": 16}, {"n": "Huepetuhe — Distrito (Madre De Dios)", "u": "distrito/huepetuhe.html", "c": 16}, {"n": "San Martin De Porres — Distrito (Lima)", "u": "distrito/san-martin-de-porres.html", "c": 15}, {"n": "Jose Luis Bustamante Y Rivero — Distrito (Arequipa)", "u": "distrito/jose-luis-bustamante-y-rivero.html", "c": 14}, {"n": "Manantay — Distrito (Ucayali)", "u": "distrito/manantay.html", "c": 14}, {"n": "Villa El Salvador — Distrito (Lima)", "u": "distrito/villa-el-salvador.html", "c": 14}, {"n": "Iquitos — Distrito (Loreto)", "u": "distrito/iquitos.html", "c": 14}, {"n": "Piura — Distrito (Piura)", "u": "distrito/piura.html", "c": 13}, {"n": "Arequipa — Distrito (Arequipa)", "u": "distrito/arequipa.html", "c": 13}, {"n": "Punchana — Distrito (Loreto)", "u": "distrito/punchana.html", "c": 13}, {"n": "San Sebastian — Distrito (Cusco)", "u": "distrito/san-sebastian.html", "c": 12}, {"n": "El Tambo — Distrito (Junin)", "u": "distrito/el-tambo.html", "c": 12}, {"n": "Majes — Distrito (Arequipa)", "u": "distrito/majes.html", "c": 12}, {"n": "Callao — Distrito (Callao)", "u": "distrito/callao.html", "c": 12}, {"n": "La Victoria — Distrito (Lambayeque)", "u": "distrito/la-victoria.html", "c": 12}, {"n": "Ica — Distrito (Ica)", "u": "distrito/ica.html", "c": 12}, {"n": "Nuevo Chimbote — Distrito (Ancash)", "u": "distrito/nuevo-chimbote.html", "c": 12}, {"n": "San Juan Bautista — Distrito (Loreto)", "u": "distrito/san-juan-bautista.html", "c": 12}, {"n": "Castilla — Distrito (Piura)", "u": "distrito/castilla.html", "c": 11}, {"n": "Puno — Distrito (Puno)", "u": "distrito/puno.html", "c": 11}, {"n": "La Joya — Distrito (Arequipa)", "u": "distrito/la-joya.html", "c": 11}, {"n": "Padre Abad — Distrito (Ucayali)", "u": "distrito/padre-abad.html", "c": 11}, {"n": "Huanchaco — Distrito (La Libertad)", "u": "distrito/huanchaco.html", "c": 11}, {"n": "Ayacucho — Distrito (Ayacucho)", "u": "distrito/ayacucho.html", "c": 11}, {"n": "Sullana — Distrito (Piura)", "u": "distrito/sullana.html", "c": 10}, {"n": "Tumbes — Distrito (Tumbes)", "u": "distrito/tumbes.html", "c": 10}, {"n": "Lambayeque — Distrito (Lambayeque)", "u": "distrito/lambayeque.html", "c": 10}, {"n": "Chulucanas — Distrito (Piura)", "u": "distrito/chulucanas.html", "c": 10}, {"n": "Campoverde — Distrito (Ucayali)", "u": "distrito/campoverde.html", "c": 10}, {"n": "La Victoria — Distrito (Lima)", "u": "distrito/lima-la-victoria.html", "c": 10}, {"n": "Comas — Distrito (Lima)", "u": "distrito/comas.html", "c": 10}, {"n": "San Jeronimo — Distrito (Cusco)", "u": "distrito/san-jeronimo.html", "c": 10}, {"n": "Villa Maria Del Triunfo — Distrito (Lima)", "u": "distrito/villa-maria-del-triunfo.html", "c": 10}, {"n": "Paucarpata — Distrito (Arequipa)", "u": "distrito/paucarpata.html", "c": 9}, {"n": "Sicuani — Distrito (Cusco)", "u": "distrito/sicuani.html", "c": 9}, {"n": "Calapuja — Distrito (Puno)", "u": "distrito/calapuja.html", "c": 9}, {"n": "Veintiseis De Octubre — Distrito (Piura)", "u": "distrito/veintiseis-de-octubre.html", "c": 9}, {"n": "Los Olivos — Distrito (Lima)", "u": "distrito/los-olivos.html", "c": 9}, {"n": "Ilave — Distrito (Puno)", "u": "distrito/ilave.html", "c": 9}, {"n": "Jose Leonardo Ortiz — Distrito (Lambayeque)", "u": "distrito/jose-leonardo-ortiz.html", "c": 9}, {"n": "Huaral — Distrito (Lima)", "u": "distrito/huaral.html", "c": 9}, {"n": "Ventanilla — Distrito (Callao)", "u": "distrito/ventanilla.html", "c": 9}, {"n": "Lurin — Distrito (Lima)", "u": "distrito/lurin.html", "c": 8}, {"n": "Inambari — Distrito (Madre De Dios)", "u": "distrito/inambari.html", "c": 8}, {"n": "Pachacamac — Distrito (Lima)", "u": "distrito/pachacamac.html", "c": 8}, {"n": "Moquegua — Distrito (Moquegua)", "u": "distrito/moquegua.html", "c": 8}, {"n": "Ayaviri — Distrito (Puno)", "u": "distrito/ayaviri.html", "c": 8}, {"n": "Juanjui — Distrito (San Martin)", "u": "distrito/juanjui.html", "c": 8}, {"n": "Lurigancho — Distrito (Lima)", "u": "distrito/lurigancho.html", "c": 8}, {"n": "Catacaos — Distrito (Piura)", "u": "distrito/catacaos.html", "c": 8}, {"n": "Lima — Distrito (Lima)", "u": "distrito/lima.html", "c": 8}, {"n": "Azangaro — Distrito (Puno)", "u": "distrito/azangaro.html", "c": 8}, {"n": "Jesus Nazareno — Distrito (Ayacucho)", "u": "distrito/jesus-nazareno.html", "c": 8}, {"n": "Huamachuco — Distrito (La Libertad)", "u": "distrito/huamachuco.html", "c": 8}, {"n": "Tocache — Distrito (San Martin)", "u": "distrito/tocache.html", "c": 8}, {"n": "Barranca — Distrito (Lima)", "u": "distrito/barranca.html", "c": 8}, {"n": "San Juan De Miraflores — Distrito (Lima)", "u": "distrito/san-juan-de-miraflores.html", "c": 7}, {"n": "Santa Cruz De Cocachacra — Distrito (Lima)", "u": "distrito/santa-cruz-de-cocachacra.html", "c": 7}, {"n": "Mollendo — Distrito (Arequipa)", "u": "distrito/mollendo.html", "c": 7}, {"n": "Moche — Distrito (La Libertad)", "u": "distrito/moche.html", "c": 7}, {"n": "Ilo — Distrito (Moquegua)", "u": "distrito/ilo.html", "c": 7}, {"n": "Pisco — Distrito (Ica)", "u": "distrito/pisco.html", "c": 7}, {"n": "Tarapoto — Distrito (San Martin)", "u": "distrito/tarapoto.html", "c": 7}, {"n": "Perene — Distrito (Junin)", "u": "distrito/perene.html", "c": 7}, {"n": "Carmen Alto — Distrito (Ayacucho)", "u": "distrito/carmen-alto.html", "c": 7}, {"n": "San Ignacio — Distrito (Cajamarca)", "u": "distrito/san-ignacio.html", "c": 7}, {"n": "Tarma — Distrito (Junin)", "u": "distrito/tarma.html", "c": 7}, {"n": "Chilca — Distrito (Junin)", "u": "distrito/chilca.html", "c": 7}, {"n": "San Vicente De Cañete — Distrito (Lima)", "u": "distrito/san-vicente-de-canete.html", "c": 7}, {"n": "Independencia — Distrito (Ancash)", "u": "distrito/independencia.html", "c": 7}, {"n": "Bagua Grande — Distrito (Amazonas)", "u": "distrito/bagua-grande.html", "c": 7}, {"n": "Andahuaylas — Distrito (Apurimac)", "u": "distrito/andahuaylas.html", "c": 7}, {"n": "Chancay — Distrito (Lima)", "u": "distrito/chancay.html", "c": 7}, {"n": "Huaraz — Distrito (Ancash)", "u": "distrito/huaraz.html", "c": 6}, {"n": "Supe — Distrito (Lima)", "u": "distrito/supe.html", "c": 6}, {"n": "Bellavista — Distrito (San Martin)", "u": "distrito/bellavista.html", "c": 6}, {"n": "Viru — Distrito (La Libertad)", "u": "distrito/viru.html", "c": 6}, {"n": "Macusani — Distrito (Puno)", "u": "distrito/macusani.html", "c": 6}, {"n": "Wanchaq — Distrito (Cusco)", "u": "distrito/wanchaq.html", "c": 6}, {"n": "Huancayo — Distrito (Junin)", "u": "distrito/huancayo.html", "c": 6}, {"n": "Pusi — Distrito (Puno)", "u": "distrito/pusi.html", "c": 6}, {"n": "Cutervo — Distrito (Cajamarca)", "u": "distrito/cutervo.html", "c": 6}, {"n": "Pariñas — Distrito (Piura)", "u": "distrito/parinas.html", "c": 6}, {"n": "Mariano Melgar — Distrito (Arequipa)", "u": "distrito/mariano-melgar.html", "c": 6}, {"n": "La Molina — Distrito (Lima)", "u": "distrito/la-molina.html", "c": 6}, {"n": "Oxapampa — Distrito (Pasco)", "u": "distrito/oxapampa.html", "c": 6}, {"n": "Ananea — Distrito (Puno)", "u": "distrito/ananea.html", "c": 6}, {"n": "Mochumi — Distrito (Lambayeque)", "u": "distrito/mochumi.html", "c": 5}, {"n": "Parcona — Distrito (Ica)", "u": "distrito/parcona.html", "c": 5}, {"n": "Santa Anita — Distrito (Lima)", "u": "distrito/santa-anita.html", "c": 5}, {"n": "El Porvenir — Distrito (La Libertad)", "u": "distrito/el-porvenir.html", "c": 5}, {"n": "Alto Selva Alegre — Distrito (Arequipa)", "u": "distrito/alto-selva-alegre.html", "c": 5}, {"n": "Cocachacra — Distrito (Arequipa)", "u": "distrito/cocachacra.html", "c": 5}, {"n": "Pucusana — Distrito (Lima)", "u": "distrito/pucusana.html", "c": 5}, {"n": "Nazca — Distrito (Ica)", "u": "distrito/nazca.html", "c": 5}, {"n": "Alexander Von Humbold — Distrito (Ucayali)", "u": "distrito/alexander-von-humbold.html", "c": 5}, {"n": "Chicama — Distrito (La Libertad)", "u": "distrito/chicama.html", "c": 5}, {"n": "Chincha Alta — Distrito (Ica)", "u": "distrito/chincha-alta.html", "c": 5}, {"n": "Asia — Distrito (Lima)", "u": "distrito/asia.html", "c": 5}, {"n": "Santiago De Surco — Distrito (Lima)", "u": "distrito/santiago-de-surco.html", "c": 5}, {"n": "Pangoa — Distrito (Junin)", "u": "distrito/pangoa.html", "c": 5}, {"n": "Caracoto — Distrito (Puno)", "u": "distrito/caracoto.html", "c": 5}, {"n": "Abancay — Distrito (Apurimac)", "u": "distrito/abancay.html", "c": 5}, {"n": "Caraz — Distrito (Ancash)", "u": "distrito/caraz.html", "c": 5}, {"n": "Huanta — Distrito (Ayacucho)", "u": "distrito/huanta.html", "c": 5}, {"n": "Sachaca — Distrito (Arequipa)", "u": "distrito/sachaca.html", "c": 5}, {"n": "Vegueta — Distrito (Lima)", "u": "distrito/vegueta.html", "c": 5}, {"n": "Miraflores — Distrito (Lima)", "u": "distrito/miraflores.html", "c": 5}, {"n": "Sechura — Distrito (Piura)", "u": "distrito/sechura.html", "c": 5}, {"n": "Cerro Azul — Distrito (Lima)", "u": "distrito/cerro-azul.html", "c": 5}, {"n": "Paracas — Distrito (Ica)", "u": "distrito/paracas.html", "c": 5}, {"n": "Chorrillos — Distrito (Lima)", "u": "distrito/chorrillos.html", "c": 5}, {"n": "Las Piedras — Distrito (Madre De Dios)", "u": "distrito/las-piedras.html", "c": 5}, {"n": "Paita — Distrito (Piura)", "u": "distrito/paita.html", "c": 5}, {"n": "Santa Ana — Distrito (Cusco)", "u": "distrito/santa-ana.html", "c": 5}, {"n": "Pilcomayo — Distrito (Junin)", "u": "distrito/pilcomayo.html", "c": 4}, {"n": "Aucallama — Distrito (Lima)", "u": "distrito/aucallama.html", "c": 4}, {"n": "Socabaya — Distrito (Arequipa)", "u": "distrito/socabaya.html", "c": 4}, {"n": "Los Baños Del Inca — Distrito (Cajamarca)", "u": "distrito/los-banos-del-inca.html", "c": 4}, {"n": "Tambo Grande — Distrito (Piura)", "u": "distrito/tambo-grande.html", "c": 4}, {"n": "San Antonio — Distrito (Lima)", "u": "distrito/san-antonio.html", "c": 4}, {"n": "Dean Valdivia — Distrito (Arequipa)", "u": "distrito/dean-valdivia.html", "c": 4}, {"n": "Guadalupe — Distrito (La Libertad)", "u": "distrito/guadalupe.html", "c": 4}, {"n": "Ambo — Distrito (Huanuco)", "u": "distrito/ambo.html", "c": 4}, {"n": "Pitipo — Distrito (Lambayeque)", "u": "distrito/pitipo.html", "c": 4}, {"n": "Bagua — Distrito (Amazonas)", "u": "distrito/bagua.html", "c": 4}, {"n": "Oropesa — Distrito (Cusco)", "u": "distrito/oropesa.html", "c": 4}, {"n": "Chota — Distrito (Cajamarca)", "u": "distrito/chota.html", "c": 4}, {"n": "El Agustino — Distrito (Lima)", "u": "distrito/el-agustino.html", "c": 4}, {"n": "Reque — Distrito (Lambayeque)", "u": "distrito/reque.html", "c": 4}, {"n": "Echarate — Distrito (Cusco)", "u": "distrito/echarate.html", "c": 4}, {"n": "Yura — Distrito (Arequipa)", "u": "distrito/yura.html", "c": 4}, {"n": "Victor Larco Herrera — Distrito (La Libertad)", "u": "distrito/victor-larco-herrera.html", "c": 4}, {"n": "Nueva Cajamarca — Distrito (San Martin)", "u": "distrito/nueva-cajamarca.html", "c": 4}, {"n": "Morales — Distrito (San Martin)", "u": "distrito/morales.html", "c": 4}, {"n": "Manseriche — Distrito (Loreto)", "u": "distrito/manseriche.html", "c": 4}, {"n": "Chepen — Distrito (La Libertad)", "u": "distrito/chepen.html", "c": 4}, {"n": "Morrope — Distrito (Lambayeque)", "u": "distrito/morrope.html", "c": 4}, {"n": "Ancon — Distrito (Lima)", "u": "distrito/ancon.html", "c": 4}, {"n": "Espinar — Distrito (Cusco)", "u": "distrito/espinar.html", "c": 4}, {"n": "Pacasmayo — Distrito (La Libertad)", "u": "distrito/pacasmayo.html", "c": 4}, {"n": "San Miguel — Distrito (Puno)", "u": "distrito/san-miguel.html", "c": 4}, {"n": "Salas — Distrito (Ica)", "u": "distrito/salas.html", "c": 4}, {"n": "Rupa-Rupa — Distrito (Huanuco)", "u": "distrito/rupa-rupa.html", "c": 4}, {"n": "Grocio Prado — Distrito (Ica)", "u": "distrito/grocio-prado.html", "c": 4}, {"n": "Mala — Distrito (Lima)", "u": "distrito/mala.html", "c": 4}, {"n": "San Andres — Distrito (Ica)", "u": "distrito/san-andres.html", "c": 4}, {"n": "Mazamari — Distrito (Junin)", "u": "distrito/mazamari.html", "c": 4}, {"n": "Santa — Distrito (Ancash)", "u": "distrito/santa.html", "c": 4}, {"n": "Chala — Distrito (Arequipa)", "u": "distrito/chala.html", "c": 4}, {"n": "Challhuahuacho — Distrito (Apurimac)", "u": "distrito/challhuahuacho.html", "c": 4}, {"n": "Independencia — Distrito (Ica)", "u": "distrito/ica-independencia.html", "c": 4}, {"n": "Paucarcolla — Distrito (Puno)", "u": "distrito/paucarcolla.html", "c": 4}, {"n": "Uchiza — Distrito (San Martin)", "u": "distrito/uchiza.html", "c": 4}, {"n": "Chaupimarca — Distrito (Pasco)", "u": "distrito/chaupimarca.html", "c": 4}, {"n": "Bambamarca — Distrito (Cajamarca)", "u": "distrito/bambamarca.html", "c": 4}, {"n": "Pichanaqui — Distrito (Junin)", "u": "distrito/pichanaqui.html", "c": 4}, {"n": "Subtanjalla — Distrito (Ica)", "u": "distrito/subtanjalla.html", "c": 4}, {"n": "Nuevo Progreso — Distrito (San Martin)", "u": "distrito/nuevo-progreso.html", "c": 4}, {"n": "Chupaca — Distrito (Junin)", "u": "distrito/chupaca.html", "c": 4}, {"n": "Casma — Distrito (Ancash)", "u": "distrito/casma.html", "c": 4}, {"n": "Santa Maria — Distrito (Lima)", "u": "distrito/santa-maria.html", "c": 4}, {"n": "Rio Negro — Distrito (Junin)", "u": "distrito/rio-negro.html", "c": 4}, {"n": "Jesus Maria — Distrito (Lima)", "u": "distrito/jesus-maria.html", "c": 4}, {"n": "Concepcion — Distrito (Junin)", "u": "distrito/concepcion.html", "c": 4}, {"n": "Talavera — Distrito (Apurimac)", "u": "distrito/talavera.html", "c": 4}, {"n": "San Jeronimo — Distrito (Apurimac)", "u": "distrito/apurimac-san-jeronimo.html", "c": 4}, {"n": "Calca — Distrito (Cusco)", "u": "distrito/calca.html", "c": 4}, {"n": "San Miguel — Distrito (Lima)", "u": "distrito/lima-san-miguel.html", "c": 3}, {"n": "Miraflores — Distrito (Arequipa)", "u": "distrito/arequipa-miraflores.html", "c": 3}, {"n": "Comandante Noel — Distrito (Ancash)", "u": "distrito/comandante-noel.html", "c": 3}, {"n": "La Tinguiña — Distrito (Ica)", "u": "distrito/la-tinguina.html", "c": 3}, {"n": "Yautan — Distrito (Ancash)", "u": "distrito/yautan.html", "c": 3}, {"n": "Pacaycasa — Distrito (Ayacucho)", "u": "distrito/pacaycasa.html", "c": 3}, {"n": "Pueblo Libre — Distrito (Lima)", "u": "distrito/pueblo-libre.html", "c": 3}, {"n": "Marcavelica — Distrito (Piura)", "u": "distrito/marcavelica.html", "c": 3}, {"n": "Corrales — Distrito (Tumbes)", "u": "distrito/corrales.html", "c": 3}, {"n": "Bellavista — Distrito (Cajamarca)", "u": "distrito/cajamarca-bellavista.html", "c": 3}, {"n": "Paramonga — Distrito (Lima)", "u": "distrito/paramonga.html", "c": 3}, {"n": "La Esperanza — Distrito (La Libertad)", "u": "distrito/la-esperanza.html", "c": 3}, {"n": "Pedro Galvez — Distrito (Cajamarca)", "u": "distrito/pedro-galvez.html", "c": 3}, {"n": "Independencia — Distrito (Lima)", "u": "distrito/lima-independencia.html", "c": 3}, {"n": "Imperial — Distrito (Lima)", "u": "distrito/imperial.html", "c": 3}, {"n": "Santa Rosa De Quives — Distrito (Lima)", "u": "distrito/santa-rosa-de-quives.html", "c": 3}, {"n": "Poroy — Distrito (Cusco)", "u": "distrito/poroy.html", "c": 3}, {"n": "Atico — Distrito (Arequipa)", "u": "distrito/atico.html", "c": 3}, {"n": "Moyobamba — Distrito (San Martin)", "u": "distrito/moyobamba.html", "c": 3}, {"n": "Acari — Distrito (Arequipa)", "u": "distrito/acari.html", "c": 3}, {"n": "Quilmana — Distrito (Lima)", "u": "distrito/quilmana.html", "c": 3}, {"n": "Picota — Distrito (San Martin)", "u": "distrito/picota.html", "c": 3}, {"n": "Oyotun — Distrito (Lambayeque)", "u": "distrito/oyotun.html", "c": 3}, {"n": "San Borja — Distrito (Lima)", "u": "distrito/san-borja.html", "c": 3}, {"n": "Pacanga — Distrito (La Libertad)", "u": "distrito/pacanga.html", "c": 3}, {"n": "La Perla — Distrito (Callao)", "u": "distrito/la-perla.html", "c": 3}, {"n": "Paijan — Distrito (La Libertad)", "u": "distrito/paijan.html", "c": 3}, {"n": "Taraco — Distrito (Puno)", "u": "distrito/taraco.html", "c": 3}, {"n": "Jayanca — Distrito (Lambayeque)", "u": "distrito/jayanca.html", "c": 3}, {"n": "Olmos — Distrito (Lambayeque)", "u": "distrito/olmos.html", "c": 3}, {"n": "Bellavista — Distrito (Callao)", "u": "distrito/callao-bellavista.html", "c": 3}, {"n": "Tinyahuarco — Distrito (Pasco)", "u": "distrito/tinyahuarco.html", "c": 3}, {"n": "San Marcos — Distrito (Ancash)", "u": "distrito/san-marcos.html", "c": 3}, {"n": "Vice — Distrito (Piura)", "u": "distrito/vice.html", "c": 3}, {"n": "Kosñipata — Distrito (Cusco)", "u": "distrito/kosnipata.html", "c": 3}, {"n": "Ferreñafe — Distrito (Lambayeque)", "u": "distrito/ferrenafe.html", "c": 3}, {"n": "Saylla — Distrito (Cusco)", "u": "distrito/saylla.html", "c": 3}, {"n": "Madre De Dios — Distrito (Madre De Dios)", "u": "distrito/madre-de-dios.html", "c": 3}, {"n": "Huayucachi — Distrito (Junin)", "u": "distrito/huayucachi.html", "c": 3}, {"n": "Yanahuara — Distrito (Arequipa)", "u": "distrito/yanahuara.html", "c": 3}, {"n": "La Oroya — Distrito (Junin)", "u": "distrito/la-oroya.html", "c": 3}, {"n": "Laberinto — Distrito (Madre De Dios)", "u": "distrito/laberinto.html", "c": 3}, {"n": "Vista Alegre — Distrito (Ica)", "u": "distrito/vista-alegre.html", "c": 3}, {"n": "Samuel Pastor — Distrito (Arequipa)", "u": "distrito/samuel-pastor.html", "c": 3}, {"n": "Pomalca — Distrito (Lambayeque)", "u": "distrito/pomalca.html", "c": 3}, {"n": "Surquillo — Distrito (Lima)", "u": "distrito/surquillo.html", "c": 3}, {"n": "Lince — Distrito (Lima)", "u": "distrito/lince.html", "c": 3}, {"n": "Andres Avelino Caceres — Distrito (Ayacucho)", "u": "distrito/andres-avelino-caceres.html", "c": 3}, {"n": "Anta — Distrito (Cusco)", "u": "distrito/anta.html", "c": 3}, {"n": "Santa Rosa De Sacco — Distrito (Junin)", "u": "distrito/santa-rosa-de-sacco.html", "c": 3}, {"n": "Putina — Distrito (Puno)", "u": "distrito/putina.html", "c": 3}, {"n": "Santo Tomas — Distrito (Cusco)", "u": "distrito/santo-tomas.html", "c": 3}, {"n": "Coronel Gregorio Albarracin Lanchipa — Distrito (Tacna)", "u": "distrito/coronel-gregorio-albarracin-lanchipa.html", "c": 3}, {"n": "Mariscal Caceres — Distrito (Arequipa)", "u": "distrito/mariscal-caceres.html", "c": 3}, {"n": "Raymondi — Distrito (Ucayali)", "u": "distrito/raymondi.html", "c": 3}, {"n": "Combapata — Distrito (Cusco)", "u": "distrito/combapata.html", "c": 3}, {"n": "Chanchamayo — Distrito (Junin)", "u": "distrito/chanchamayo.html", "c": 3}, {"n": "Santiago — Distrito (Ica)", "u": "distrito/santiago.html", "c": 3}, {"n": "San Juan Bautista — Distrito (Ayacucho)", "u": "distrito/ayacucho-san-juan-bautista.html", "c": 3}, {"n": "Morropon — Distrito (Piura)", "u": "distrito/morropon.html", "c": 3}, {"n": "Rimac — Distrito (Lima)", "u": "distrito/rimac.html", "c": 3}, {"n": "Huancavelica — Distrito (Huancavelica)", "u": "distrito/huancavelica.html", "c": 3}, {"n": "Chachapoyas — Distrito (Amazonas)", "u": "distrito/chachapoyas.html", "c": 3}, {"n": "Laredo — Distrito (La Libertad)", "u": "distrito/laredo.html", "c": 3}, {"n": "Chincheros — Distrito (Apurimac)", "u": "distrito/chincheros.html", "c": 3}, {"n": "Palca — Distrito (Junin)", "u": "distrito/palca.html", "c": 3}, {"n": "San Clemente — Distrito (Ica)", "u": "distrito/san-clemente.html", "c": 2}, {"n": "San Luis — Distrito (Lima)", "u": "distrito/san-luis.html", "c": 2}, {"n": "La Arena — Distrito (Piura)", "u": "distrito/la-arena.html", "c": 2}, {"n": "Paucartambo — Distrito (Cusco)", "u": "distrito/paucartambo.html", "c": 2}, {"n": "Yanatile — Distrito (Cusco)", "u": "distrito/yanatile.html", "c": 2}, {"n": "Ninacaca — Distrito (Pasco)", "u": "distrito/ninacaca.html", "c": 2}, {"n": "Colan — Distrito (Piura)", "u": "distrito/colan.html", "c": 2}, {"n": "Colquemarca — Distrito (Cusco)", "u": "distrito/colquemarca.html", "c": 2}, {"n": "Mancora — Distrito (Piura)", "u": "distrito/mancora.html", "c": 2}, {"n": "Cajabamba — Distrito (Cajamarca)", "u": "distrito/cajabamba.html", "c": 2}, {"n": "Saña — Distrito (Lambayeque)", "u": "distrito/sana.html", "c": 2}, {"n": "Punta De Bombon — Distrito (Arequipa)", "u": "distrito/punta-de-bombon.html", "c": 2}, {"n": "Canoas De Punta Sal — Distrito (Tumbes)", "u": "distrito/canoas-de-punta-sal.html", "c": 2}, {"n": "Celendin — Distrito (Cajamarca)", "u": "distrito/celendin.html", "c": 2}, {"n": "Alto Laran — Distrito (Ica)", "u": "distrito/alto-laran.html", "c": 2}, {"n": "Kimbiri — Distrito (Cusco)", "u": "distrito/kimbiri.html", "c": 2}, {"n": "Plateria — Distrito (Puno)", "u": "distrito/plateria.html", "c": 2}, {"n": "Tupac Amaru Inca — Distrito (Ica)", "u": "distrito/tupac-amaru-inca.html", "c": 2}, {"n": "Salitral — Distrito (Piura)", "u": "distrito/salitral.html", "c": 2}, {"n": "Eten — Distrito (Lambayeque)", "u": "distrito/eten.html", "c": 2}, {"n": "Buena Vista Alta — Distrito (Ancash)", "u": "distrito/buena-vista-alta.html", "c": 2}, {"n": "Santa Cruz — Distrito (Cajamarca)", "u": "distrito/santa-cruz.html", "c": 2}, {"n": "Yavari — Distrito (Loreto)", "u": "distrito/yavari.html", "c": 2}, {"n": "Simon Bolivar — Distrito (Pasco)", "u": "distrito/simon-bolivar.html", "c": 2}, {"n": "Umachiri — Distrito (Puno)", "u": "distrito/umachiri.html", "c": 2}, {"n": "Huarmey — Distrito (Ancash)", "u": "distrito/huarmey.html", "c": 2}, {"n": "San Miguel — Distrito (Cajamarca)", "u": "distrito/cajamarca-san-miguel.html", "c": 2}, {"n": "Chao — Distrito (La Libertad)", "u": "distrito/chao.html", "c": 2}, {"n": "Illimo — Distrito (Lambayeque)", "u": "distrito/illimo.html", "c": 2}, {"n": "Munani — Distrito (Puno)", "u": "distrito/munani.html", "c": 2}, {"n": "Chongoyape — Distrito (Lambayeque)", "u": "distrito/chongoyape.html", "c": 2}, {"n": "Patapo — Distrito (Lambayeque)", "u": "distrito/patapo.html", "c": 2}, {"n": "Jose Crespo Y Castillo — Distrito (Huanuco)", "u": "distrito/jose-crespo-y-castillo.html", "c": 2}, {"n": "Pueblo Nuevo — Distrito (Ica)", "u": "distrito/pueblo-nuevo.html", "c": 2}, {"n": "Carhuaz — Distrito (Ancash)", "u": "distrito/carhuaz.html", "c": 2}, {"n": "Cachimayo — Distrito (Cusco)", "u": "distrito/cachimayo.html", "c": 2}, {"n": "Pomata — Distrito (Puno)", "u": "distrito/pomata.html", "c": 2}, {"n": "Uchumayo — Distrito (Arequipa)", "u": "distrito/uchumayo.html", "c": 2}, {"n": "Pichacani — Distrito (Puno)", "u": "distrito/pichacani.html", "c": 2}, {"n": "Luyando — Distrito (Huanuco)", "u": "distrito/luyando.html", "c": 2}, {"n": "Yanahuanca — Distrito (Pasco)", "u": "distrito/yanahuanca.html", "c": 2}, {"n": "Yonan — Distrito (Cajamarca)", "u": "distrito/yonan.html", "c": 2}, {"n": "Ricardo Palma — Distrito (Lima)", "u": "distrito/ricardo-palma.html", "c": 2}, {"n": "El Carmen — Distrito (Ica)", "u": "distrito/el-carmen.html", "c": 2}, {"n": "Urubamba — Distrito (Cusco)", "u": "distrito/urubamba.html", "c": 2}, {"n": "Uraca — Distrito (Arequipa)", "u": "distrito/uraca.html", "c": 2}, {"n": "Santa Eulalia — Distrito (Lima)", "u": "distrito/santa-eulalia.html", "c": 2}, {"n": "Cacatachi — Distrito (San Martin)", "u": "distrito/cacatachi.html", "c": 2}, {"n": "Huari — Distrito (Ancash)", "u": "distrito/huari.html", "c": 2}, {"n": "Ticapampa — Distrito (Ancash)", "u": "distrito/ticapampa.html", "c": 2}, {"n": "Pichari — Distrito (Cusco)", "u": "distrito/pichari.html", "c": 2}, {"n": "Tiabaya — Distrito (Arequipa)", "u": "distrito/tiabaya.html", "c": 2}, {"n": "Daniel Hernandez — Distrito (Huancavelica)", "u": "distrito/daniel-hernandez.html", "c": 2}, {"n": "Humay — Distrito (Ica)", "u": "distrito/humay.html", "c": 2}, {"n": "Carhuamayo — Distrito (Junin)", "u": "distrito/carhuamayo.html", "c": 2}, {"n": "Jacobo Hunter — Distrito (Arequipa)", "u": "distrito/jacobo-hunter.html", "c": 2}, {"n": "Pillco Marca — Distrito (Huanuco)", "u": "distrito/pillco-marca.html", "c": 2}, {"n": "Tayabamba — Distrito (La Libertad)", "u": "distrito/tayabamba.html", "c": 2}, {"n": "Los Organos — Distrito (Piura)", "u": "distrito/los-organos.html", "c": 2}, {"n": "Nauta — Distrito (Loreto)", "u": "distrito/nauta.html", "c": 2}, {"n": "La Union — Distrito (Piura)", "u": "distrito/la-union.html", "c": 2}, {"n": "Nieva — Distrito (Amazonas)", "u": "distrito/nieva.html", "c": 2}, {"n": "Ite — Distrito (Tacna)", "u": "distrito/ite.html", "c": 2}, {"n": "Churubamba — Distrito (Huanuco)", "u": "distrito/churubamba.html", "c": 2}, {"n": "Acolla — Distrito (Junin)", "u": "distrito/acolla.html", "c": 2}, {"n": "Satipo — Distrito (Junin)", "u": "distrito/satipo.html", "c": 2}, {"n": "Socota — Distrito (Cajamarca)", "u": "distrito/socota.html", "c": 2}, {"n": "Nepeña — Distrito (Ancash)", "u": "distrito/nepena.html", "c": 2}, {"n": "Bella Union — Distrito (Arequipa)", "u": "distrito/bella-union.html", "c": 2}, {"n": "Amarilis — Distrito (Huanuco)", "u": "distrito/amarilis.html", "c": 2}, {"n": "Sapallanga — Distrito (Junin)", "u": "distrito/sapallanga.html", "c": 2}, {"n": "Huaura — Distrito (Lima)", "u": "distrito/huaura.html", "c": 2}, {"n": "Los Morochucos — Distrito (Ayacucho)", "u": "distrito/los-morochucos.html", "c": 2}, {"n": "San Hilarion — Distrito (San Martin)", "u": "distrito/san-hilarion.html", "c": 2}, {"n": "Callayuc — Distrito (Cajamarca)", "u": "distrito/callayuc.html", "c": 2}, {"n": "Huanuco — Distrito (Huanuco)", "u": "distrito/huanuco.html", "c": 2}, {"n": "Mariano Nicolas Valcarcel — Distrito (Arequipa)", "u": "distrito/mariano-nicolas-valcarcel.html", "c": 2}, {"n": "Ignacio Escudero — Distrito (Piura)", "u": "distrito/ignacio-escudero.html", "c": 2}, {"n": "Belen — Distrito (Loreto)", "u": "distrito/belen.html", "c": 2}, {"n": "Huaytara — Distrito (Huancavelica)", "u": "distrito/huaytara.html", "c": 2}, {"n": "Hualhuas — Distrito (Junin)", "u": "distrito/hualhuas.html", "c": 2}, {"n": "Quellouno — Distrito (Cusco)", "u": "distrito/quellouno.html", "c": 2}, {"n": "Cieneguilla — Distrito (Lima)", "u": "distrito/cieneguilla.html", "c": 2}, {"n": "Puerto Bermudez — Distrito (Pasco)", "u": "distrito/puerto-bermudez.html", "c": 2}, {"n": "Chuquibambilla — Distrito (Apurimac)", "u": "distrito/chuquibambilla.html", "c": 2}, {"n": "Pomabamba — Distrito (Ancash)", "u": "distrito/pomabamba.html", "c": 2}, {"n": "Chacas — Distrito (Ancash)", "u": "distrito/chacas.html", "c": 2}, {"n": "Llacanora — Distrito (Cajamarca)", "u": "distrito/llacanora.html", "c": 2}, {"n": "Chilca — Distrito (Lima)", "u": "distrito/lima-chilca.html", "c": 2}, {"n": "Desaguadero — Distrito (Puno)", "u": "distrito/desaguadero.html", "c": 2}, {"n": "Monsefu — Distrito (Lambayeque)", "u": "distrito/monsefu.html", "c": 2}, {"n": "Santiago — Distrito (Cusco)", "u": "distrito/cusco-santiago.html", "c": 2}, {"n": "San Isidro — Distrito (Lima)", "u": "distrito/san-isidro.html", "c": 2}, {"n": "Rioja — Distrito (San Martin)", "u": "distrito/rioja.html", "c": 2}, {"n": "Shamboyacu — Distrito (San Martin)", "u": "distrito/shamboyacu.html", "c": 2}, {"n": "Pacucha — Distrito (Apurimac)", "u": "distrito/pacucha.html", "c": 2}, {"n": "Islay — Distrito (Arequipa)", "u": "distrito/islay.html", "c": 2}, {"n": "Parcoy — Distrito (La Libertad)", "u": "distrito/parcoy.html", "c": 2}, {"n": "Cusco — Distrito (Cusco)", "u": "distrito/cusco.html", "c": 2}, {"n": "Acora — Distrito (Puno)", "u": "distrito/acora.html", "c": 2}, {"n": "Yanahuaya — Distrito (Puno)", "u": "distrito/yanahuaya.html", "c": 2}, {"n": "Chaparra — Distrito (Arequipa)", "u": "distrito/chaparra.html", "c": 2}, {"n": "Orcotuna — Distrito (Junin)", "u": "distrito/orcotuna.html", "c": 2}, {"n": "San Jeronimo De Tunan — Distrito (Junin)", "u": "distrito/san-jeronimo-de-tunan.html", "c": 2}, {"n": "Pucyura — Distrito (Cusco)", "u": "distrito/pucyura.html", "c": 2}, {"n": "Yanacancha — Distrito (Pasco)", "u": "distrito/yanacancha.html", "c": 2}, {"n": "Lucre — Distrito (Cusco)", "u": "distrito/lucre.html", "c": 2}, {"n": "Zorritos — Distrito (Tumbes)", "u": "distrito/zorritos.html", "c": 2}, {"n": "Saman — Distrito (Puno)", "u": "distrito/saman.html", "c": 2}, {"n": "La Peca — Distrito (Amazonas)", "u": "distrito/la-peca.html", "c": 2}, {"n": "Tucume — Distrito (Lambayeque)", "u": "distrito/tucume.html", "c": 2}, {"n": "Sayan — Distrito (Lima)", "u": "distrito/sayan.html", "c": 2}, {"n": "Recuay — Distrito (Ancash)", "u": "distrito/recuay.html", "c": 2}, {"n": "Irazola — Distrito (Ucayali)", "u": "distrito/irazola.html", "c": 2}, {"n": "Huancane — Distrito (Puno)", "u": "distrito/huancane.html", "c": 2}, {"n": "Codo Del Pozuzo — Distrito (Huanuco)", "u": "distrito/codo-del-pozuzo.html", "c": 2}, {"n": "Aplao — Distrito (Arequipa)", "u": "distrito/aplao.html", "c": 2}, {"n": "Puquio — Distrito (Ayacucho)", "u": "distrito/puquio.html", "c": 2}, {"n": "Saposoa — Distrito (San Martin)", "u": "distrito/saposoa.html", "c": 2}, {"n": "Pisac — Distrito (Cusco)", "u": "distrito/pisac.html", "c": 2}, {"n": "Palpa — Distrito (Ica)", "u": "distrito/palpa.html", "c": 2}, {"n": "Santa Rosa — Distrito (Ayacucho)", "u": "distrito/santa-rosa.html", "c": 2}, {"n": "Sandia — Distrito (Puno)", "u": "distrito/sandia.html", "c": 2}];</script>
+<footer><div class="wrap">GasolinasHoy Perú · Fuente oficial: Osinergmin Facilito / SCOP (06/12/2026 11:17).<div class="gh-footer-links"><a href="sobre-nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="assets/app.js?v=20261206v2"></script>
+<script src="assets/app.js?v=20261206v3"></script>
 </body></html>

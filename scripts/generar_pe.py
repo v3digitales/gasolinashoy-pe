@@ -17,7 +17,7 @@ from urllib.parse import quote_plus
 BASE_URL = "https://pe.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v2"
+ASSET_VER = "20261206v3"
 
 OSINERGMIN_CSV_URL = (
     "https://www.osinergmin.gob.pe/seccion/centro_documental/hidrocarburos/"
@@ -78,26 +78,45 @@ DISTRITO_COORDS = {
 }
 
 
-def _coords_aprox(depto_slug: str, dist_slug: str, key: str) -> tuple[float, float]:
-    base = DISTRITO_COORDS.get(dist_slug) or DEPTO_COORDS.get(depto_slug) or (-12.0464, -77.0428)
-    h = abs(hash(key))
-    dlat = ((h % 100) - 50) * 0.00012
-    dlng = (((h // 100) % 100) - 50) * 0.00012
-    return round(base[0] + dlat, 6), round(base[1] + dlng, 6)
-
-
 def _slugify(texto: str) -> str:
     t = unicodedata.normalize("NFKD", (texto or "distrito").strip()).encode("ascii", "ignore").decode("ascii")
     s = re.sub(r"[^a-zA-Z0-9]+", "-", t.lower()).strip("-")
     return s[:48] or "distrito"
 
 
-def _normalizar_depto(depto_raw: str) -> tuple[str, str]:
+def _limpiar_nombre_empresa(raw: str) -> str:
+    s = " ".join((raw or "").split())
+    s = re.sub(
+        r"\b(S\.?A\.?C\.?|S\.?R\.?L\.?|E\.?I\.?R\.?L\.?|S\.?A\.?A\.?|S\.?A\.?|"
+        r"SOCIEDAD\s+ANONIMA\s+CERRADA|SOCIEDAD\s+ANONIMA|SOCIEDAD\s+COMERCIAL\s+DE\s+RESPONSABILIDAD\s+LIMITADA)\b\.?",
+        "",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"[\s,\-]+$", "", s).strip()
+    s = " ".join(s.split())
+    return s.title() if s else "Estación de Servicio"
+
+
+def _limpiar_direccion(raw: str) -> str:
+    s = " ".join((raw or "").split())
+    return s.title() if s else ""
+
+
+def _normalizar_depto(depto_raw: str) -> tuple[str, str, str]:
     d = " ".join((depto_raw or "").split()).upper()
     if "CALLAO" in d:
-        return "Callao (Prov. Const.)", "callao"
+        return "Callao", "callao", "Callao (Provincia Constitucional)"
     nombre = d.title()
-    return nombre, _slugify(nombre)
+    return nombre, _slugify(nombre), f"{nombre} (Departamento)"
+
+
+def _coords_aprox(depto_slug: str, dist_slug: str, key: str) -> tuple[float, float]:
+    base = DISTRITO_COORDS.get(dist_slug) or DEPTO_COORDS.get(depto_slug) or (-12.0464, -77.0428)
+    h = abs(hash(key))
+    dlat = ((h % 100) - 50) * 0.00012
+    dlng = (((h // 100) % 100) - 50) * 0.00012
+    return round(base[0] + dlat, 6), round(base[1] + dlng, 6)
 
 
 def _clasificar_producto(prod: str) -> str | None:
@@ -113,15 +132,22 @@ def _clasificar_producto(prod: str) -> str | None:
     return None
 
 
-def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
+def cargar_grifos_osinergmin(max_bytes: int = 8_000_000) -> list[dict]:
     req = urllib.request.Request(
         OSINERGMIN_CSV_URL,
         headers={"User-Agent": "GasolinasHoyPE/1.0", "Range": f"bytes=0-{max_bytes - 1}"},
     )
+    chunks: list[bytes] = []
+    total = 0
     with urllib.request.urlopen(req, timeout=45) as resp:
-        raw = resp.read()
+        while total < max_bytes:
+            block = resp.read(65536)
+            if not block:
+                break
+            chunks.append(block)
+            total += len(block)
 
-    raw_txt = raw.decode("latin-1", errors="ignore")
+    raw_txt = b"".join(chunks).decode("utf-8-sig", errors="replace")
     last_nl = raw_txt.rfind("\n")
     if last_nl > 0:
         raw_txt = raw_txt[:last_nl]
@@ -142,15 +168,16 @@ def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
         if not (2.0 <= precio <= 40.0):
             continue
 
-        nombre = " ".join((row.get("RAZÓN SOCIAL") or row.get("RAZON SOCIAL") or "Grifo").split())
+        raw_razon = row.get("RAZÓN SOCIAL") or row.get("RAZON SOCIAL") or ""
+        nombre = _limpiar_nombre_empresa(raw_razon)
         depto_raw = row.get("DEPARTAMENTO") or ""
         if not depto_raw.strip():
             continue
-        depto, depto_slug = _normalizar_depto(depto_raw)
+        depto, depto_slug, depto_label = _normalizar_depto(depto_raw)
         prov = " ".join((row.get("PROVINCIA") or "").split()).title()
         dist = " ".join((row.get("DISTRITO") or "").split()).title() or prov or depto
         dist_slug = _slugify(dist)
-        direccion = " ".join((row.get("DIRECCIÓN") or row.get("DIRECCION") or "").split())
+        direccion = _limpiar_direccion(row.get("DIRECCIÓN") or row.get("DIRECCION") or "")
         reg_id = (row.get("REGISTRO DE HIDROCARBUROS") or "").strip()
 
         key = f"{reg_id}|{nombre}|{dist_slug}"
@@ -161,6 +188,7 @@ def cargar_grifos_osinergmin(max_bytes: int = 10_000_000) -> list[dict]:
                 "nombre": nombre,
                 "departamento": depto,
                 "depto_slug": depto_slug,
+                "depto_label": depto_label,
                 "provincia": prov,
                 "distrito": dist,
                 "distrito_slug": dist_slug,
@@ -232,27 +260,31 @@ def _render_card(st: dict, media_reg: float) -> str:
     diff = p - media_reg if media_reg > 0 and st["regular"] > 0 else 0.0
     save = -diff * 12.0
     badge_cls = "badge-cheap" if diff <= -0.05 else ("badge-high" if diff >= 0.30 else "badge-mid")
-    badge_txt = f"S/ {diff:.2f} · Ahorras S/ {save:.2f}" if diff <= -0.05 else f"{diff:+.2f} S/ vs media"
+    badge_txt = f"S/ {diff:.2f}/gal · Ahorras S/ {save:.2f}" if diff <= -0.05 else f"{diff:+.2f} S/ vs media"
     reg_s = f"S/ {st['regular']:.2f}" if st["regular"] > 0 else "—"
     prem_s = f"S/ {st['premium']:.2f}" if st["premium"] > 0 else "—"
     dies_s = f"S/ {st['diesel']:.2f}" if st["diesel"] > 0 else "—"
     glp_s = f"S/ {st['glp']:.2f}" if st["glp"] > 0 else "—"
+    addr_line = f"{st['distrito']}, {st['departamento']}"
+    if st["direccion"]:
+        addr_line += f" — {st['direccion']}"
     q = quote_plus(f"{st['nombre']} {st['direccion']} {st['distrito']} {st['departamento']} Peru")
     gmaps = f"https://www.google.com/maps/search/?api=1&query={q}"
     amaps = f"https://maps.apple.com/?q={q}"
     return f"""<article class="station-card" data-distrito="{html.escape(st['distrito_slug'])}" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}" data-glp="{st['glp']:.2f}">
   <div>
     <div class="station-brand">{html.escape(st['nombre'])}</div>
-    <div class="station-addr">{html.escape(st['direccion'])} · {html.escape(st['distrito'])}, {html.escape(st['departamento'])}</div>
+    <div class="station-addr">{html.escape(addr_line)}</div>
     <div class="station-meta">
-      <span>Regular: <strong class="mono">{reg_s}</strong></span>
-      <span>Premium: <strong class="mono">{prem_s}</strong></span>
-      <span>Diésel B5: <strong class="mono">{dies_s}</strong></span>
-      <span>GLP: <strong class="mono">{glp_s}</strong></span>
+      <span>Regular (gal): <strong class="mono">{reg_s}</strong></span>
+      <span>Premium (gal): <strong class="mono">{prem_s}</strong></span>
+      <span>Diésel B5 (gal): <strong class="mono">{dies_s}</strong></span>
+      <span>GLP (L): <strong class="mono">{glp_s}</strong></span>
     </div>
   </div>
   <div class="price-box">
-    <div class="price-val mono">S/ {p:.2f}</div>
+    <div class="price-val mono">S/ {p:.2f}/gal</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasohol Regular</div>
     <div><span class="badge {badge_cls} diff-badge">{badge_txt}</span></div>
     <a class="btn-maps" href="{gmaps}" data-apple-href="{amaps}" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
@@ -272,15 +304,15 @@ def generar_sitio() -> None:
     grifos = cargar_grifos_osinergmin()
     fecha_str = datetime.now().strftime("%d/%m/%Y %H:%M")
     medias = _calcular_medias(grifos)
-    print(f"[PE] Grifos válidos: {len(grifos)} | Media Gasohol Regular: S/ {medias['regular']:.2f}")
+    print(f"[PE] Grifos válidos: {len(grifos)} | Media Gasohol Regular: S/ {medias['regular']:.2f}/gal")
 
-    por_depto: dict[str, tuple[str, list[dict]]] = {}
+    por_depto: dict[str, tuple[str, str, list[dict]]] = {}
     por_distrito: dict[tuple[str, str], dict] = {}
     for g in grifos:
         dslug = g["depto_slug"]
         if dslug not in por_depto:
-            por_depto[dslug] = (g["departamento"], [])
-        por_depto[dslug][1].append(g)
+            por_depto[dslug] = (g["departamento"], g["depto_label"], [])
+        por_depto[dslug][2].append(g)
 
         key_dist = (dslug, g["distrito_slug"])
         if key_dist not in por_distrito:
@@ -293,7 +325,6 @@ def generar_sitio() -> None:
             }
         por_distrito[key_dist]["grifos"].append(g)
 
-    # Asignar nombre de archivo único para cada distrito con >= 2 grifos
     distritos_validos = [v for v in por_distrito.values() if len(v["grifos"]) >= 2]
     distritos_validos.sort(key=lambda x: len(x["grifos"]), reverse=True)
     used_filenames: set[str] = set()
@@ -308,23 +339,22 @@ def generar_sitio() -> None:
     for d in distritos_validos:
         distritos_por_depto.setdefault(d["depto_slug"], []).append(d)
 
-    deptos_ordenados = sorted(por_depto.items(), key=lambda x: len(x[1][1]), reverse=True)
+    deptos_ordenados = sorted(por_depto.items(), key=lambda x: len(x[1][2]), reverse=True)
 
     index_js_data = [
-        {"n": f"{nombre} (Depto.)", "u": f"departamento/{slug}/index.html", "c": len(ests)}
-        for slug, (nombre, ests) in deptos_ordenados
+        {"n": label, "u": f"departamento/{slug}/index.html", "c": len(ests)}
+        for slug, (nombre, label, ests) in deptos_ordenados
     ] + [
-        {"n": f"{d['dist_nombre']}, {d['depto_nombre']}", "u": f"distrito/{d['filename']}", "c": len(d["grifos"])}
+        {"n": f"{d['dist_nombre']} — Distrito ({d['depto_nombre']})", "u": f"distrito/{d['filename']}", "c": len(d["grifos"])}
         for d in distritos_validos
     ]
 
-    top_nac = sorted([s for s in grifos if s["regular"] > 0], key=lambda x: x["regular"])[:15]
+    top_nac = sorted([s for s in grifos if s["regular"] > 0], key=lambda x: x["regular"])[:30]
     cards_html = "\n".join(_render_card(s, medias["regular"]) for s in top_nac)
     deptos_links = "\n".join(
-        f'<a class="fuel-btn" href="departamento/{slug}/index.html">{html.escape(nombre)} ({len(ests)})</a>'
-        for slug, (nombre, ests) in deptos_ordenados
+        f'<a class="fuel-btn" href="departamento/{slug}/index.html">{html.escape(label)} ({len(ests)})</a>'
+        for slug, (nombre, label, ests) in deptos_ordenados
     )
-    # Destacar Callao y principales distritos en portada
     dist_destacados = sorted(
         distritos_validos,
         key=lambda d: (0 if d["depto_slug"] == "callao" else 1, -len(d["grifos"])),
@@ -333,6 +363,10 @@ def generar_sitio() -> None:
         f'<a class="fuel-btn" href="distrito/{d["filename"]}">{html.escape(d["dist_nombre"])} · {html.escape(d["depto_nombre"])} ({len(d["grifos"])})</a>'
         for d in dist_destacados
     )
+
+    m_lima = _calcular_medias(por_depto.get("lima", ("", "", []))[2])
+    m_callao = _calcular_medias(por_depto.get("callao", ("", "", []))[2])
+    m_aqp = _calcular_medias(por_depto.get("arequipa", ("", "", []))[2])
 
     schema_ld = json.dumps({
         "@context": "https://schema.org",
@@ -394,18 +428,28 @@ def generar_sitio() -> None:
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
       <div class="gr-iphone-screen">
-        <div class="gr-status-bar"><span>9:41</span><div class="gr-island"></div><span>5G</span></div>
+        <div class="gr-status-bar"><span>Osinergmin</span><span>Perú en vivo</span></div>
         <div class="gr-lens-window">
-          <div id="grLensPin" class="gr-lens-pin">Regular · S/ {medias['regular']:.2f}</div>
-          <button type="button" class="gr-lens-chip active" data-brand="Regular" data-price="{medias['regular']:.2f}" style="left:14%;top:22%;">Regular · S/ {medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Premium" data-price="{medias['premium']:.2f}" style="right:10%;top:24%;">Premium · S/ {medias['premium']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Diésel" data-price="{medias['diesel']:.2f}" style="left:12%;bottom:18%;">Diésel · S/ {medias['diesel']:.2f}</button>
+          <svg class="gr-lens-svg" viewBox="0 0 400 260" aria-hidden="true">
+            <rect width="400" height="260" fill="#ECE6DA" />
+            <rect x="20" y="20" width="95" height="65" rx="8" fill="#E1D9C8" />
+            <rect x="140" y="20" width="110" height="65" rx="8" fill="#D7E4C4" />
+            <rect x="275" y="20" width="105" height="65" rx="8" fill="#E1D9C8" />
+            <line x1="0" y1="105" x2="400" y2="105" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="0" x2="125" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="262" y1="0" x2="262" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="105" x2="262" y2="105" stroke="#F6B51E" stroke-width="4" stroke-dasharray="6 4" />
+          </svg>
+          <div id="grLensPin" class="gr-lens-pin">Lima · S/ {m_lima['regular'] or medias['regular']:.2f}/gal</div>
+          <button type="button" class="gr-lens-chip active" data-brand="Lima" data-price="{m_lima['regular'] or medias['regular']:.2f}" style="left:12%;top:20%;">Lima · S/ {m_lima['regular'] or medias['regular']:.2f}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Callao" data-price="{m_callao['regular'] or medias['regular']:.2f}" style="right:10%;top:22%;">Callao · S/ {m_callao['regular'] or medias['regular']:.2f}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Arequipa" data-price="{m_aqp['regular'] or medias['regular']:.2f}" style="left:14%;bottom:18%;">Arequipa · S/ {m_aqp['regular'] or medias['regular']:.2f}</button>
         </div>
         <div class="gr-sheet">
           <div class="gr-fuel-cards">
-            <div class="gr-fuel-card active"><div class="fn">Regular</div><div class="fp mono">S/ {medias['regular']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Premium</div><div class="fp mono">S/ {medias['premium']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Diésel B5</div><div class="fp mono">S/ {medias['diesel']:.2f}</div></div>
+            <div class="gr-fuel-card active"><div class="fn">Regular (gal)</div><div class="fp mono">S/ {medias['regular']:.2f}</div></div>
+            <div class="gr-fuel-card"><div class="fn">Premium (gal)</div><div class="fp mono">S/ {medias['premium']:.2f}</div></div>
+            <div class="gr-fuel-card"><div class="fn">Diésel B5 (gal)</div><div class="fp mono">S/ {medias['diesel']:.2f}</div></div>
           </div>
         </div>
       </div>
@@ -416,7 +460,7 @@ def generar_sitio() -> None:
 <main class="wrap">
   <section class="hero" id="buscador">
     <h2>Buscador por departamento o distrito y calculadora de tanque</h2>
-    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ {medias['regular']:.2f}</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
+    <p class="lead">Media nacional Gasohol Regular: <strong class="mono">S/ {medias['regular']:.2f}/gal</strong> · Busca Lima, Callao, Bellavista, Ventanilla, Miraflores, Arequipa…</p>
     <div id="media-ref" data-regular="{medias['regular']:.2f}" data-premium="{medias['premium']:.2f}" data-diesel="{medias['diesel']:.2f}" data-glp="{medias['glp']:.2f}"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
@@ -434,22 +478,22 @@ def generar_sitio() -> None:
         <div id="near-me-status" class="near-me-status" aria-live="polite" hidden></div>
       </div>
       <div class="ctrl">
-        <label for="calc-litros">Tamaño de tanque (galones)</label>
+        <label for="calc-litros" id="calc-label">Tamaño de tanque (galones)</label>
         <input id="calc-litros" type="number" min="1" max="80" value="12">
       </div>
     </div>
     <div id="near-me-results" style="margin-top:14px;"></div>
     <div id="search-results-box" class="search-results"></div>
     <div class="kpi-strip">
-      <div class="kpi"><div class="lbl">Media Regular</div><div class="val mono" id="kpi-media-val">S/ {medias['regular']:.2f}</div></div>
-      <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">S/ {medias['premium']:.2f}</div></div>
+      <div class="kpi"><div class="lbl">Media <span id="kpi-fuel-name">Gasohol Regular</span></div><div class="val mono" id="kpi-media-val">S/ {medias['regular']:.2f}/gal</div></div>
+      <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">S/ {medias['premium']:.2f}/gal</div></div>
       <div class="kpi"><div class="lbl">Distritos activos</div><div class="val mono">{len(distritos_validos)}</div></div>
       <div class="kpi"><div class="lbl">Grifos analizados</div><div class="val mono">{len(grifos)}</div></div>
     </div>
   </section>
 
   <section id="ranking" style="margin-top:24px;">
-    <h2>Ranking nacional · Grifos más baratos (Gasohol Regular)</h2>
+    <h2>Ranking nacional · Grifos más baratos (<span id="ranking-fuel-title">Gasohol Regular</span>)</h2>
     <div class="stations-list">{cards_html}</div>
   </section>
 
@@ -479,8 +523,7 @@ def generar_sitio() -> None:
         f"{BASE_URL}/cookies.html",
     ]
 
-    # Páginas por Departamento / Callao con selector rápido por Distrito
-    for slug, (nombre, ests) in deptos_ordenados:
+    for slug, (nombre, label, ests) in deptos_ordenados:
         ddir = os.path.join(ROOT_DIR, "departamento", slug)
         os.makedirs(ddir, exist_ok=True)
         m_d = _calcular_medias(ests)
@@ -500,16 +543,16 @@ def generar_sitio() -> None:
         d_url = f"{BASE_URL}/departamento/{slug}/"
         sitemap_urls.append(d_url)
         d_html = f"""{_head_html(
-            f"Grifos baratos en {nombre} hoy · Precios Osinergmin",
-            f"Consulta los grifos más económicos en {nombre} y filtra por distrito. Gasohol Regular S/ {m_d['regular']:.2f}.",
+            f"Grifos baratos en {label} hoy · Precios Osinergmin",
+            f"Consulta los grifos más económicos en {label} y filtra por distrito. Gasohol Regular S/ {m_d['regular']:.2f}/gal.",
             d_url,
             prefix="../../",
         )}
 <body>
 {_nav_html(prefix="../../")}
 <main class="wrap" style="padding-top:24px;">
-  <h1>Grifos en {html.escape(nombre)}</h1>
-  <p class="lead">Grifos analizados: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_d['regular']:.2f}</strong> · Premium: <strong class="mono">S/ {m_d['premium']:.2f}</strong> · Diésel B5: <strong class="mono">S/ {m_d['diesel']:.2f}</strong></p>
+  <h1>Grifos en {html.escape(label)}</h1>
+  <p class="lead">Grifos analizados: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_d['regular']:.2f}/gal</strong> · Premium: <strong class="mono">S/ {m_d['premium']:.2f}/gal</strong> · Diésel B5: <strong class="mono">S/ {m_d['diesel']:.2f}/gal</strong></p>
   <div id="media-ref" data-regular="{m_d['regular']:.2f}" data-premium="{m_d['premium']:.2f}" data-diesel="{m_d['diesel']:.2f}" data-glp="{m_d['glp']:.2f}"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
@@ -526,7 +569,7 @@ def generar_sitio() -> None:
       </select>
     </div>
     <div class="ctrl">
-      <label for="calc-litros">Tamaño de tanque (galones)</label>
+      <label for="calc-litros" id="calc-label">Tamaño de tanque (galones)</label>
       <input id="calc-litros" type="number" min="1" max="80" value="12">
     </div>
   </div>
@@ -539,7 +582,6 @@ def generar_sitio() -> None:
         with open(os.path.join(ddir, "index.html"), "w", encoding="utf-8") as f:
             f.write(d_html)
 
-    # Páginas estáticas por Distrito (>= 2 grifos)
     dist_dir = os.path.join(ROOT_DIR, "distrito")
     os.makedirs(dist_dir, exist_ok=True)
     for d in distritos_validos:
@@ -553,7 +595,7 @@ def generar_sitio() -> None:
         sitemap_urls.append(dist_url)
         dist_html = f"""{_head_html(
             f"Grifos baratos en {d['dist_nombre']} ({d['depto_nombre']}) · Precios Osinergmin",
-            f"Precios vigentes de combustibles en {d['dist_nombre']}, {d['depto_nombre']}. Gasohol Regular S/ {m_dist['regular']:.2f}.",
+            f"Precios vigentes de combustibles en {d['dist_nombre']}, {d['depto_nombre']}. Gasohol Regular S/ {m_dist['regular']:.2f}/gal.",
             dist_url,
             prefix="../",
         )}
@@ -562,13 +604,19 @@ def generar_sitio() -> None:
 <main class="wrap" style="padding-top:24px;">
   <p><a href="../departamento/{d['depto_slug']}/index.html">← {html.escape(d['depto_nombre'])}</a></p>
   <h1>Grifos en {html.escape(d['dist_nombre'])} ({html.escape(d['depto_nombre'])})</h1>
-  <p class="lead">Grifos en el distrito: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_dist['regular']:.2f}</strong> · Premium: <strong class="mono">S/ {m_dist['premium']:.2f}</strong> · Diésel B5: <strong class="mono">S/ {m_dist['diesel']:.2f}</strong></p>
+  <p class="lead">Grifos en el distrito: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">S/ {m_dist['regular']:.2f}/gal</strong> · Premium: <strong class="mono">S/ {m_dist['premium']:.2f}/gal</strong> · Diésel B5: <strong class="mono">S/ {m_dist['diesel']:.2f}/gal</strong></p>
   <div id="media-ref" data-regular="{m_dist['regular']:.2f}" data-premium="{m_dist['premium']:.2f}" data-diesel="{m_dist['diesel']:.2f}" data-glp="{m_dist['glp']:.2f}"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasohol Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasohol Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel B5</button>
     <button type="button" class="fuel-btn" data-fuel="glp">GLP</button>
+  </div>
+  <div class="controls-panel" style="grid-template-columns: 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="calc-litros" id="calc-label">Tamaño de tanque (galones)</label>
+      <input id="calc-litros" type="number" min="1" max="80" value="12">
+    </div>
   </div>
   <div class="stations-list">{dist_cards}</div>
   <p style="margin-top:24px;"><a href="../index.html">← Volver al buscador nacional de Perú</a></p>
