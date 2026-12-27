@@ -9,10 +9,22 @@ import io
 import json
 import os
 import re
+import socket
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import datetime
 from urllib.parse import quote_plus
+
+# Forzar IPv4 en todas las conexiones (evita Errno 101 en runners sin ruta IPv6)
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _getaddrinfo_ipv4(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+
+
+socket.getaddrinfo = _getaddrinfo_ipv4
 
 BASE_URL = "https://pe.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
@@ -349,7 +361,14 @@ def _calcular_medias(lista: list[dict]) -> dict[str, float]:
 
 def generar_sitio() -> None:
     print("[PE] Descargando datos oficiales públicos de Osinergmin Facilito / SCOP...")
-    grifos = cargar_grifos_osinergmin()
+    try:
+        grifos = cargar_grifos_osinergmin()
+    except urllib.error.URLError as exc:
+        print(
+            f"[PE] AVISO: No se pudo conectar con Osinergmin ({exc}). "
+            "Se conservan los últimos datos publicados y se finaliza sin error."
+        )
+        return
     fecha_str = datetime.now().strftime("%d/%m/%Y %H:%M")
     medias = _calcular_medias(grifos)
     print(f"[PE] Grifos válidos: {len(grifos)} | Media Gasohol Regular: S/ {medias['regular']:.2f}/gal")
